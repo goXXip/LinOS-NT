@@ -1,0 +1,260 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Turkish resource file
+ * TRANSLATORS: Copyright 2013-2015 Erdem Ersoy (eersoy93) <erdemersoy@erdemersoy.net>
+ *              Copyright 2021 Süleyman Poyraz <zaryob.dev@gmail.com>
+ *              Copyright 2024-2025 Ethem Çılgın (snapzenic) <ethemc606@gmail.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Zamanı ayarla", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "&Pencereleri basamakla", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "P&encereleri yan yana göster", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Pe&ncereleri üst üste göster", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Masaüstünü Göster", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Geri Al", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "&Görev Yöneticisi", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "G&örev çubuğunu kilitle", ID_LOCKTASKBAR
+        MENUITEM "&Özellikler", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programlar", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Yer İmleri", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Belgeler", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Ayarlar", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Ayarlar", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Denetim Masası", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Güvenlik...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Ağ Bağlantıları", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Yazıcılar ve Faks Cihazları", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "G&örev Çubuğu ve Başlat Menüsü", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "A&ra", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Yar&dım ve Destek", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Çalıştır...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "&Senkronize et", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Oturumu Kapat: %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Ba&ğlantıyı Kes...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "B&ilgisayarı Ayır", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Kapat...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Başlat"
+    IDS_STARTUP_ERROR "Sistem, kayıt defterinin, bozuk ya da kaybolmuş olmasından dolayı gezgini başlatamadı."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Açık Pencereleri Göster"
+    IDS_TRAYWND_UNDO_CASCADE "&Kademeyi Geri Al"
+    IDS_TRAYWND_UNDO_TILE "&Döşemeyi Geri Al"
+    IDS_TRAYDESKBTN_TOOLTIP "Masaüstünü/Pencereleri Göster"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_TRAYCHEVRON_TOOLTIP "Gizli simgeleri göster"
+    IDS_TRAYCLOCK_NEWNOTIFICATION "%u yeni bildirim"
+    IDS_TRAYCLOCK_NEWNOTIFICATIONS "%u yeni bildirim"
+    IDS_TRAYQUICKSETTINGS_TOOLTIP "Denetim Merkezi"
+    IDS_SM2_SHUTDOWN "Kapat"
+    IDS_SM2_RESTART "Yeniden başlat"
+    IDS_SM2_LOGOFF "Oturumu kapat"
+    IDS_SM2_LOCK "Kilitle"
+    IDS_SM2_SLEEP "Uyku"
+    IDS_SM2_HIBERNATE "Hazırda beklet"
+    IDS_SM2_ERROR "İşlem tamamlanamadı (hata %lu)."
+    IDS_SM2_DOCUMENTS "Belgeler"
+    IDS_SM2_PICTURES "Resimler"
+    IDS_SM2_MUSIC "Müzik"
+    IDS_SM2_GAMES "Oyunlar"
+    IDS_SM2_COMPUTER "Bilgisayar"
+    IDS_SM2_SETTINGS "Ayarlar"
+    IDS_SM2_DEVICES "Aygıtlar"
+    IDS_SM2_ASSIST "Ağ yardımı"
+    IDS_SM2_ALLPROGRAMS "Tüm programlar"
+    IDS_SM2_BACK "Geri"
+    IDS_SM2_NOMATCH "Aramanızla eşleşen öğe yok."
+    IDS_SM2_RENAME "Yeniden adlandır"
+    IDS_SM2_RENAME_FAILED "Öğe yeniden adlandırılamadı."
+    IDS_SM2_REMOVE "Bu listeden kaldır"
+    IDS_SM2_PIN "Başlat'a sabitle"
+    IDS_SM2_UNPIN "Başlat'tan kaldır"
+    IDS_SM2_MOVELEFT "Sola taşı"
+    IDS_SM2_MOVERIGHT "Sağa taşı"
+    IDS_SM2_SEARCH "Program ve dosya ara"
+    IDS_SM2_APPS "Uygulamalar"
+    IDS_SM2_RECENTFILES "Son dosyalar"
+    IDS_SM2_PLACES "Yerler"
+    IDS_SM2_NOFILES "Son dosya yok"
+    IDS_SM2_MORE "Daha fazla"
+    IDS_KO_SEARCH "Ara…"
+    IDS_KO_APPLICATIONS "Uygulamalar"
+    IDS_KO_PLACES "Yerler"
+    IDS_KO_FAVORITES "Sık kullanılanlar"
+    IDS_KO_ALLAPPS "Tüm uygulamalar"
+    IDS_KO_COMPUTER "Bilgisayar"
+    IDS_KO_HISTORY "Geçmiş"
+    IDS_KO_FREQUENT "Çok kullanılanlar"
+    IDS_KO_SLEEP "Uyku"
+    IDS_KO_HIBERNATE "Hazırda beklet"
+    IDS_KO_RESTART "Yeniden başlat"
+    IDS_KO_SHUTDOWN "Kapat"
+    IDS_KO_SESSION "Oturum"
+    IDS_KO_LOCK "Kilitle"
+    IDS_KO_LOGOUT "Oturumu kapat"
+    IDS_KO_NOMATCH "Eşleşme yok"
+    IDS_KO_CONFIGURE "Uygulama başlatıcısını ayarla…"
+    IDS_KO_PIN "Açık tut"
+    IDS_KO_RESULTS "Uygulamalar"
+    IDS_KO_SETTINGS "Ayarlar"
+    IDS_KO_HOME "Giriş"
+    IDS_KO_DOCUMENTS "Belgeler"
+    IDS_KO_PICTURES "Resimler"
+    IDS_KO_MUSIC "Müzik"
+    IDS_KO_THISPC "Bu bilgisayar"
+    IDS_KO_ADDFAV "Sık kullanılanlara ekle"
+    IDS_KO_REMOVEFAV "Sık kullanılanlardan kaldır"
+    IDS_KO_ADDDESKTOP "Masaüstüne ekle"
+    IDS_KO_PINTASK "Dock'a sabitle"
+    IDS_KO_EDITAPP "Uygulamayı düzenle…"
+    IDS_KO_MANAGE "Kaldır veya eklentileri yönet…"
+    IDS_KO_STATUS "Durum ve bildirimler"
+    IDS_KO_BACK "Geri dön"
+    IDS_KO_CONFIGTRAY "Sistem simgelerini ayarla…"
+    IDS_KO_NETWORKS "Ağlar"
+    IDS_KO_BLUETOOTH "Bluetooth"
+    IDS_KO_AUDIO "Ses düzeyi"
+    IDS_KO_POWER "Güç ve pil"
+    IDS_KO_MEDIA "Medya oynatıcı"
+    IDS_PM_NOMEDIA "Çalan medya yok"
+    IDS_PM_NOTITLE "Başlık yok"
+    IDS_KO_NOTIFICATIONS "Bildirimler"
+    IDS_PC_TODAY "Bugün"
+    IDS_PC_DAYS "Günler"
+    IDS_PC_MONTHS "Aylar"
+    IDS_PC_YEARS "Yıllar"
+    IDS_PN_DND "Rahatsız etme"
+    IDS_PN_HOUR "1 saat"
+    IDS_PN_FOURHOURS "4 saat"
+    IDS_PN_EVENING "Bu akşama kadar"
+    IDS_PN_MORNING "Yarın sabaha kadar"
+    IDS_PN_MONDAY "Pazartesiye kadar"
+    IDS_PN_MANUAL "Ben kapatana kadar"
+    IDS_PN_AUTOEND "Kendiliğinden biter: %s"
+    IDS_PN_EMPTY "Okunmamış bildirim yok"
+    IDS_PN_CLEARALL "Tüm bildirimleri temizle"
+    IDS_PN_CONFIGURE "Bildirimleri ayarla…"
+    IDS_PN_JUSTNOW "Az önce"
+    IDS_PN_MINAGO "%d dk önce"
+    IDS_PN_MINUTESAGO "%d dakika önce"
+    IDS_PN_NOW "Şimdi"
+    IDS_PN_INMINUTES "%d dakika sonra"
+    IDS_PN_TODAY "Bugün"
+    IDS_PN_YESTERDAY "Dün"
+    IDS_PN_TOMORROW "Yarın"
+    IDS_PN_DATEAT "%s, %s"
+    IDS_PA_DEVICES "Aygıtlar"
+    IDS_PA_APPLICATIONS "Uygulamalar"
+    IDS_PA_OUTPUTDEVICES "Çıkış aygıtları"
+    IDS_PA_INPUTDEVICES "Giriş aygıtları"
+    IDS_PA_OUTPUTSTREAMS "Çalınan sesler"
+    IDS_PA_INPUTSTREAMS "Kaydedilen sesler"
+    IDS_PA_NODEVICES "Ses giriş veya çıkış aygıtı bulunamadı"
+    IDS_PA_NOAPPS "Ses çalan veya kaydeden uygulama yok"
+    IDS_PA_CONFIGURE "Ses aygıtlarını ayarla…"
+    IDS_PA_MOREACTIONS "Diğer işlemler"
+    IDS_PA_MUTEPLAYBACK "Tüm çıkış aygıtlarını sustur"
+    IDS_PA_MUTEINPUT "Tüm giriş aygıtlarını sustur"
+    IDS_PA_PLAYVIA "Tüm sesleri bu aygıttan çal"
+    IDS_PA_RECORDVIA "Tüm sesleri bu aygıttan kaydet"
+    IDS_PA_SYSTEMSOUNDS "Sistem sesleri"
+    IDS_PP_TITLE "Güç yönetimi"
+    IDS_PP_TITLEBATTERY "Güç ve pil"
+    IDS_PP_CONFIGURE "Güç yönetimini ayarla…"
+    IDS_PP_PROFILE "Güç profili"
+    IDS_PP_POWERSAVE "Güç tasarrufu"
+    IDS_PP_BALANCED "Dengeli"
+    IDS_PP_PERFORMANCE "Yüksek başarım"
+    IDS_PP_NOTAVAILABLE "Kullanılamıyor"
+    IDS_PP_NOPROFILES "Aygıtınız güç profillerini desteklemiyor."
+    IDS_PP_BATTERY "Pil"
+    IDS_PP_CHARGING "Şarj oluyor"
+    IDS_PP_DISCHARGING "Pilden çalışıyor"
+    IDS_PP_FULL "Tam dolu"
+    IDS_PP_NOTCHARGING "Şarj olmuyor"
+    IDS_PP_UNKNOWN "Bilinmiyor"
+    IDS_PP_REMAINING "Kalan süre:"
+    IDS_PP_TOFULL "Dolmasına kalan:"
+    IDS_PP_ESTIMATING "Hesaplanıyor…"
+    IDS_PP_BLOCK "Uykuyu ve ekran kilidini engelle"
+    IDS_PP_BLOCKHINT "Bu, daha çok enerji harcar."
+    IDS_PB_CONFIGURE "Bluetooth'u ayarla…"
+    IDS_PB_PAIR "Aygıt eşleştir…"
+    IDS_PB_ENABLE "Bluetooth'u aç"
+    IDS_PB_ENABLEBUTTON "Aç"
+    IDS_PB_NOADAPTERS "Bluetooth bağdaştırıcısı yok"
+    IDS_PB_DISABLED "Bluetooth kapalı"
+    IDS_PB_NODEVICES "Eşleşmiş aygıt yok"
+    IDS_PB_CONNECTED "Bağlı"
+    IDS_PB_AVAILABLE "Kullanılabilir"
+    IDS_PB_HEADSET "Mikrofonlu kulaklık"
+    IDS_PB_HEADPHONES "Kulaklık"
+    IDS_PB_AUDIO "Ses aygıtı"
+    IDS_PB_KEYBOARD "Klavye"
+    IDS_PB_MOUSE "Fare"
+    IDS_PB_JOYPAD "Oyun kolu"
+    IDS_PB_PHONE "Telefon"
+    IDS_PB_CAMERA "Kamera"
+    IDS_PB_PRINTER "Yazıcı"
+    IDS_PB_OTHER "Diğer aygıt"
+    IDS_PW_CONFIGURE "Ağ bağlantılarını ayarla…"
+    IDS_PW_SEARCH "Ara…"
+    IDS_PW_HOTSPOT "Etkin nokta"
+    IDS_PW_CONNECT "Bağlan"
+    IDS_PW_DISCONNECT "Bağlantıyı kes"
+    IDS_PW_CONNECTED "Bağlı"
+    IDS_PW_AVAILABLE "Kullanılabilir"
+    IDS_PW_UNAVAILABLE "Daha önce kullanılan, şu an ulaşılamayan"
+    IDS_PW_AIRPLANE "Uçak modu açık"
+    IDS_PW_WIFIOFF "Wi-Fi kapalı"
+    IDS_PW_LOOKING "Wi-Fi ağları aranıyor"
+    IDS_PW_NOMATCHES "Eşleşme yok"
+    IDS_PW_NOCONNECTIONS "Kullanılabilir bağlantı yok"
+    IDS_PW_AIRPLANEHINT "Ağları aramak için uçak modunu kapatın"
+    IDS_PW_WIFIHINT "Ağları aramak için Wi-Fi'yi açın"
+    IDS_PW_CONNECTING "Bağlanıyor"
+    IDS_PW_TRAFFIC "↓ %s/s, ↑ %s/s"
+    IDS_PW_PASSWORD "Parola…"
+END

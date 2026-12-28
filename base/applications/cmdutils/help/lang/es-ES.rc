@@ -1,0 +1,65 @@
+/*
+ * Spanish resource file by HUMA2000
+ * Jose Pedro Fernández Pascual  2005
+ * Julen Urizar Compains 2020
+ */
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "Este comando no está soportado por la utilidad de Ayuda.\nIntenta ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Otorga información de Ayuda sobre los comandos de LinOS.\n\n\
+HELP [comando]\n\n\
+  comando - Imprime la información de ayuda para ese comando.\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "Muestra o cambia los atributos de archivo."
+    IDS_CALL "Llama a un archivo por lotes desde otro."
+    IDS_CD "Muestra o cambia el directorio actual."
+    IDS_CHCP "Muestra o cambia el código de página activo."
+    IDS_CHDIR "Muestra o cambia el directorio actual."
+    IDS_CHOICE "Espera a que el usuario elija una opción de un grupo de opciones."
+    IDS_CLS "Limpia la pantalla."
+    IDS_CMD "Comienza una nueva instancia del intérprete de comandos."
+    IDS_COLOR "Configura el color por defecto de fondo y frente de la consola."
+    IDS_COPY "Copia uno o varios archivos de una localización a otra."
+    IDS_DATE "Muestra y cambia la fecha."
+    IDS_DEL "Borra uno o más archivos."
+    IDS_DIR "Muestra una lista de los archivos y subdirecctorios en un directorio."
+    IDS_ECHO "Muestra mensajes, o cambia un comando entre mostrarlos o no."
+    IDS_ERASE "Borra uno o más archivos."
+    IDS_EXIT "Sale del programa CMD.EXE (intérprete de comandos)."
+    IDS_FOR "Ejecuta un comando específico en un grupo de archivos."
+    IDS_GOTO "Direcciona la ventana del intérprete de comandos a una linea etiquetada en un archivo por lotes."
+    IDS_HELP "Proporciona ayuda sobre los comandos para LinOS."
+    IDS_IF "Realiza un proceso condicional en un archivo por lotes."
+    IDS_LABEL "Crea, cambia, o borra la etiqueta de volumen de un disco."
+    IDS_MD "Crea un directorio."
+    IDS_MKDIR "Crea un directorio."
+    IDS_MKLINK "Creates a filesystem link object."
+    IDS_MOVE "Mueve uno o más archivos de un directorio a otro."
+    IDS_PATH "Muestra o configura las rutas de búsqueda para archivos ejecutables."
+    IDS_PAUSE "Suspende el procesamiento de un archivo por lotes y muestra un mensaje."
+    IDS_POPD "Restaura el valor anterior del directorio actual guardado por PUSHD."
+    IDS_PROMPT "Cambia el símbolo del sistema del intéprete de comandos."
+    IDS_PUSHD "Guarda el directorio actual y después lo cambia."
+    IDS_RD "Borra un directorio."
+    IDS_REM "Marca comentarios en archivos por lotes."
+    IDS_REN "Renombra un archivo o varios archivos."
+    IDS_RENAME "Renombra un archivo o varios archivos."
+    IDS_REPLACE "Replace files in a destination directory."
+    IDS_RMDIR "Borra un directorio."
+    IDS_SET "Muestra, cambia o borra variables del entorno de la ventana."
+    IDS_SHIFT "Marca la posición de parámetros remplazables en un archivo por lotes."
+    IDS_START "Abre una ventana separada para ejecutar un programa o comando específico. Ejecuta CMD."
+    IDS_TIME "Muestra o cambia la hora del sistema."
+    IDS_TITLE "Configura el título de la ventama de la sesión de CMD.EXE."
+    IDS_TYPE "Muestra el contenido de un archivo de texto."
+    IDS_VER "Muestra la versión de LinOS."
+    IDS_VERIFY "Le dice a LinOS que verifique que cada archivo se escriba. corectamente en el disco."
+    IDS_VOL "Muestra la etiqueta de volumen y el número de serie del disco."
+END

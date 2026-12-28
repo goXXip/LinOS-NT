@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LinOS"
+            }
+        ],
+        "Description": "LinOS Cam Koyu pencere süsü",
+        "Id": "linos-cam-dark",
+        "License": "GPL-2.0-or-later",
+        "Name": "LinOS Cam Koyu",
+        "Version": "1.0"
+    }
+}

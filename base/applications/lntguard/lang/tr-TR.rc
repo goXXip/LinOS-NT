@@ -1,0 +1,21 @@
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_ASK DIALOGEX 0, 0, 330, 150
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_TOPMOST
+CAPTION "LinOS Güvenlik Duvarı"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Bir program port açmak istiyor", IDC_TITLE, 108, 10, 214, 14, SS_NOPREFIX
+    LTEXT "", IDC_QUESTION, 108, 28, 214, 30, SS_NOPREFIX
+    LTEXT "", IDC_PORTS, 108, 61, 214, 20, SS_NOPREFIX
+    LTEXT "", IDC_PATH, 108, 83, 214, 10, SS_NOPREFIX | SS_PATHELLIPSIS
+    LTEXT "Siz izin verene kadar port kapalı kalır. Tanımadığınız programları engelleyin.", IDC_HINT, 108, 97, 214, 20, SS_NOPREFIX
+    PUSHBUTTON "İ&zin ver", IDC_ALLOW, 180, 128, 68, 16
+    DEFPUSHBUTTON "&Engelle", IDC_BLOCK, 254, 128, 68, 16
+END
+
+STRINGTABLE
+BEGIN
+    IDS_QUESTION "%s, başka bilgisayarlardan gelen bağlantıları kabul etmek istiyor. İzin veriyor musunuz?"
+END

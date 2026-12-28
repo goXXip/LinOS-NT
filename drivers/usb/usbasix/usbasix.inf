@@ -1,0 +1,114 @@
+; ASIX USB Ethernet driver installation file
+; The device list is repeated in usbasix.c
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %LiberNT%
+DriverVer   = 12/23/2026,2.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%ASIX% = ASIXDevices,NTx86,NTamd64
+
+[ASIXDevices.NTx86]
+%DEV_05AC_1402% = ASIXUSB.Install, USB\VID_05AC&PID_1402
+%DEV_0B95_7720% = ASIXUSB.Install, USB\VID_0B95&PID_7720
+%DEV_0B95_772A% = ASIXUSB.Install, USB\VID_0B95&PID_772A
+%DEV_0B95_772B% = ASIXUSB.Install, USB\VID_0B95&PID_772B
+%DEV_0B95_7E2B% = ASIXUSB.Install, USB\VID_0B95&PID_7E2B
+%DEV_13B1_0018% = ASIXUSB.Install, USB\VID_13B1&PID_0018
+%DEV_1557_7720% = ASIXUSB.Install, USB\VID_1557&PID_7720
+%DEV_17EF_7203% = ASIXUSB.Install, USB\VID_17EF&PID_7203
+%DEV_2001_1A02% = ASIXUSB.Install, USB\VID_2001&PID_1A02
+%DEV_2001_3C05% = ASIXUSB.Install, USB\VID_2001&PID_3C05
+%DEV_050D_0128% = ASIXUSB.Install, USB\VID_050D&PID_0128
+%DEV_0B95_178A% = ASIXUSB.Install, USB\VID_0B95&PID_178A
+%DEV_0B95_1790% = ASIXUSB.Install, USB\VID_0B95&PID_1790
+%DEV_0DF6_0072% = ASIXUSB.Install, USB\VID_0DF6&PID_0072
+%DEV_17EF_304B% = ASIXUSB.Install, USB\VID_17EF&PID_304B
+%DEV_2001_4A00% = ASIXUSB.Install, USB\VID_2001&PID_4A00
+
+[ASIXDevices.NTamd64]
+%DEV_05AC_1402% = ASIXUSB.Install, USB\VID_05AC&PID_1402
+%DEV_0B95_7720% = ASIXUSB.Install, USB\VID_0B95&PID_7720
+%DEV_0B95_772A% = ASIXUSB.Install, USB\VID_0B95&PID_772A
+%DEV_0B95_772B% = ASIXUSB.Install, USB\VID_0B95&PID_772B
+%DEV_0B95_7E2B% = ASIXUSB.Install, USB\VID_0B95&PID_7E2B
+%DEV_13B1_0018% = ASIXUSB.Install, USB\VID_13B1&PID_0018
+%DEV_1557_7720% = ASIXUSB.Install, USB\VID_1557&PID_7720
+%DEV_17EF_7203% = ASIXUSB.Install, USB\VID_17EF&PID_7203
+%DEV_2001_1A02% = ASIXUSB.Install, USB\VID_2001&PID_1A02
+%DEV_2001_3C05% = ASIXUSB.Install, USB\VID_2001&PID_3C05
+%DEV_050D_0128% = ASIXUSB.Install, USB\VID_050D&PID_0128
+%DEV_0B95_178A% = ASIXUSB.Install, USB\VID_0B95&PID_178A
+%DEV_0B95_1790% = ASIXUSB.Install, USB\VID_0B95&PID_1790
+%DEV_0DF6_0072% = ASIXUSB.Install, USB\VID_0DF6&PID_0072
+%DEV_17EF_304B% = ASIXUSB.Install, USB\VID_17EF&PID_304B
+%DEV_2001_4A00% = ASIXUSB.Install, USB\VID_2001&PID_4A00
+
+[ASIXUSB.Install]
+Characteristics = 0x84
+*IfType = 6
+*MediaType = 0
+*PhysicalMediaType = 14
+BusType         = 15
+AddReg          = ASIXUSB.Reg
+CopyFiles       = ASIXUSB.CopyFiles
+
+[ASIXUSB.Install.Services]
+AddService = usbasix, 2, ASIXUSB.Service, ASIXUSB.EventLog
+
+[ASIXUSB.Reg]
+HKR, Ndi,               Service,    0, "usbasix"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "ethernet"
+
+[ASIXUSB.CopyFiles]
+usbasix.sys
+
+[ASIXUSB.Service]
+DisplayName    = %ASIXUSB.ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\usbasix.sys
+LoadOrderGroup = NDIS
+
+[ASIXUSB.EventLog]
+AddReg = ASIXUSB.EventLog.Reg
+
+[ASIXUSB.EventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+usbasix.sys = 1
+
+[Strings]
+LiberNT              = "LinOS Team"
+ASIX                 = "ASIX Electronics"
+DEV_05AC_1402        = "Apple USB Ethernet Adapter"
+DEV_0B95_7720        = "ASIX AX88772 USB 2.0 Ethernet Adapter"
+DEV_0B95_772A        = "ASIX AX88772A USB 2.0 Ethernet Adapter"
+DEV_0B95_772B        = "ASIX AX88772B/C USB 2.0 Ethernet Adapter"
+DEV_0B95_7E2B        = "ASIX AX88772B USB 2.0 Ethernet Adapter"
+DEV_13B1_0018        = "Linksys USB200M v2 USB Ethernet Adapter"
+DEV_1557_7720        = "OQO 01+ Ethernet Adapter"
+DEV_17EF_7203        = "Lenovo USB 2.0 Ethernet Adapter"
+DEV_2001_1A02        = "D-Link DUB-E100 C1 USB Ethernet Adapter"
+DEV_2001_3C05        = "D-Link DUB-E100 B1 USB Ethernet Adapter"
+DEV_050D_0128        = "Belkin B2B128 USB 3.0 Gigabit Ethernet Adapter"
+DEV_0B95_178A        = "ASIX AX88178A USB 2.0 Gigabit Ethernet Adapter"
+DEV_0B95_1790        = "ASIX AX88179 USB 3.0 Gigabit Ethernet Adapter"
+DEV_0DF6_0072        = "Sitecom LN-032 USB 3.0 Gigabit Ethernet Adapter"
+DEV_17EF_304B        = "Lenovo USB 3.0 Gigabit Ethernet Adapter"
+DEV_2001_4A00        = "D-Link DUB-1312 USB 3.0 Gigabit Ethernet Adapter"
+ASIXUSB.ServiceDesc = "ASIX USB Ethernet Driver"
+DiskName             = "ASIX USB Ethernet Driver Installation Disk"

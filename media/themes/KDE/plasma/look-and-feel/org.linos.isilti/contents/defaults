@@ -1,0 +1,27 @@
+[kdeglobals][General]
+AccentColor=124,92,255
+ColorScheme=LinOSIsilti
+font=Segoe UI Variable Text,10
+
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[Kvantum/kvantum.kvconfig][General]
+theme=EarzuDark
+
+[plasmarc][Theme]
+name=earzu-dark
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__linos-isilti
+
+[LiberNT:Accent]
+Dark=168,144,255
+
+[LiberNT:Mode]
+Light=org.linos.cam
+Dark=org.linos.isilti
+
+[LinOS:Desktop]
+Lights=true

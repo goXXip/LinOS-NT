@@ -1,0 +1,14 @@
+/*
+ * PROJECT:      LinOS Version Program
+ * LICENSE:      MIT (https://spdx.org/licenses/MIT)
+ * PURPOSE:      Turkish resource file
+ * COPYRIGHT:    Copyright 2026 LinOS contributors
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_OSINFO_COMPAT_FORMAT "Programlara bildirilen: NT %s (Derleme %s%s)"
+    IDS_OSINFO_SPK_FORMAT ": %s"
+END

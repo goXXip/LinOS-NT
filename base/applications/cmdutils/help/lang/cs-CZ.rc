@@ -1,0 +1,66 @@
+/*
+ * PROJECT:     ReactOS help utility
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Czech resource file
+ * TRANSLATOR:  Copyright 2026 Václav Zouzalík (Venca24) <vaclav.zouzalik@seznam.cz>
+ */
+
+LANGUAGE LANG_CZECH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "Tento příkaz není nástrojem help podporován.\nZkuste ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Poskytuje informace nápovědy pro příkazy LinOS.\n\n\
+HELP [command]\n\n\
+  command - Zobrazí nápovědu pro daný příkaz.\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "Zobrazí nebo změní atributy souboru."
+    IDS_CALL "Zavolá jeden dávkový soubor z jiného."
+    IDS_CD "Zobrazí název pracovní složky, nebo ji změní."
+    IDS_CHCP "Zobrazí nebo nastaví aktivní číslo znakové stránky."
+    IDS_CHDIR "Zobrazí název pracovní složky, nebo ji změní."
+    IDS_CHOICE "Počká na uživatele, až vybere jednu z několika možností."
+    IDS_CLS "Vyčistí obrazovku."
+    IDS_CMD "Spustí novou instanci interpreteru příkazového řádku LinOS."
+    IDS_COLOR "Nastaví výchozí barvu popředí a pozadí konzole."
+    IDS_COPY "Zkopíruje jeden nebo více souborů na jiné místo."
+    IDS_DATE "Zobrazí nebo nastaví datum."
+    IDS_DEL "Odstraní jeden nebo vícero souborů."
+    IDS_DIR "Zobrazí seznam souborů a podsložek v dané složce."
+    IDS_ECHO "Zobrazí zprávy, nebo vypne či zapne výpis z příkazu."
+    IDS_ERASE "Odstraní jeden nebo vícero souborů."
+    IDS_EXIT "Ukončí program CMD.EXE (interpreter příkazů)."
+    IDS_FOR "Spustí určitý příkaz pro každý soubor v množině souborů."
+    IDS_GOTO "Navede interpreter příkazového řádku LinOS na označený řádek v dávkovém souboru."
+    IDS_HELP "Poskytuje informace nápovědy pro příkazy LinOS."
+    IDS_IF "Provede podmíněné vyhodnocení v dávkovém souboru."
+    IDS_LABEL "Vytvoří, změní nebo smaže název svazku disku."
+    IDS_MD "Vytvoří složku."
+    IDS_MKDIR "Vytvoří složku."
+    IDS_MKLINK "Vytvoří odkaz na objekt souborového systému."
+    IDS_MOVE "Přemístí jeden nebo více souborů z jedné složky do jiné."
+    IDS_PATH "Zobrazí nebo nastaví cestu ke spustitelným souborům."
+    IDS_PAUSE "Pozastaví provádění dávkového souboru a zobrazí zprávu."
+    IDS_POPD "Obnoví předchozí hodnotu pracovní složky uloženou příkazem PUSHD."
+    IDS_PROMPT "Změní prompt příkazového řádku."
+    IDS_PUSHD "Uloží pracovní složku a poté ji změní."
+    IDS_RD "Odstraní složku."
+    IDS_REM "Označí komentáře (poznámky) v dávkovém souboru."
+    IDS_REN "Přejmenuje jeden nebo více souborů."
+    IDS_RENAME "Přejmenuje jeden nebo více souborů."
+    IDS_REPLACE "Nahradí soubory."
+    IDS_RMDIR "Odstraní složku."
+    IDS_SET "Zobrazí, nastaví nebo odstraní proměnné prostředí LinOS."
+    IDS_SHIFT "Posune pozici nahraditelných parametrů v dávkovém souboru."
+    IDS_START "Spustí nové okno pro provedení určitého programu nebo příkazu. Spustí příkaz."
+    IDS_TIME "Zobrazí nebo nastaví systémový čas."
+    IDS_TITLE "Nastaví titulek okna pro sezení CMD.EXE."
+    IDS_TYPE "Zobrazí obsah textového souboru."
+    IDS_VER "Zobrazí verzi LinOS."
+    IDS_VERIFY "Určí LinOS jestli má ověřit, že vaše soubory byly zapsány na disk správně."
+    IDS_VOL "Zobrazí název a sériové číslo svazku disku."
+END

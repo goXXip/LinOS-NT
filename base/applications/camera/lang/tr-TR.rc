@@ -1,0 +1,10 @@
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    100 "Kamera"
+    101 "Kamera aranıyor..."
+    102 "Kamera bulunamadı. Bir kamera bağlayın."
+    103 "Kamera görüntü göndermeyi durdurdu."
+    104 "&Biçim"
+END

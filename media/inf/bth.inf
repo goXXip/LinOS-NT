@@ -1,0 +1,164 @@
+[Version]
+Signature="$Windows NT$"
+Class=Bluetooth
+ClassGUID={e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Provider=%ReactOS%
+DriverVer=03/27/2012,1.0.0
+
+[DestinationDirs]
+DefaultDestDir = 11
+BluetoothClass.NT.Files = 11
+BthUsb.Files = 12
+BthMini.Files = 12
+
+[ClassInstall32.NT]
+AddProperty=ClassProperties.AddProperty
+AddReg=BluetoothClass.NT.AddReg
+CopyFiles=BluetoothClass.NT.Files
+
+[BluetoothClass.NT.AddReg]
+HKR, , , 0, %BluetoothClassName%
+HKR, , NoInstallClass, 0, 1
+HKR, , Installer32, , "bthci.dll,BluetoothClassInstaller"
+HKR, , Icon, 0, "201"
+
+[BluetoothClass.NT.Files]
+bthci.dll
+
+[Manufacturer]
+%ReactOS%=ReactOS
+
+[ReactOS]
+%BTUSB.DeviceDesc%=BthUsb.Dev, USB\Class_E0&SubClass_01&Prot_01
+%BthMini.DeviceDesc%=BthMini.Dev, MS_BTHX_BTHMINI
+%BthAuth.DeviceDesc%=BthAuth.Dev, BTH\WINEBTHAUTH
+%BthLeDevice.DeviceDesc%=BthLeRaw.Dev, BTHLE\GenericDevice
+%BthLeGap.DeviceDesc%=BthLeRaw.Dev, BTHLEDevice\{00001800-0000-1000-8000-00805f9b34fb}
+%BthLeGatt.DeviceDesc%=BthLeRaw.Dev, BTHLEDevice\{00001801-0000-1000-8000-00805f9b34fb}
+%BthLeDis.DeviceDesc%=BthLeRaw.Dev, BTHLEDevice\{0000180A-0000-1000-8000-00805f9b34fb}
+%BthLeScan.DeviceDesc%=BthLeRaw.Dev, BTHLEDevice\{00001813-0000-1000-8000-00805f9b34fb}
+%BthLeService.DeviceDesc%=BthLeRaw.Dev, BTHLEDevice\GenericATTService
+
+[BthUsb.Dev.NT]
+CopyFiles=BthUsb.Files
+
+[BthUsb.Dev.NT.Services]
+AddService = BTHUSB, 0x00000002, BthUsb.AddService
+
+[BthUsb.AddService]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\bthusb.sys
+
+[BthUsb.Files]
+bthusb.sys
+
+[BthMini.Dev.NT]
+CopyFiles=BthMini.Files
+
+[BthMini.Dev.NT.Services]
+AddService = BthMini, 0x00000002, BthMini.AddService
+
+[BthMini.AddService]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\bthmini.sys
+
+[BthMini.Files]
+bthmini.sys
+
+[BthAuth.Dev.NT]
+
+[BthAuth.Dev.NT.Services]
+AddService = , 0x00000002
+
+[BthLeRaw.Dev.NT]
+
+[BthLeRaw.Dev.NT.Services]
+AddService = , 0x00000002
+
+;-------------------------------- STRINGS -------------------------------
+
+[ClassProperties.AddProperty]
+{6a3433f4-5626-40e8-a9b9-dbd9ecd2884b},4,0x11,,1
+{6a3433f4-5626-40e8-a9b9-dbd9ecd2884b},6,0x11,,1
+
+[Strings]
+; Non-localizable
+ReactOS = "LinOS Project"
+
+; Localizable
+BTUSB.DeviceDesc="Generic USB Bluetooth Radio"
+BthMini.DeviceDesc="Generic Bluetooth Radio"
+BthAuth.DeviceDesc="Bluetooth pairing requests"
+BthLeDevice.DeviceDesc="Bluetooth LE Device"
+BthLeGap.DeviceDesc="Generic Access Profile"
+BthLeGatt.DeviceDesc="Generic Attribute Profile"
+BthLeDis.DeviceDesc="Device Information Service"
+BthLeScan.DeviceDesc="Scan Parameter Service"
+BthLeService.DeviceDesc="Bluetooth LE Generic Attribute Service"
+BluetoothClassName="Bluetooth Radios"
+
+[Strings.0404]
+BTUSB.DeviceDesc="標準 USB 藍牙無線電"
+BluetoothClassName="藍牙無線電"
+ReactOS = "LinOS 專案"
+BthMini.DeviceDesc = "一般藍牙無線電"
+BthAuth.DeviceDesc = "藍牙配對要求"
+BthLeDevice.DeviceDesc = "藍牙 LE 裝置"
+BthLeGap.DeviceDesc = "通用存取設定檔"
+BthLeGatt.DeviceDesc = "通用屬性設定檔"
+BthLeDis.DeviceDesc = "裝置資訊服務"
+BthLeScan.DeviceDesc = "掃描參數服務"
+BthLeService.DeviceDesc = "藍牙 LE 通用屬性服務"
+
+[Strings.0405]
+BTUSB.DeviceDesc="Obecný USB Bluetooth vysílač"
+BluetoothClassName="Bluetooth vysílače"
+
+[Strings.0407]
+BTUSB.DeviceDesc="USB-Treiber für Bluetooth-Funkgerät"
+BluetoothClassName="Bluetooth Funkgeräte"
+
+[Strings.0a]
+BTUSB.DeviceDesc="Radio Bluetooth USB genérica"
+BluetoothClassName="Radios Bluetooth"
+
+[Strings.0415]
+BTUSB.DeviceDesc="Standardowy odbiornik radiowy Bluetooth na USB"
+BluetoothClassName="Odbiorniki radiowe Bluetooth"
+
+[Strings.0418]
+BTUSB.DeviceDesc="Radio Bluetooth USB generic"
+BluetoothClassName="Radiouri Bluetooth"
+
+[Strings.0419]
+BTUSB.DeviceDesc="Стандартный USB Bluetooth радиомодуль"
+BluetoothClassName="Радиомодули Bluetooth"
+
+[Strings.041f]
+BTUSB.DeviceDesc="Genel USB Bluetooth Radyo"
+BluetoothClassName="Bluetooth Radyoları"
+
+[Strings.0804]
+BTUSB.DeviceDesc="通用 USB 蓝牙无线电"
+ReactOS = "LinOS 项目"
+BthMini.DeviceDesc = "通用蓝牙无线电"
+BthAuth.DeviceDesc = "蓝牙配对请求"
+BthLeDevice.DeviceDesc = "蓝牙 LE 设备"
+BthLeGap.DeviceDesc = "通用访问配置文件"
+BthLeGatt.DeviceDesc = "通用属性配置文件"
+BthLeDis.DeviceDesc = "设备信息服务"
+BthLeScan.DeviceDesc = "扫描参数服务"
+BthLeService.DeviceDesc = "蓝牙 LE 通用属性服务"
+BluetoothClassName = "蓝牙无线电"
+
+[Strings.0816]
+BTUSB.DeviceDesc="Rádio Bluetooth USB genérico"
+BluetoothClassName="Rádios Bluetooth"
+
+[Strings.0C04]
+BTUSB.DeviceDesc="標準 USB 藍牙無線電"
+BluetoothClassName="藍牙無線電"

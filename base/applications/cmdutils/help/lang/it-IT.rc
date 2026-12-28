@@ -1,0 +1,59 @@
+LANGUAGE LANG_ITALIAN, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "This command is not supported by the help utility.\nTry ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Provides Help information for LinOS commands.\n\n\
+HELP [command]\n\n\
+  command - Display help information for this command.\n"
+    IDS_ASSOC "Modifica le associazioni per le estensioni dei file."
+    IDS_ATTRIB "Visualizza o modifica gli attributi dei file."
+    IDS_CALL "Chiama un batch da un'altro."
+    IDS_CD "Visualizza il nome o modifica la cartella corrente."
+    IDS_CHCP "Visualizza o imposta il numero della tabella dei codici."
+    IDS_CHDIR "Visualizza il nome o modifica la cartella corrente."
+    IDS_CHOICE "Aspetta che l'utente scelga una tra le opzioni disponibili."
+    IDS_CLS "Cancella lo schermo."
+    IDS_CMD "Esegue un altro interprete dei comandi."
+    IDS_COLOR "Imposta i colori della console."
+    IDS_COPY "Copia uno o più file in un'altra destinazione."
+    IDS_DATE "Visualizza o modifica la data."
+    IDS_DEL "Cancella uno o più file."
+    IDS_DIR "Visualizza un elenco di file e sottocartelle in una cartella."
+    IDS_ECHO "Visualizza messaggi o abilita e disabilita la visualizzazione dei comandi."
+    IDS_ERASE "Cancella uno o più file."
+    IDS_EXIT "Esce dall'interprete dei comandi."
+    IDS_FOR "Esegue un comando per ognuno dei file indicati."
+    IDS_GOTO "Salta a una etichetta durante l'esecuzione di un batch."
+    IDS_HELP "Fornisce informazioni sui comandi di LinOS."
+    IDS_IF "Esegue elaborazioni condizionali in un batch."
+    IDS_LABEL "Crea, modifica, o cancella l'etichetta di un disco."
+    IDS_MD "Crea una cartella."
+    IDS_MKDIR "Crea una cartella."
+    IDS_MKLINK "Crea un oggetto di collegamento nel filesystem."
+    IDS_MOVE "Muove uno o più file da una cartella a un'altra"
+    IDS_PATH "Visualizza o imposta i percorsi di ricerca per gli eseguibili."
+    IDS_PAUSE "Ferma l'esecuzione di un batch e visualizza un messaggio."
+    IDS_POPD "Ripristina il valore precedente della cartella corrente salvato da PUSHD."
+    IDS_PROMPT "Cambia il messaggio di pronto per i comandi."
+    IDS_PUSHD "Salva la cartella corrente e poi la cambia."
+    IDS_RD "Rimuove una cartella."
+    IDS_REM "Commenti in un batch."
+    IDS_REN "Rinomina uno più file."
+    IDS_RENAME "Rinomina uno più file."
+    IDS_REPLACE "Replace files in a destination directory."
+    IDS_RMDIR "Rimuove una cartella."
+    IDS_SET "Visualizza, modifica, o cancella le variabili di ambiente."
+    IDS_SHIFT "Scorre la posizione dei parametri nei batch."
+    IDS_START "Apre una finestra separata ed esegue uno specifico comando."
+    IDS_TIME "Visualizza o modifica l'ora di sistema."
+    IDS_TITLE "Imposta il titolo della finestra per una sessione di CMD.EXE."
+    IDS_TYPE "Visualizza il contenuto di un file di testo."
+    IDS_VER "Visualizza la versione di LinOS."
+    IDS_VERIFY "Richiede che LinOS verifichi che i file siano scritti correttamente su disco."
+    IDS_VOL "Visualizza l'etichetta del volume e il numero di serie del disco."
+END

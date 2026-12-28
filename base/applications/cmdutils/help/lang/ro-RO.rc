@@ -1,0 +1,67 @@
+/*
+ * PROJECT:     ReactOS help utility
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Romanian resource file
+ * TRANSLATORS: Copyright 2014-2018 Ștefan Fulea <stefan.fulea@mail.com>
+ *              Copyright 2023 Andrei Miloiu <miloiuandrei@gmail.com>
+ */
+
+LANGUAGE LANG_ROMANIAN, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "Această comandă nu este recunoscută de utilitarul manual.\nÎncercați ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Oferă informații de manual referitoare la comenzile LinOS.\n\n\
+HELP [comandă]\n\n\
+  comandă - Afișează informații de manual pentru această comandă.\n"
+    IDS_ASSOC "Modifică asocierile extensiilor de fișiere."
+    IDS_ATTRIB "Afișează sau modifică atributele fișierelor."
+    IDS_CALL "Apelează dintr-un fișier de comenzi, un alt fișier de comenzi."
+    IDS_CD "Afișează sau schimbă directorul curent."
+    IDS_CHCP "Afișează sau stabilește numărul codificării curente a paginii."
+    IDS_CHDIR "Afișează sau schimbă directorul curent."
+    IDS_CHOICE "Așteaptă alegerea unei opțiuni (din mai multe furnizate)."
+    IDS_CLS "Curăță ecranul."
+    IDS_CMD "Lansează o nouă instanță a interpretorului de comenzi LinOS."
+    IDS_COLOR "Stabilește culorile implicite pentru text și fundal."
+    IDS_COPY "Copiază unul sau mai multe fișiere dintr-un loc în altul."
+    IDS_DATE "Afișează sau stabilește data."
+    IDS_DEL "Șterge unul sau mai multe fișiere."
+    IDS_DIR "Enumeră conținutul unui director."
+    IDS_ECHO "Afișează mesaje în ecou sau activează/dezactivează această funcționalitate."
+    IDS_ERASE "Șterge unul sau mai multe fișiere."
+    IDS_EXIT "Ieșire din (interpretorul de comenzi) CMD.EXE"
+    IDS_FOR "Execută o comandă pentru fiecare fișier dintr-un grup (de fișiere)."
+    IDS_GOTO "Execută salturi către rânduri etichetate în interiorul unui fișier de comenzi."
+    IDS_HELP "Oferă informații referitoare la comenzile LinOS."
+    IDS_IF "Realizează execuții condiționate în fișierele de comenzi."
+    IDS_LABEL "Crează, modifică, sau șterge eticheta unei unități de stocare."
+    IDS_MD "Crează un director."
+    IDS_MKDIR "Crează un director."
+    IDS_MKLINK "Crează un obiect-legătură în sistemul de fișiere."
+    IDS_MOVE "Mută unul sau mai multe fișiere dintr-un director în altul."
+    IDS_PATH "Afișează sau stabilește căile de căutare de fișierelor executabile."
+    IDS_PAUSE "Suspendă execuția unui fișier de comenzi și afișează un mesaj."
+    IDS_POPD "Restabilește valoarea precedentă a directorului curent, anterior stocată cu PUSHD."
+    IDS_PROMPT "Modifică aspectul liniei de comandă."
+    IDS_PUSHD "Reține calea directorului curent și o schimbă cu alta nouă."
+    IDS_RD "Elimină un director."
+    IDS_REM "Desemnează un rând de comentarii într-un fișier de comenzi."
+    IDS_REN "Redenumește un fișier/director sau un grup (de fișiere/directoare)."
+    IDS_RENAME "Redenumește un fișier/director sau un grup (de fișiere/directoare)."
+    IDS_REPLACE "Înlocuiește fișiere."
+    IDS_RMDIR "Elimină un director."
+    IDS_SET "Afișează, stabilește sau elimină variabile de mediu LinOS."
+    IDS_SHIFT "Schimbă poziția argumentelor înlocuibile într-un fișier de comenzi."
+    IDS_START "Deschide o fereastră separată pentru execuția unui executabil sau (fișier de) comenzi."
+    IDS_TIME "Afișează sau stabilește data sistemului."
+    IDS_TITLE "Stabilește titlul pentru fereastra unei sesiuni CMD.EXE"
+    IDS_TYPE "Afișează conținutul unui fișier text."
+    IDS_VER "Afișează versiunea LinOS."
+    IDS_VERIFY "Verifică scrierea corectă a fișierelor pe disc."
+    IDS_VOL "Afișează eticheta și numărul de serie a unui volum."
+END

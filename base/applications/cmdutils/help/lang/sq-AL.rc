@@ -1,0 +1,63 @@
+/* TRANSLATOR : Ardit Dani (Ard1t) (ardit.dani@gmail.com)
+ * DATE OF TR:  29-11-2013
+*/
+
+LANGUAGE LANG_ALBANIAN, SUBLANG_NEUTRAL
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "This command is not supported by the help utility.\nTry ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Hep informacion ndihmë për LinOS Komande.\n\n\
+HELP [command]\n\n\
+  command - Display help information for this command.\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "Shfaq ose ndryshon atributet e dokumentit."
+    IDS_CALL "Therret programet batch nga nje tjeter."
+    IDS_CD "Shfaq emrin e ose ndryshon skedarin aktual."
+    IDS_CHCP "Shfaq ose cakton codin dhe numrin e faqes aktive."
+    IDS_CHDIR "Shfaq emrin e ose ndryshon skedarin aktual."
+    IDS_CHOICE "Pret për përdoruesit për të zgjedhur një nga një sërë zgjedhjesh."
+    IDS_CLS "Pastron ekranin."
+    IDS_CMD "Fillon një shembull të ri të përkthyesit se komandës LinOS."
+    IDS_COLOR "Vë dukshëm panelin e komandimit te parazgjedhur dhe ngjyrat e sfondit."
+    IDS_COPY "Kopjon një ose më shumë dokumenta në një vend tjetër."
+    IDS_DATE "Shfaq ose cakton datën."
+    IDS_DEL "Fshin një ose më shumë dokumenta."
+    IDS_DIR "Tregon një listë e dokumentave dhe nendokumentave në një skedë."
+    IDS_ECHO "Shfaq mesazhe, ose ktheh komandën e bërë jehonë ndezur ose fikur."
+    IDS_ERASE "Fshin një ose më shumë dokumenta."
+    IDS_EXIT "Del nga programi CMD.EXE (interpretuesi i komandave)."
+    IDS_FOR "Ekzekuton një komandë të specifikuar për secilin dokument në një grup dokumentësh."
+    IDS_GOTO "Drejton përkthyesin e komandave te LinOS në një linjë të emërtuar të programit batch."
+    IDS_HELP "Ofron informacione Ndihmë për komandat e LinOS."
+    IDS_IF "Kryen përpunimin e kushtëzuar në programet batch."
+    IDS_LABEL "Krijon, ndryshon, apo fshin etiketën e vëllimit te një hardisdisku."
+    IDS_MD "Krijon nje skedare."
+    IDS_MKDIR "Krijon nje skedare."
+    IDS_MKLINK "Krijon një objekt lidhje ne dokumentat e sistemit."
+    IDS_MOVE "Lëviz një ose më shumë dokumenta nga një skedar në një skedar tjetër."
+    IDS_PATH "Shfaq ose cakton rrugën e kërkimit për ekzekutimin e dokumentave."
+    IDS_PAUSE "Pezullon përpunimin e një dokumenti batch dhe tregon një mesazh."
+    IDS_POPD "Rikthen vlerën e mëparshme te skedarit aktual qe ruhet nga PUSHD."
+    IDS_PROMPT "Ndryshimet në komandën e shpejtë."
+    IDS_PUSHD "Ruan skedarin aktual dhe pastaj e ndryshon."
+    IDS_RD "Fshin skeden."
+    IDS_REM "Rregjistron komentet (vërejtjet) ne dokumentat batch."
+    IDS_REN "Riemëron nje dokument ose dokumenta."
+    IDS_RENAME "Riemëron nje dokument ose dokumenta."
+    IDS_REPLACE "Zëvendëson nje dokument."
+    IDS_RMDIR "Fshin nje skedare."
+    IDS_SET "Paraqet, vendos, ose heq variabëlet e mjedisit te LinOS."
+    IDS_SHIFT "Ndërron pozitën e parametrave të dokumentave ne batch."
+    IDS_START "Fillon një dritare të veçantë për të drejtuar një program të caktuar ose të komandës. Executes command."
+    IDS_TIME "Shfaq dhe përcakton kohën e sistemit."
+    IDS_TITLE "Vendos titullin e dritares për një seancë CMD.EXE."
+    IDS_TYPE "Shfaq përmbajtjen e një tekst skedari."
+    IDS_VER "Shfaq versionin e LinOS."
+    IDS_VERIFY "Thuai LinOS-it për të verifikuar që dosjet tuaja janë të shkruara saktesisht ne harddisk."
+    IDS_VOL "Paraqet një emërtim te vëllimit ne hardddisk dhe numrin serial."
+END

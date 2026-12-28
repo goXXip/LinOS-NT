@@ -1,0 +1,131 @@
+; PROJECT:     LinOS NT Intel Wi-Fi 6 Native 802.11 Miniport
+; LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+; PURPOSE:     Installation file
+; COPYRIGHT:   Copyright 2026 LinOS Team
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %LinOS%
+DriverVer   = 12/24/2026,1.0.0.0
+CatalogFile = netiwxwifi.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%Intel% = Models,NTx86,NTamd64
+
+[Models.NTx86]
+%iwx.2723% = iwx.ndi, PCI\VEN_8086&DEV_2723
+%iwx.02F0% = iwx.ndi, PCI\VEN_8086&DEV_02F0
+%iwx.06F0% = iwx.ndi, PCI\VEN_8086&DEV_06F0
+%iwx.34F0% = iwx.ndi, PCI\VEN_8086&DEV_34F0
+%iwx.3DF0% = iwx.ndi, PCI\VEN_8086&DEV_3DF0
+%iwx.43F0% = iwx.ndi, PCI\VEN_8086&DEV_43F0
+%iwx.4DF0% = iwx.ndi, PCI\VEN_8086&DEV_4DF0
+%iwx.A0F0% = iwx.ndi, PCI\VEN_8086&DEV_A0F0
+%iwx.2725% = iwx.ndi, PCI\VEN_8086&DEV_2725
+%iwx.2726% = iwx.ndi, PCI\VEN_8086&DEV_2726
+%iwx.51F0% = iwx.ndi, PCI\VEN_8086&DEV_51F0
+%iwx.51F1% = iwx.ndi, PCI\VEN_8086&DEV_51F1
+%iwx.54F0% = iwx.ndi, PCI\VEN_8086&DEV_54F0
+%iwx.7A70% = iwx.ndi, PCI\VEN_8086&DEV_7A70
+%iwx.7AF0% = iwx.ndi, PCI\VEN_8086&DEV_7AF0
+%iwx.7F70% = iwx.ndi, PCI\VEN_8086&DEV_7F70
+%iwx.7E40% = iwx.ndi, PCI\VEN_8086&DEV_7E40
+
+[Models.NTamd64]
+%iwx.2723% = iwx.ndi, PCI\VEN_8086&DEV_2723
+%iwx.02F0% = iwx.ndi, PCI\VEN_8086&DEV_02F0
+%iwx.06F0% = iwx.ndi, PCI\VEN_8086&DEV_06F0
+%iwx.34F0% = iwx.ndi, PCI\VEN_8086&DEV_34F0
+%iwx.3DF0% = iwx.ndi, PCI\VEN_8086&DEV_3DF0
+%iwx.43F0% = iwx.ndi, PCI\VEN_8086&DEV_43F0
+%iwx.4DF0% = iwx.ndi, PCI\VEN_8086&DEV_4DF0
+%iwx.A0F0% = iwx.ndi, PCI\VEN_8086&DEV_A0F0
+%iwx.2725% = iwx.ndi, PCI\VEN_8086&DEV_2725
+%iwx.2726% = iwx.ndi, PCI\VEN_8086&DEV_2726
+%iwx.51F0% = iwx.ndi, PCI\VEN_8086&DEV_51F0
+%iwx.51F1% = iwx.ndi, PCI\VEN_8086&DEV_51F1
+%iwx.54F0% = iwx.ndi, PCI\VEN_8086&DEV_54F0
+%iwx.7A70% = iwx.ndi, PCI\VEN_8086&DEV_7A70
+%iwx.7AF0% = iwx.ndi, PCI\VEN_8086&DEV_7AF0
+%iwx.7F70% = iwx.ndi, PCI\VEN_8086&DEV_7F70
+%iwx.7E40% = iwx.ndi, PCI\VEN_8086&DEV_7E40
+
+[iwx.ndi]
+Characteristics = 0x84
+*IfType = 71
+*MediaType = 16
+*PhysicalMediaType = 9
+BusType         = 5
+AddReg          = iwx.reg
+CopyFiles       = iwx.CopyFiles
+
+[iwx.ndi.Services]
+AddService = iwxwifi, 2, iwx.Service, iwx.EventLog
+
+[iwx.ndi.HW]
+AddReg = iwx.hw.reg
+
+[iwx.hw.reg]
+HKR, "Interrupt Management", , 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", , 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+
+[iwx.reg]
+HKR, ,                   *IfType,    0x00010001, 71
+HKR, ,                   *MediaType, 0x00010001, 16
+HKR, ,                   *PhysicalMediaType, 0x00010001, 9
+HKR, Ndi,               Service,    0, "iwxwifi"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "nativewifi"
+
+[iwx.CopyFiles]
+iwxwifi.sys
+
+[iwx.Service]
+DisplayName    = %iwx.ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\iwxwifi.sys
+LoadOrderGroup = NDIS
+
+[iwx.EventLog]
+AddReg = iwx.EventLog.Reg
+
+[iwx.EventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+iwxwifi.sys = 1
+
+[Strings]
+LinOS          = "LinOS Team"
+Intel          = "Intel"
+iwx.ServiceDesc = "LinOS Intel Wi-Fi 6 Driver"
+DiskName       = "LinOS Intel Wi-Fi 6 Driver Installation Disk"
+iwx.2723 = "Intel(R) Wi-Fi 6 AX200"
+iwx.02F0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.06F0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.34F0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.3DF0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.43F0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.4DF0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.A0F0 = "Intel(R) Wi-Fi 6 AX201"
+iwx.2725 = "Intel(R) Wi-Fi 6E AX210"
+iwx.2726 = "Intel(R) Wi-Fi 6E AX211"
+iwx.51F0 = "Intel(R) Wi-Fi 6E AX211"
+iwx.51F1 = "Intel(R) Wi-Fi 6E AX211"
+iwx.54F0 = "Intel(R) Wi-Fi 6E AX211"
+iwx.7A70 = "Intel(R) Wi-Fi 6E AX211"
+iwx.7AF0 = "Intel(R) Wi-Fi 6E AX211"
+iwx.7F70 = "Intel(R) Wi-Fi 6E AX211"
+iwx.7E40 = "Intel(R) Wi-Fi 6E AX211"

@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LinOS"
+            }
+        ],
+        "Description": "LinOS Cam pencere süsü",
+        "Id": "linos-cam",
+        "License": "GPL-2.0-or-later",
+        "Name": "LinOS Cam",
+        "Version": "1.0"
+    }
+}

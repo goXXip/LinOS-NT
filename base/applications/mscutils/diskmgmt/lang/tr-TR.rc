@@ -1,0 +1,176 @@
+/*
+ * PROJECT:     LiberNT Disk Management
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+ * PURPOSE:     English (United States) resources
+ * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_NEWVOLUME DIALOGEX 0, 0, 360, 200
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Yeni Birim"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", IDC_SZ_TITLE, 12, 10, 336, 12
+    LTEXT "Yeni birimin boş alanın ne kadarını kullanacağını seçin.", -1, 12, 24, 336, 10
+    CONTROL "", IDC_SZ_SLIDER, TRACKBAR_CLASSA, TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 8, 42, 344, 20
+    LTEXT "", IDC_SZ_SUMMARY, 12, 74, 336, 10
+    LTEXT "&Boyut (MB):", -1, 12, 94, 74, 10
+    EDITTEXT IDC_SZ_SIZE, 90, 92, 80, 14, ES_NUMBER
+    CONTROL "", IDC_SZ_SPIN, UPDOWN_CLASSA, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT "", IDC_SZ_RANGE, 178, 94, 170, 10
+    LTEXT "&Ad:", -1, 12, 114, 74, 10
+    EDITTEXT IDC_SZ_NAME, 90, 112, 150, 14, ES_AUTOHSCROLL
+    LTEXT "B&içim:", -1, 12, 134, 74, 10
+    COMBOBOX IDC_SZ_FS, 90, 132, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Sürücü &harfi:", -1, 12, 154, 74, 10
+    COMBOBOX IDC_SZ_LETTER, 90, 152, 100, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "Ekle", IDOK, 232, 178, 58, 14
+    PUSHBUTTON "İptal", IDCANCEL, 294, 178, 58, 14
+END
+
+IDD_RESIZE DIALOGEX 0, 0, 360, 136
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Birimi Yeniden Boyutlandır"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", IDC_SZ_TITLE, 12, 10, 336, 12
+    LTEXT "Birimi küçültün veya ardındaki boş alana doğru büyütün.", -1, 12, 24, 336, 10
+    CONTROL "", IDC_SZ_SLIDER, TRACKBAR_CLASSA, TBS_HORZ | TBS_NOTICKS | WS_TABSTOP, 8, 42, 344, 20
+    LTEXT "", IDC_SZ_SUMMARY, 12, 74, 336, 10
+    LTEXT "&Boyut (MB):", -1, 12, 94, 74, 10
+    EDITTEXT IDC_SZ_SIZE, 90, 92, 80, 14, ES_NUMBER
+    CONTROL "", IDC_SZ_SPIN, UPDOWN_CLASSA, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 0, 0, 0, 0
+    LTEXT "", IDC_SZ_RANGE, 178, 94, 170, 10
+    DEFPUSHBUTTON "Boyutlandır", IDOK, 232, 114, 58, 14
+    PUSHBUTTON "İptal", IDCANCEL, 294, 114, 58, 14
+END
+
+IDD_ERASE DIALOGEX 0, 0, 300, 150
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Temizle"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", IDC_ER_TITLE, 12, 10, 276, 12
+    LTEXT "Temizleme, içindeki bütün verileri yok eder ve geri alınamaz. Bir ad girin ve biçim seçin.", -1, 12, 26, 276, 18
+    LTEXT "&Ad:", -1, 12, 54, 64, 10
+    EDITTEXT IDC_ER_NAME, 80, 52, 150, 14, ES_AUTOHSCROLL
+    LTEXT "B&içim:", -1, 12, 74, 64, 10
+    COMBOBOX IDC_ER_FS, 80, 72, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "&Düzen:", IDC_ER_SCHEME_LABEL, 12, 94, 64, 10
+    COMBOBOX IDC_ER_SCHEME, 80, 92, 150, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX "&Hızlı temizleme", IDC_ER_QUICK, 80, 94, 150, 10
+    DEFPUSHBUTTON "Temizle", IDOK, 174, 126, 58, 14
+    PUSHBUTTON "İptal", IDCANCEL, 236, 126, 58, 14
+END
+
+IDD_WORK DIALOGEX 0, 0, 260, 64
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION
+CAPTION ""
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", IDC_WORK_TEXT, 12, 10, 236, 10
+    LTEXT "", IDC_WORK_STATUS, 12, 24, 236, 10
+    CONTROL "", IDC_WORK_PROGRESS, PROGRESS_CLASSA, PBS_MARQUEE, 12, 40, 236, 10
+END
+
+IDD_CHECK DIALOGEX 0, 0, 320, 224
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION ""
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "", IDC_WORK_TEXT, 12, 10, 296, 10
+    LTEXT "", IDC_WORK_STATUS, 12, 24, 296, 10
+    CONTROL "", IDC_WORK_PROGRESS, PROGRESS_CLASSA, PBS_MARQUEE, 12, 38, 296, 10
+    EDITTEXT IDC_WORK_OUTPUT, 12, 54, 296, 140, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON "İptal", IDCANCEL, 250, 202, 58, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_APPTITLE "Disk Yönetimi"
+    IDS_CAT_INTERNAL "Dahili"
+    IDS_CAT_EXTERNAL "Harici"
+    IDS_CAT_IMAGE "Disk Görüntüleri"
+    IDS_DISK_N "Disk %lu"
+    IDS_UNKNOWN "Bilinmiyor"
+    IDS_UNTITLED "Adsız"
+    IDS_NONE "Yok"
+    IDS_RAW "RAW"
+    IDS_KIND_DATA "Temel veri bölümü"
+    IDS_KIND_PRIMARY "Birincil bölüm"
+    IDS_KIND_ESP "EFI Sistem Bölümü"
+    IDS_KIND_MSR "Microsoft Ayrılmış"
+    IDS_KIND_RECOVERY "Kurtarma Bölümü"
+    IDS_KIND_OTHER "Bölüm"
+    IDS_KIND_FREE "Ayrılmamış"
+    IDS_SCHEME_GPT "GUID Bölüm Tablosu (GPT)"
+    IDS_SCHEME_MBR "Ana Önyükleme Kaydı (MBR)"
+    IDS_SCHEME_RAW "Hazırlanmamış"
+    IDS_SYSTEM_VOLUME "LinOS sistem birimi"
+    IDS_BOOT_PARTITION "Önyükleme yöneticisi kullanıyor"
+    IDS_CAPTION_PARTITIONS "%lu bölüm"
+    IDS_LOCATION "Disk %lu, bölüm %lu"
+    IDS_USAGE "%s dolu • %s boş"
+    IDS_COL_NAME "Ad"
+    IDS_COL_TYPE "Tür"
+    IDS_COL_FS "Dosya Sistemi"
+    IDS_COL_CAPACITY "Kapasite"
+    IDS_COL_FREE "Boş"
+    IDS_INFO_UNALLOCATED "Ayrılmamış:"
+    IDS_INFO_SECTOR "Sektör boyutu:"
+    IDS_INFO_DEVICE "Aygıt:"
+    IDS_INFO_DISKID "Disk kimliği:"
+    IDS_INFO_SERIAL "Seri numarası:"
+    IDS_INFO_MOUNT "Bağlama noktası:"
+    IDS_INFO_OFFSET "Başlangıç:"
+    IDS_INFO_VOLSERIAL "Birim seri no:"
+    IDS_TB_NEW "&Yeni"
+    IDS_TB_DELETE "&Sil"
+    IDS_TB_CHECK "&Denetle"
+    IDS_TB_RESIZE "&Boyutlandır"
+    IDS_TB_ERASE "&Temizle"
+    IDS_TB_MOUNT "B&ağla"
+    IDS_TB_UNMOUNT "&Çıkar"
+    IDS_TB_INFO "B&ilgi"
+    IDS_TB_REFRESH "&Yenile"
+    IDS_NEW_VOLUME "Yeni Birim"
+    IDS_NEW_TITLE "%s diskine birim ekle"
+    IDS_RESIZE_TITLE "%s birimini boyutlandır"
+    IDS_SIZE_RANGE "%s ile %s arası"
+    IDS_RESIZE_GROW "%s (%s büyür)"
+    IDS_RESIZE_SHRINK "%s (%s boşalır)"
+    IDS_LETTER_AUTO "Kendiliğinden"
+    IDS_LETTER_NONE "Yok"
+    IDS_DELETE_MAIN "%s silinsin mi?"
+    IDS_DELETE_CONTENT "Bölüm diskten kaldırılır ve içindeki bütün veriler kaybolur."
+    IDS_ERASE_TITLE "%s birimini temizle"
+    IDS_ERASE_MAIN "%s temizlensin mi?"
+    IDS_ERASE_CONTENT "Bu birimdeki bütün veriler kaybolur."
+    IDS_ERASE_DISK_CONTENT "Bu diskteki bütün bölümler kaldırılır ve içindeki bütün veriler kaybolur."
+    IDS_WORK_CREATE "Birim oluşturuluyor"
+    IDS_WORK_ERASE "Temizleniyor"
+    IDS_WORK_CHECK "Birim denetleniyor"
+    IDS_WORK_SHRINK "Birim küçültülüyor"
+    IDS_WORK_EXTEND "Birim büyütülüyor"
+    IDS_STATUS_PARTITION "Bölüm tablosu yazılıyor..."
+    IDS_STATUS_WAITING "Birimin görünmesi bekleniyor..."
+    IDS_STATUS_FORMATTING "Biçimlendiriliyor..."
+    IDS_STATUS_ERASING "Disk temizleniyor..."
+    IDS_STATUS_SHRINKING "Veriler taşınıyor ve küçültülüyor..."
+    IDS_STATUS_EXTENDING "Büyütülüyor..."
+    IDS_STATUS_DONE "Bitti."
+    IDS_STATUS_FAILED "İşlem başarısız oldu."
+    IDS_ERR_PARTITION "Bölüm tablosu güncellenemedi."
+    IDS_ERR_NOVOLUME "Yeni birim görünmedi."
+    IDS_ERR_FORMAT "Birim biçimlendirilemedi."
+    IDS_ERR_LETTER "Sürücü harfi değiştirilemedi."
+    IDS_ERR_CHECK "Denetim birimde sorun buldu."
+    IDS_ERR_RESIZE "Birim yeniden boyutlandırılamadı."
+    IDS_ERR_NOROOM "Bu birim yeniden boyutlandırılamaz: boşaltılacak alan da ardında boş alan da yok."
+    IDS_ERR_INUSE "Birim kullanılıyor. Onu kullanan programları kapatıp yeniden deneyin."
+    IDS_ERR_BUSY "İptal edilen denetim hâlâ duruyor. Biraz sonra yeniden deneyin."
+    IDS_ERR_READONLY "Bu birim salt okunur, yeniden boyutlandırılamaz. İçinde hazırda bekletilen veya Hızlı Başlatma ile kapatılan bir Windows varsa Windows'u açıp tam kapatın, sonra yeniden deneyin."
+    IDS_CLOSE "Kapat"
+END

@@ -1,0 +1,159 @@
+; PROJECT:     LiberNT Basic Ethernet Driver
+; LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+; PURPOSE:     Installation file for Ethernet adapters that wait for their own driver
+; COPYRIGHT:   Copyright 2026 LiberNT
+
+[Version]
+Signature  = "$Windows NT$"
+LayoutFile = layout.inf
+Class      = Net
+ClassGUID  = {4D36E972-E325-11CE-BFC1-08002BE10318}
+Provider   = %LiberNT%
+DriverVer  = 06/21/2006,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%BasicMfg% = BasicMfg
+
+; Only compatible IDs, so that any driver made for the adapter ranks above this one.
+[BasicMfg]
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8125
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_2502
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_2600
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_3000
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8126
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8162
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1063
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1062
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1073
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1083
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_2060
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_2062
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1091
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_1090
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_10A1
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_10A0
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_E091
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_E0A1
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_1969&DEV_E0B1
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_01C3
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0066
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_00D6
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0086
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_008C
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_00DF
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_00E6
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0056
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0057
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0037
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0038
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0268
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0269
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0372
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0373
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_03E5
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_03E6
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_03EE
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_03EF
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0450
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0451
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0452
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0453
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_054C
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_054D
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_054E
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_054F
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_07DC
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_07DD
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_07DE
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_07DF
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0760
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0761
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0762
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0763
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0AB0
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0AB1
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0AB2
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0AB3
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10DE&DEV_0D7D
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8136
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8161
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8167
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8168
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_10EC&DEV_8169
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1029
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1030
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1059
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1209
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1229
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1031
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1032
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1033
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1034
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1038
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1039
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_103A
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_103B
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_103C
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_103D
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_103E
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1050
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1051
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1052
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1053
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1054
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1055
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1056
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1057
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1064
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1065
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1066
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1067
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1068
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1069
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_106A
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_106B
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1091
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1092
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1093
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1094
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_1095
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_10FE
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_2449
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_2459
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_245D
+%BasicNet.DeviceDesc% = BasicNet_Inst.ndi,,PCI\VEN_8086&DEV_27DC
+
+[BasicNet_Inst.ndi.NT]
+Characteristics = 0x4
+*IfType = 6
+*MediaType = 0
+*PhysicalMediaType = 14
+BusType = 5
+AddReg = BasicNet_AddReg.NT
+CopyFiles = BasicNet_CopyFiles.NT
+
+[BasicNet_CopyFiles.NT]
+basicnet.sys
+
+[BasicNet_AddReg.NT]
+HKR, Ndi,            Service,    0, "basicnet"
+HKR, Ndi\Interfaces, UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces, LowerRange, 0, "ethernet"
+
+[BasicNet_Inst.ndi.NT.Services]
+AddService = basicnet, 0x00000002, BasicNet_Service_Inst
+
+[BasicNet_Service_Inst]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\basicnet.sys
+LoadOrderGroup = NDIS
+
+[Strings]
+LiberNT = "LinOS Project"
+BasicMfg = "(Standard Ethernet adapters)"
+BasicNet.DeviceDesc = "Basic Ethernet Adapter"

@@ -1,0 +1,191 @@
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_DEVICES DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_DEVICE_HINT, 7, 7, 238, 10
+    LISTBOX IDC_DEVICE_LIST, 7, 20, 238, 170, LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON "&Dene", IDC_TEST, 7, 197, 60, 14
+    PUSHBUTTON "&Varsayılan", IDC_SET_DEFAULT, 121, 197, 60, 14
+    PUSHBUTTON "&Özellikler", IDC_PROPERTIES, 185, 197, 60, 14
+END
+
+IDD_SCHEME DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Ses düzeni, sistem ve program olaylarında çalan seslerdir. Bir düzen seçin veya değiştirdiğiniz düzeni kaydedin.", -1, 7, 7, 238, 18
+    LTEXT "Ses &Düzeni:", -1, 7, 30, 120, 8
+    COMBOBOX IDC_SCHEMES, 7, 40, 130, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Kaydet...", IDC_SAVE_SCHEME, 141, 39, 50, 14
+    PUSHBUTTON "&Sil", IDC_DELETE_SCHEME, 195, 39, 50, 14
+    LTEXT "Bir sesi değiştirmek için listeden olaya tıklayın, sonra sesini seçin.", -1, 7, 60, 238, 18
+    LTEXT "Program &Olayları:", -1, 7, 83, 120, 8
+    CONTROL "", IDC_EVENTS, WC_TREEVIEW, TVS_HASBUTTONS | TVS_LINESATROOT | TVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 93, 238, 88
+    LTEXT "S&esler:", -1, 7, 186, 100, 8
+    COMBOBOX IDC_SOUNDS, 7, 197, 130, 150, CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Dene", IDC_TEST, 141, 196, 50, 14
+    PUSHBUTTON "&Gözat...", IDC_BROWSE, 195, 196, 50, 14
+END
+
+IDD_COMMUNICATIONS DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Bilgisayarınızla telefon görüşmesi yaparken diğer seslerin düzeyi kendiliğinden ayarlanabilir.", -1, 7, 7, 238, 18
+    LTEXT "Görüşme algılandığında:", -1, 7, 34, 238, 8
+    AUTORADIOBUTTON "Diğer bütün sesleri &kapat", IDC_MUTE_OTHERS, 14, 47, 220, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "Diğer sesleri %80 &azalt", IDC_REDUCE_80, 14, 60, 220, 10
+    AUTORADIOBUTTON "Diğer sesleri %50 a&zalt", IDC_REDUCE_50, 14, 73, 220, 10
+    AUTORADIOBUTTON "&Hiçbir şey yapma", IDC_DO_NOTHING, 14, 86, 220, 10
+END
+
+IDD_SAVE_SCHEME DIALOGEX 0, 0, 200, 62
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Düzeni Kaydet"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Ses düzeninin &adı:", -1, 7, 7, 186, 8
+    EDITTEXT IDC_SCHEME_NAME, 7, 18, 186, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON "Tamam", IDOK, 89, 41, 50, 14, WS_DISABLED
+    PUSHBUTTON "İptal", IDCANCEL, 143, 41, 50, 14
+END
+
+IDD_DEVICE_GENERAL DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON "", IDC_DEVICE_ICON, 7, 7, 21, 20
+    EDITTEXT IDC_DEVICE_NAME, 40, 10, 205, 13, ES_AUTOHSCROLL | ES_READONLY
+    GROUPBOX "Denetleyici Bilgisi", -1, 7, 36, 238, 34
+    LTEXT "", IDC_CONTROLLER, 16, 50, 220, 10, SS_ENDELLIPSIS | SS_NOPREFIX
+    GROUPBOX "Giriş Bilgisi", -1, 7, 78, 238, 60
+    LTEXT "", IDC_JACKS, 16, 92, 220, 40, SS_NOPREFIX
+END
+
+IDD_DEVICE_LEVELS DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX "&Ses Düzeyi", -1, 7, 7, 238, 52
+    CONTROL "", IDC_LEVEL, TRACKBAR_CLASS, TBS_HORZ | TBS_NOTICKS | TBS_BOTH | WS_TABSTOP, 12, 20, 200, 18
+    RTEXT "", IDC_LEVEL_TEXT, 214, 24, 24, 8
+    AUTOCHECKBOX "Sesi &Kapat", IDC_MUTE, 16, 42, 100, 10, WS_TABSTOP
+    GROUPBOX "&Denge", -1, 7, 66, 238, 40
+    LTEXT "Sol", -1, 16, 84, 24, 8
+    CONTROL "", IDC_BALANCE, TRACKBAR_CLASS, TBS_HORZ | TBS_AUTOTICKS | WS_TABSTOP, 42, 80, 168, 20
+    RTEXT "Sağ", -1, 212, 84, 26, 8
+END
+
+IDD_DEVICE_ADVANCED DIALOGEX 0, 0, 252, 218
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+FONT 8, "MS Shell Dlg"
+BEGIN
+    GROUPBOX "Varsayılan Biçim", -1, 7, 7, 238, 60
+    LTEXT "Paylaşımlı kipte kullanılacak örnekleme hızını ve bit derinliğini seçin.", -1, 16, 20, 220, 18
+    COMBOBOX IDC_FORMATS, 16, 44, 165, 150, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON "&Dene", IDC_TEST, 186, 43, 50, 14
+    PUSHBUTTON "&Varsayılana Dön", IDC_RESTORE, 165, 196, 80, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_NAME "Ses"
+    IDS_DESCRIPTION "Ses aygıtlarını yapılandırın veya bilgisayarınızın ses düzenini değiştirin."
+    IDS_PLAYBACK "Kayıttan Yürütme"
+    IDS_RECORDING "Kayıt"
+    IDS_SOUNDS "Sesler"
+    IDS_COMMUNICATIONS "İletişim"
+    IDS_PLAYBACK_HINT "Ayarlarını değiştirmek için bir çalma aygıtı seçin:"
+    IDS_RECORDING_HINT "Ayarlarını değiştirmek için bir kayıt aygıtı seçin:"
+    IDS_NO_PLAYBACK "Yüklü ses aygıtı yok."
+    IDS_NO_RECORDING "Yüklü kayıt aygıtı yok."
+    IDS_DEFAULT_DEVICE "Varsayılan Aygıt"
+    IDS_DEFAULT_CALLS "Varsayılan İletişim Aygıtı"
+    IDS_READY "Hazır"
+    IDS_DISABLED "Devre dışı"
+    IDS_UNPLUGGED "Takılı değil"
+    IDS_MENU_DEFAULT "&Varsayılan Aygıt Yap"
+    IDS_MENU_CALLS "Varsayılan &İletişim Aygıtı Yap"
+    IDS_MENU_TEST "&Dene"
+    IDS_MENU_DISCONNECTED "&Bağlı Olmayan Aygıtları Göster"
+    IDS_MENU_PROPERTIES "&Özellikler"
+    IDS_GENERAL "Genel"
+    IDS_LEVELS "Düzeyler"
+    IDS_ADVANCED "Gelişmiş"
+    IDS_FORMAT "%u kanal, %u bit, %u Hz"
+    IDS_NO_JACK "Giriş bilgisi yok."
+    IDS_JACK "%s %s"
+    IDS_NO_SOUND "(Yok)"
+    IDS_NO_SCHEME "Ses Yok"
+    IDS_MODIFIED " (değiştirildi)"
+    IDS_WAVE_FILTER "Ses Dosyaları (*.wav)|*.wav|"
+    IDS_BROWSE_TITLE "Ses seçin"
+    IDS_DELETE_SCHEME "Bu ses düzeni silinsin mi?"
+    IDS_REPLACE_SCHEME "Bu adda bir ses düzeni zaten var. Değiştirilsin mi?"
+    IDS_CANNOT_PLAY "Ses çalınamıyor. Aygıtı veya dosyayı başka bir program kullanıyor olabilir."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_JACK_PLACE + 1 "Arka"
+    IDS_JACK_PLACE + 2 "Ön"
+    IDS_JACK_PLACE + 3 "Sol"
+    IDS_JACK_PLACE + 4 "Sağ"
+    IDS_JACK_PLACE + 5 "Üst"
+    IDS_JACK_PLACE + 6 "Alt"
+    IDS_JACK_PLACE + 7 "Arka panel"
+    IDS_JACK_PLACE + 8 "Yükseltici kart"
+    IDS_JACK_PLACE + 9 "Kapağın içi"
+    IDS_JACK_PLACE + 10 "Sürücü yuvası"
+    IDS_JACK_PLACE + 11 "HDMI"
+    IDS_JACK_PLACE + 12 "Kapağın dışı"
+    IDS_JACK_PLACE + 13 "ATAPI"
+    IDS_JACK_KIND + 1 "3,5 mm giriş"
+    IDS_JACK_KIND + 2 "6,3 mm giriş"
+    IDS_JACK_KIND + 3 "iç bağlayıcı"
+    IDS_JACK_KIND + 4 "RCA giriş"
+    IDS_JACK_KIND + 5 "optik giriş"
+    IDS_JACK_KIND + 6 "dijital bağlayıcı"
+    IDS_JACK_KIND + 7 "analog bağlayıcı"
+    IDS_JACK_KIND + 8 "DIN bağlayıcı"
+    IDS_JACK_KIND + 9 "XLR bağlayıcı"
+    IDS_JACK_KIND + 10 "modem girişi"
+    IDS_JACK_KIND + 11 "birleşik giriş"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_EVENT_FIRST "Varsayılan Bip"
+    IDS_EVENT_FIRST + 1 "Program Hatası"
+    IDS_EVENT_FIRST + 2 "Programı Kapat"
+    IDS_EVENT_FIRST + 3 "Kritik Pil Uyarısı"
+    IDS_EVENT_FIRST + 4 "Aygıt Bağlandı"
+    IDS_EVENT_FIRST + 5 "Aygıt Çıkarıldı"
+    IDS_EVENT_FIRST + 6 "Aygıt Bağlanamadı"
+    IDS_EVENT_FIRST + 7 "Geri Dönüşüm Kutusunu Boşalt"
+    IDS_EVENT_FIRST + 8 "Düşük Pil Uyarısı"
+    IDS_EVENT_FIRST + 9 "Ekranı Kapla"
+    IDS_EVENT_FIRST + 10 "Menü Komutu"
+    IDS_EVENT_FIRST + 11 "Menü Açılışı"
+    IDS_EVENT_FIRST + 12 "Simge Durumuna Küçült"
+    IDS_EVENT_FIRST + 13 "Yeni Posta Bildirimi"
+    IDS_EVENT_FIRST + 14 "Gezinti Başlangıcı"
+    IDS_EVENT_FIRST + 15 "Program Aç"
+    IDS_EVENT_FIRST + 16 "Yazdırma Bitti"
+    IDS_EVENT_FIRST + 17 "Aşağı Geri Yükle"
+    IDS_EVENT_FIRST + 18 "Yukarı Geri Yükle"
+    IDS_EVENT_FIRST + 19 "Yıldız"
+    IDS_EVENT_FIRST + 21 "Ünlem"
+    IDS_EVENT_FIRST + 22 "Sistemden Çıkış"
+    IDS_EVENT_FIRST + 23 "Kritik Durma"
+    IDS_EVENT_FIRST + 24 "Sistem Bildirimi"
+    IDS_EVENT_FIRST + 25 "Soru"
+    IDS_EVENT_FIRST + 26 "Sistem Açılışı"
+    IDS_EVENT_FIRST + 27 "Başlat Menüsü"
+    IDS_EVENT_FIRST + 28 "Oturum Kapatma"
+    IDS_EVENT_FIRST + 29 "Oturum Açma"
+    IDS_EVENT_FIRST + 30 "Dosya Gezgini"
+    IDS_EVENT_FIRST + 32 "LinOS"
+END

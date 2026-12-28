@@ -1,0 +1,61 @@
+/* TRANSLATOR: 2013, 2014 Erdem Ersoy (eersoy93) (erdemersoy [at] erdemersoy [dot] net) */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_LOGGEDOUTSAS "Hoşgeldiniz!"
+    IDS_PRESSCTRLALTDELETE "Oturum açmak için Ctrl-Alt-Del tuşlarına birlikte basınız."
+    IDS_ASKFORUSER "Kullanıcı Adı: "
+    IDS_ASKFORPASSWORD "Şifre: "
+END
+
+/* Shutdown Dialog Strings */
+STRINGTABLE
+BEGIN
+    IDS_SHUTDOWN_SHUTDOWN "Bilgisayarı Kapat"
+    IDS_SHUTDOWN_RESTART "Yeniden Başlat"
+    IDS_SHUTDOWN_SLEEP "Uykuya Geçir"
+    IDS_SHUTDOWN_HIBERNATE "Hazırda Beklet"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_LOGONUI_HINT_SIGNIN "Oturum açmak için bir tuşa basın ya da tıklayın"
+    IDS_LOGONUI_HINT_UNLOCK "Kilidi açmak için bir tuşa basın ya da tıklayın"
+    IDS_LOGONUI_HINT_CAD_SIGNIN "Oturum açmak için Ctrl+Alt+Delete tuşlarına basın"
+    IDS_LOGONUI_HINT_CAD_UNLOCK "Kilidi açmak için Ctrl+Alt+Delete tuşlarına basın"
+    IDS_LOGONUI_USERNAME "Kullanıcı adı"
+    IDS_LOGONUI_PASSWORD "Parola"
+    IDS_LOGONUI_OTHER_USER "Başka kullanıcı"
+    IDS_LOGONUI_WELCOME "Hoş geldiniz"
+    IDS_LOGONUI_CAPSLOCK "Caps Lock açık"
+    IDS_LOGONUI_WRONG_PASSWORD "Kullanıcı adı ya da parola yanlış. Yeniden deneyin."
+    IDS_LOGONUI_DISABLED "Bu hesap devre dışı."
+    IDS_LOGONUI_LOCKED_OUT "Bu hesap kilitlendi. Daha sonra yeniden deneyin ya da bir yöneticiye başvurun."
+    IDS_LOGONUI_ACCOUNT_EXPIRED "Bu hesabın süresi doldu."
+    IDS_LOGONUI_LOGON_HOURS "Bu hesap şu saatte oturum açamaz."
+    IDS_LOGONUI_WORKSTATION "Bu hesap bu bilgisayarda oturum açamaz."
+    IDS_LOGONUI_RESTRICTION "Bu hesap şu anda oturum açamaz."
+    IDS_LOGONUI_FAILED "Oturum açılamadı. Yeniden deneyin."
+    IDS_LOGONUI_PASSWORD_EXPIRED "Parolanızın süresi doldu. Sürdürmek için yeni bir parola seçin."
+    IDS_LOGONUI_PASSWORD_MUST_CHANGE "İlk kez oturum açmadan önce yeni bir parola seçin."
+    IDS_LOGONUI_UNLOCK_OTHER "Bu bilgisayarın kilidini yalnızca %s ya da bir yönetici açabilir."
+    IDS_LOGONUI_LOCK "Kilitle"
+    IDS_LOGONUI_SIGN_OUT "Oturumu kapat"
+    IDS_LOGONUI_CHANGE_PASSWORD "Parola değiştir"
+    IDS_LOGONUI_TASK_MANAGER "Görev Yöneticisi"
+    IDS_LOGONUI_CANCEL "İptal"
+    IDS_LOGONUI_OLD_PASSWORD "Eski parola"
+    IDS_LOGONUI_NEW_PASSWORD "Yeni parola"
+    IDS_LOGONUI_CONFIRM_PASSWORD "Yeni parola (yeniden)"
+    IDS_LOGONUI_MISMATCH "Parolalar aynı değil."
+    IDS_LOGONUI_CHANGE_FAILED "Parola değiştirilemedi. Eski parolayı denetleyip yeniden deneyin."
+    IDS_LOGONUI_PASSWORD_RULES "Yeni parola, parola kurallarına uymuyor."
+    IDS_LOGONUI_OK "Tamam"
+    IDS_LOGONUI_CHANGED "Parolanız değiştirildi."
+    IDS_LOGONUI_EMERGENCY_TITLE "Acil yeniden başlatma"
+    IDS_LOGONUI_EMERGENCY_TEXT "Hemen yeniden başlatmak için Tamam'ı seçin. Kaydetmedikleriniz kaybolur. Bunu yalnızca son çare olarak kullanın."
+    IDS_LOGONUI_SIGN_IN "Oturum aç"
+    IDS_LOGONUI_DATE_FORMAT "d MMMM dddd"
+END

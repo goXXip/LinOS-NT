@@ -1,0 +1,436 @@
+/*
+ * PROJECT:     LiberNT IP Helper Monitor
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Chinese (Simplified) resource file
+ * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
+ */
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+STRINGTABLE
+BEGIN
+    IDS_HLP_IP_ADD "将配置项添加到表中。\n"
+    IDS_HLP_IP_ADD_ADDRESS     "将 IP 地址添加到指定的接口。\n"
+    IDS_HLP_IP_ADD_ADDRESS_EX  "\n用法: %1!s! [name=]<string> [[addr=]IP address [mask=]IP subnet mask]\n\
+       [[gateway=]IP address [gwmetric=]integer]\n\n\
+参数:\n\n\
+      name         - IP 接口的名称。\n\
+      addr         - 要为该接口添加的 IP 地址。\n\
+      mask         - 指定 IP 地址的子网掩码。\n\
+      gateway      - 指定 IP 地址的默认网关。\n\
+      gwmetric     - 默认网关的跃点数。\n\n\
+注释: 向接口添加 IP 地址和默认网关。如果该接口启用了 DHCP，\n\
+      DHCP 将被禁用。\n\n\
+示例:\n\n\
+       %1!s! ""本地连接"" 10.0.0.2  255.0.0.0\n\
+       %1!s! ""本地连接"" gateway=10.0.0.3 gwmetric=2\n\n\
+       第一个命令将子网掩码为 255.0.0.0 的静态 IP 地址 10.0.0.2\n\
+       添加到“本地连接”接口。第二个命令将 IP 地址 10.0.0.3\n\
+       添加为此接口的第二个默认网关，网关跃点数为 2。\n"
+
+    IDS_HLP_IP_ADD_DNS    "添加静态 DNS 服务器地址。\n"
+    IDS_HLP_IP_ADD_DNS_EX "\n用法: %1!s! [name=]<string> [addr=]<IP address> [[index=]<integer>]\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 要添加 DNS 服务器的接口的名称。\n\
+      addr         - 要添加的 DNS 服务器的 IP 地址。\n\
+      index        - 指定所指定 DNS 服务器地址的索引(优先级)。\n\n\
+注释: 将新的 DNS 服务器 IP 地址添加到静态配置的列表中。\n\
+      默认情况下，DNS 服务器添加到列表末尾。如果指定了索引，\n\
+      DNS 服务器将被放在列表中的该位置，其他服务器将依次下移。\n\
+      如果之前通过 DHCP 获取了 DNS 服务器，新地址将替换旧列表。\n\n\
+示例:\n\n\
+       %1!s! ""本地连接"" 10.0.0.1\n\
+       %1!s! ""本地连接"" 10.0.0.3 index=2\n"
+
+    IDS_HLP_IP_DELETE            "从表中删除配置项。\n"
+    IDS_HLP_IP_DELETE_ADDRESS    "从指定的接口删除 IP 地址或默认网关。\n"
+    IDS_HLP_IP_DELETE_ADDRESS_EX "\n用法: %1!s! [name=]<string> [[addr=]IP address] [[gateway=]IP address|ALL]\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 接口的名称。\n\
+      addr         - 由 name 指定的接口的静态 IP 地址。\n\
+      gateway      - 下列值之一:\n\
+                     <IP address>: 要删除的静态 IP 地址的特定默认网关\n\
+                                   IP 地址。\n\
+                     ALL: 删除要删除的静态 IP 地址的所有默认网关\n\
+                          IP 地址。\n\n\
+注释: 从具有多个静态 IP 地址的接口删除一个 IP 地址，\n\
+      或从指定的接口删除默认网关。\n\n\
+示例:\n\n\
+       %1!s! ""本地连接"" addr=10.0.0.1 gateway=all\n"
+
+    IDS_HLP_IP_DELETE_ARPCACHE    "刷新一个或所有接口的 ARP 缓存。\n"
+    IDS_HLP_IP_DELETE_ARPCACHE_EX "\n用法: %1!s! [name=]<string>\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 特定接口的友好名称。如果未指定名称，\n\
+                     将刷新所有接口的 ARP 缓存。\n\n\
+注释: 刷新特定接口或所有接口上的地址解析协议(ARP)缓存。\n\n\
+示例:\n\n\
+       %1!s!\n\
+       %1!s! name=""本地连接""\n"
+
+    IDS_HLP_IP_DELETE_DNS    "从指定的接口删除 DNS 服务器。\n"
+    IDS_HLP_IP_DELETE_DNS_EX "\n用法: %1!s! [name=]<string> [[addr=]<IP address>|ALL ]\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 要删除 DNS 服务器的接口的名称。\n\
+      addr         - 下列值之一:\n\
+                     <IP address>: 要删除的 DNS 服务器的特定 IP 地址。\n\
+                     ALL: 删除所有已配置的 DNS 服务器 IP 地址。\n\n\
+注释: 删除特定接口的静态配置的 DNS 服务器 IP 地址。\n\n\
+示例:\n\n\
+       %1!s! ""本地连接"" 10.0.0.1\n\
+       %1!s! ""本地连接"" all\n"
+
+    IDS_HLP_IP_SET             "设置配置信息。\n"
+    IDS_HLP_IP_SET_ADDRESS     "设置指定接口的 IP 地址或默认网关。\n"
+    IDS_HLP_IP_SET_ADDRESS_EX  "\n用法: %1!s! [name=]<string> \n\
+       [[source=]dhcp | \n\
+        [source=] static [addr=]IP address [mask=]IP subnet mask]\n\
+       [[gateway=]<IP address>|none [gwmetric=]integer]\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 接口的名称。\n\
+      source       - 下列值之一:\n\
+                     dhcp: 将 DHCP 设置为配置特定接口 IP 地址的来源。\n\
+                     static: 将配置 IP 地址的来源设置为本地静态配置。\n\
+      gateway      - 下列值之一:\n\
+                     <IP address>: 要设置的静态 IP 地址的特定默认网关。\n\
+                     none: 不设置默认网关。\n\
+      gwmetric     - 默认网关的跃点数。如果 gateway 设置为 'none'，\n\
+                     则不应设置此字段。\n\
+      以下选项仅在 source 为 'static' 时使用:\n\
+      addr         - 指定接口的 IP 地址。\n\
+      mask         - 指定 IP 地址的子网掩码。\n\n\
+注释: 用于将 IP 地址配置模式从 DHCP 更改为静态模式，或从静态模式\n\
+      更改为 DHCP。在使用静态 IP 地址的接口上添加 IP 地址或添加\n\
+      默认网关。\n\n\
+示例:\n\n\
+       %1!s! name=""本地连接"" source=dhcp\n\
+       %1!s! local static 10.0.0.9 255.0.0.0 10.0.0.1 1\n"
+
+    IDS_HLP_IP_SET_DNS         "设置 DNS 服务器模式和地址。\n"
+    IDS_HLP_IP_SET_DNS_EX      "\n用法: %1!s! [name=]<string> [source=]dhcp|static [addr=]<IP address>|none\n\
+             [[register=]none|primary|both]\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 接口的名称。\n\
+      source       - 下列值之一:\n\
+                     dhcp: 将 DHCP 设置为配置特定接口 DNS 服务器的来源。\n\
+                     static: 将配置 DNS 服务器的来源设置为本地静态配置。\n\
+      addr         - 下列值之一:\n\
+                     <IP address>: DNS 服务器的 IP 地址。\n\
+                     none: 清除 DNS 服务器列表。\n\
+      register     - 下列值之一:\n\
+                     none: 禁用动态 DNS 注册。\n\
+                     primary: 只在主 DNS 后缀下注册。\n\
+                     both: 在主 DNS 后缀下和特定于连接的后缀下\n\
+                           都进行注册。\n\n\
+注释: 将 DNS 服务器配置设置为 DHCP 或静态模式。只有当 source 为\n\
+      'static' 时，'addr' 选项才可用于为指定接口配置静态的\n\
+      DNS 服务器 IP 地址列表。\n\n\
+示例:\n\n\
+       %1!s! name=""本地连接"" source=dhcp\n\
+       %1!s! ""本地连接"" static 10.0.0.1 primary\n"
+
+    IDS_HLP_IP_SHOW              "显示 IP 信息。\n"
+    IDS_HLP_IP_SHOW_ADDRESSES    "显示 IP 地址配置。\n"
+    IDS_HLP_IP_SHOW_ADDRESSES_EX "\n用法: %1!s! [[name=]string]\n\n\
+参数:\n\n\
+      标记            值\n\
+      name            特定接口的名称。\n\n\
+注释: 显示一个或多个特定接口的 IP 地址配置。\n\n\
+示例:\n\n\
+      %1!s! ""本地连接""\n"
+    IDS_HLP_IP_SHOW_CONFIG       "显示 IP 地址和其他信息。\n"
+    IDS_HLP_IP_SHOW_CONFIG_EX    "\n用法: %1!s! [[name=]string]\n\n\
+参数:\n\n\
+      标记            值\n\
+      name            特定接口的名称。\n\n\
+注释: 显示一个或多个特定接口的 IP 地址和 DNS 服务器配置。\n\n\
+示例:\n\n\
+      %1!s! ""本地连接""\n"
+    IDS_HLP_IP_SHOW_DNS          "显示 DNS 服务器地址。\n"
+    IDS_HLP_IP_SHOW_DNS_EX       "\n用法: %1!s! [[name=]string]\n\n\
+参数:\n\n\
+      标记            值\n\
+      name            特定接口的名称。\n\n\
+注释: 显示一个或多个特定接口的 DNS 服务器配置。\n\n\
+示例:\n\n\
+      %1!s! ""本地连接""\n"
+
+    IDS_HLP_IP_RESET    "将 TCP/IP 及相关组件重置为初始状态。\n"
+    IDS_HLP_IP_RESET_EX "\n用法: %1!s! [name=]<string>\n\n\
+参数:\n\n\
+      标记           值\n\
+      name         - 一个文件的名称，有关重置了哪些设置的信息将追加到\n\
+                     该文件中。\n\n\
+注释: 将 TCP/IP 及相关组件重置为初始状态。\n\n\
+示例:\n\n\
+       %1!s! resetlog.txt\n"
+
+    IDS_HLP_WINSOCK_RESET "将 Winsock 目录重置为初始状态。\n"
+    IDS_HLP_WINSOCK_RESET_EX "\n用法: %1!s!\n\n\
+注释: 将 Winsock 目录重置为初始状态。\n"
+    IDS_HLP_WINSOCK_SHOW  "显示信息。\n"
+    IDS_HLP_WINSOCK_SHOW_CATALOG "显示 Winsock 目录的内容。\n"
+    IDS_HLP_WINSOCK_SHOW_CATALOG_EX "\n用法: %1!s! [[type=]full]\n\n\
+参数:\n\n\
+    \n"
+
+    IDS_IP_HEADER        "\n接口 ""%1!s!"" 的配置\n"
+    IDS_DHCP_ON          "    DHCP 已启用:                          是\n"
+    IDS_DHCP_OFF         "    DHCP 已启用:                          否\n"
+    IDS_NOIPADDRESS      "    IP 地址:                              无\n"
+    IDS_IPADDRESS        "    IP 地址:                              %1!s!\n"
+    IDS_IPADDRESSES      "    IP 地址:                              %1!s!\n"
+    IDS_NOSUBNETMASK     "    子网掩码:                             无\n"
+    IDS_SUBNETMASK       "    子网掩码:                             %1!s!\n"
+    IDS_SUBNETMASKS      "    子网掩码:                             %1!s!\n"
+    IDS_DEFAULTGATEWAY   "    默认网关:                             %1!s!\n"
+    IDS_GATEWAYMETRIC    "    网关跃点数:                           %1!s!\n"
+    IDS_INTERFACEMETRIC  "    接口跃点数:                           %1!s!\n"
+    IDS_STATICNAMESERVER "    静态配置的 DNS 服务器:                %1!s!\n"
+    IDS_DHCPNAMESERVER   "    通过 DHCP 配置的 DNS 服务器:          %1!s!\n"
+    IDS_EMPTYLINE        "                                          %1!s!\n"
+
+    IDS_DUMP_NEWLINE     "\n"
+    IDS_DUMP_HEADERLINE  "# ----------------------------------\n"
+
+    IDS_DUMP_IP_HEADER    "# 接口 IP 配置\n"
+    IDS_DUMP_IP_INTERFACE "# ""%1!s!"" 的接口 IP 配置\n"
+    IDS_DUMP_IP_FOOTER    "# 接口 IP 配置结束\n"
+
+    IDS_ERROR_INVALID_INTERFACE  "\n指定的接口 %1!s! 无效。\n"
+    IDS_ERROR_BAD_VALUE "\n%1!s! 不是 %2!s! 可接受的值。\n"
+    IDS_ERROR_ALREADY_DHCP "\n此接口上已启用 DHCP。\n"
+    IDS_ERROR_GET_PROPERTIES "\n获取接口 %1!s! 的配置时出错。\n"
+
+    IDS_ERROR_ADD_DHCP_ADDRESS "\n无法将静态 IP 地址添加到配置为使用 DHCP 的接口。\n"
+    IDS_ERROR_DELETE_DHCP_ADDRESS "\n无法删除通过 DHCP 配置的 IP 地址。\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_HLP_IPV6_ADD                  "将配置项添加到表中。\n"
+    IDS_HLP_IPV6_ADD_ADDRESS          "在接口上添加 IPv6 地址。\n"
+    IDS_HLP_IPV6_ADD_ADDRESS_EX       "\n\
+用法：%1!s! [interface=]<字符串> [address=]<IPv6 地址>[/<整数>]\n\
+             [[validlifetime=]<整数>|infinite] [[preferredlifetime=]<整数>|infinite]\n\
+\n\
+参数：\n\
+\n\
+      标记              值\n\
+      interface         接口名称或索引。\n\
+      address           要添加的 IPv6 地址，后面可选择性地跟上\n\
+                        子网前缀长度（默认为 64）。\n\
+      validlifetime     地址有效的生存期。\n\
+      preferredlifetime 地址作为首选地址的生存期。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ""Ethernet"" 2001:db8:1234::5/64\n"
+    IDS_HLP_IPV6_ADD_DNSSERVERS       "添加静态 DNS 服务器地址。\n"
+    IDS_HLP_IPV6_ADD_DNSSERVERS_EX    "\n\
+用法：%1!s! [interface=]<字符串> [address=]<IPv6 地址> [[index=]<整数>]\n\
+\n\
+参数：\n\
+\n\
+      标记           值\n\
+      interface      接口名称或索引。\n\
+      address        DNS 服务器的 IPv6 地址。\n\
+      index          服务器在列表中的位置。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ""Ethernet"" 2001:db8:1234::1\n"
+    IDS_HLP_IPV6_ADD_ROUTE            "在接口上添加路由。\n"
+    IDS_HLP_IPV6_ADD_ROUTE_EX         "\n\
+用法：%1!s! [prefix=]<IPv6 地址>/<整数> [interface=]<字符串>\n\
+             [[nexthop=]<IPv6 地址>] [[metric=]<整数>]\n\
+\n\
+参数：\n\
+\n\
+      标记           值\n\
+      prefix         要添加路由的前缀。\n\
+      interface      接口名称或索引。\n\
+      nexthop        网关地址（如果前缀不在链路上）。\n\
+      metric         路由跃点数。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ::/0 ""Ethernet"" fe80::1\n"
+    IDS_HLP_IPV6_DELETE               "从表中删除配置项。\n"
+    IDS_HLP_IPV6_DELETE_ADDRESS       "从接口中删除 IPv6 地址。\n"
+    IDS_HLP_IPV6_DELETE_ADDRESS_EX    "\n用法：%1!s! [interface=]<字符串> [address=]<IPv6 地址>\n\n参数：\n\n      标记           值\n      interface      接口名称或索引。\n      address        要删除的 IPv6 地址。\n\n示例：\n\n      %1!s! ""Ethernet"" 2001:db8:1234::5\n"
+    IDS_HLP_IPV6_DELETE_DNSSERVERS    "删除静态 DNS 服务器地址。\n"
+    IDS_HLP_IPV6_DELETE_DNSSERVERS_EX "\n用法：%1!s! [interface=]<字符串> [address=]<IPv6 地址>|all\n\n参数：\n\n      标记           值\n      interface      接口名称或索引。\n      address        DNS 服务器的 IPv6 地址，或 all。\n\n示例：\n\n      %1!s! ""Ethernet"" all\n"
+    IDS_HLP_IPV6_DELETE_ROUTE         "删除路由。\n"
+    IDS_HLP_IPV6_DELETE_ROUTE_EX      "\n\
+用法：%1!s! [prefix=]<IPv6 地址>/<整数> [interface=]<字符串> [[nexthop=]<IPv6 地址>]\n\
+\n\
+参数：\n\
+\n\
+      标记           值\n\
+      prefix         要删除的路由的前缀。\n\
+      interface      接口名称或索引。\n\
+      nexthop        路由的网关地址。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ::/0 ""Ethernet"" fe80::1\n"
+    IDS_HLP_IPV6_SHOW                 "显示信息。\n"
+    IDS_HLP_IPV6_SHOW_ADDRESSES       "显示 IPv6 地址。\n"
+    IDS_HLP_IPV6_SHOW_ADDRESSES_EX    "\n用法：%1!s! [[interface=]<字符串>]\n\n参数：\n\n      标记           值\n      interface      接口名称或索引。\n\n备注：显示一个或所有接口的 IPv6 地址。\n"
+    IDS_HLP_IPV6_SHOW_DNSSERVERS      "显示 DNS 服务器地址。\n"
+    IDS_HLP_IPV6_SHOW_DNSSERVERS_EX   "\n用法：%1!s! [[name=]<字符串>]\n"
+    IDS_HLP_IPV6_SHOW_INTERFACES      "显示接口参数。\n"
+    IDS_HLP_IPV6_SHOW_INTERFACES_EX   "\n用法：%1!s!\n"
+    IDS_HLP_IPV6_SHOW_NEIGHBORS       "显示邻居缓存项。\n"
+    IDS_HLP_IPV6_SHOW_NEIGHBORS_EX    "\n用法：%1!s!\n"
+    IDS_HLP_IPV6_SHOW_PREFIXPOLICIES  "显示前缀策略项。\n"
+    IDS_HLP_IPV6_SHOW_PREFIXPOLICIES_EX "\n用法：%1!s!\n"
+    IDS_HLP_IPV6_ADD_NEIGHBORS        "添加邻居地址。\n"
+    IDS_HLP_IPV6_ADD_NEIGHBORS_EX     "\n\
+用法：%1!s! [interface=]<字符串> [address=]<IPv6 地址>\n\
+             [neighbor=]<字符串> [[store=]active|persistent]\n\
+\n\
+参数：\n\
+\n\
+      标记           值\n\
+      interface      接口名称或索引。\n\
+      address        邻居的 IPv6 地址。\n\
+      neighbor       邻居的链路层地址。\n\
+      store          active：添加操作仅持续到下次启动。\n\
+                     persistent：添加操作永久保留。这是默认设置。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ""Ethernet"" fe80::77 02-00-00-00-00-77\n"
+    IDS_HLP_IPV6_DELETE_NEIGHBORS     "从邻居缓存中删除条目。\n"
+    IDS_HLP_IPV6_DELETE_NEIGHBORS_EX  "\n\
+用法：%1!s! [interface=]<字符串> [[address=]<IPv6 地址>] [[store=]active|persistent]\n\
+\n\
+参数：\n\
+\n\
+      标记           值\n\
+      interface      接口名称或索引。\n\
+      address        邻居的 IPv6 地址。如果省略，则删除所有条目。\n\
+      store          active：删除操作仅持续到下次启动。\n\
+                     persistent：永久删除。这是默认值。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ""Ethernet"" fe80::77\n"
+    IDS_HLP_IPV6_SET                  "设置配置信息。\n"
+    IDS_HLP_IPV6_SET_INTERFACE        "修改接口配置参数。\n"
+    IDS_HLP_IPV6_SET_INTERFACE_EX     "\n\
+用法：%1!s! [interface=]<字符串> [[metric=]<整数>] [[mtu=]<整数>]\n\
+             [[siteprefixlength=]<整数>] [[routerdiscovery=]enabled|disabled|dhcp]\n\
+             [[dadtransmits=]<整数>] [[basereachabletime=]<整数>]\n\
+             [[retransmittime=]<整数>] [[forwarding=]enabled|disabled]\n\
+             [[advertise=]enabled|disabled] [[managedaddress=]enabled|disabled]\n\
+             [[otherstateful=]enabled|disabled] [[weakhostsend=]enabled|disabled]\n\
+             [[weakhostreceive=]enabled|disabled] [[ignoredefaultroutes=]enabled|disabled]\n\
+             [[advertisedefaultroute=]enabled|disabled] [[store=]active|persistent]\n\
+\n\
+参数：\n\
+\n\
+      标记               值\n\
+      interface          接口名称或索引。\n\
+      metric             接口跃点数。\n\
+      mtu                接口的 MTU。\n\
+      siteprefixlength   站点的全局前缀长度。\n\
+      routerdiscovery    路由器发现行为。\n\
+      dadtransmits       重复地址检测传输次数。\n\
+      basereachabletime  基本可达时间，以毫秒为单位。\n\
+      retransmittime     重传间隔，以毫秒为单位。\n\
+      forwarding         是否可以转发到达此处的数据包。\n\
+      advertise          是否发送路由器通告。\n\
+      managedaddress     要通告的托管地址配置标志。\n\
+      otherstateful      要通告的其他有状态配置标志。\n\
+      weakhostsend       是否允许弱主机发送。\n\
+      weakhostreceive    是否允许弱主机接收。\n\
+      ignoredefaultroutes 是否忽略此接口上的默认路由。\n\
+      advertisedefaultroute 是否通告默认路由。\n\
+      store              active: 设置仅持续到下次启动。\n\
+                         persistent: 永久保存设置。这是默认值。\n\
+\n\
+示例：\n\
+\n\
+      %1!s! ""Ethernet"" metric=20\n"
+    IDS_HLP_IPV6_SHOW_ROUTE           "显示路由表项。\n"
+    IDS_HLP_IPV6_SHOW_ROUTE_EX        "\n用法：%1!s!\n"
+    IDS_IPV6_ADDRESS_HEADER  "\n接口 %1!lu!: %2!s!\n\n地址类型   DAD 状态    有效寿命   首选寿命   地址\n---------  ----------- ---------- ---------- ------------------------\n"
+    IDS_IPV6_ROUTE_HEADER    "\n发布     类型      跃点数  前缀                      索引  网关/接口名称\n-------  --------  ------  ------------------------  ----  ------------------------\n"
+    IDS_IPV6_INTERFACE_HEADER "\nIdx     Met         MTU          状态                 名称\n---  ----------  ----------  ------------  ---------------------------\n"
+    IDS_IPV6_NEIGHBOR_HEADER "\n接口 %1!lu!: %2!s!\n\n\nInternet 地址                                 物理地址           类型\n--------------------------------------------  -----------------  -----------\n"
+    IDS_IPV6_DNS_HEADER      "\n接口 ""%1!s!"" 的配置\n"
+    IDS_IPV6_DNS_DHCP        "    通过 DHCP 配置的 DNS 服务器:          %1!s!\n"
+    IDS_IPV6_DNS_STATIC      "    静态配置的 DNS 服务器:                %1!s!\n"
+    IDS_IPV6_DNS_NEXT        "                                          %1!s!\n"
+    IDS_IPV6_DNS_SUFFIX      "    使用哪个后缀进行注册:                 仅主要\n"
+    IDS_IPV6_OK              "Ok.\n\n"
+    IDS_IPV6_POLICY_HEADER   "正在查询活动状态...\n\n优先顺序    标签   前缀\n----------  -----  --------------------------------\n"
+    IDS_HLP_WLAN_SHOW "显示无线局域网信息。\n"
+    IDS_HLP_WLAN_SHOW_AUTOCONFIG "显示无线自动配置状态。\n"
+    IDS_HLP_WLAN_SHOW_AUTOCONFIG_EX "\n用法: %1!s!\n\n显示每个无线接口上是否启用了自动配置。\n"
+    IDS_HLP_WLAN_SHOW_INTERFACES "列出无线局域网接口。\n"
+    IDS_HLP_WLAN_SHOW_INTERFACES_EX "\n用法: %1!s!\n"
+    IDS_HLP_WLAN_SHOW_NETWORKS "列出可见的无线网络。\n"
+    IDS_HLP_WLAN_SHOW_NETWORKS_EX "\n用法: %1!s! [interface=<name>] [[mode=]ssid/bssid]\n\n指定 interface 可将列表限制为单个无线接口。\n指定 mode=bssid 可包含每个网络的接入点。\n"
+    IDS_HLP_WLAN_SHOW_PROFILES "列出已保存的无线局域网配置文件。\n"
+    IDS_HLP_WLAN_SHOW_PROFILES_EX "\n用法: %1!s! [interface=<name>]\n"
+    IDS_IFCTX_CONNECTED "已连接"
+    IDS_IFCTX_DEDICATED "专用"
+    IDS_IFCTX_DETAILS "\n%4!s!                                      \n   类型:                 %3!s!             \n   管理状态:             %1!s!             \n   连接状态:             %2!s!             \n\n"
+    IDS_IFCTX_DISABLED "已禁用"
+    IDS_IFCTX_DISCONNECTED "已断开连接"
+    IDS_IFCTX_DUMP_FOOTER "# 接口配置结束\n"
+    IDS_IFCTX_DUMP_HEADER "#========================\n# 接口配置\n#========================\n"
+    IDS_IFCTX_ENABLED "已启用"
+    IDS_IFCTX_HEADER "\n管理状态       状态           类型             接口名称\n-------------------------------------------------------------------------\n"
+    IDS_IFCTX_NOT_REGISTERED "具有此名称的接口尚未向路由器注册。\n\n"
+    IDS_IFCTX_SHOW "显示信息。\n"
+    IDS_IFCTX_SHOW_INTERFACE "显示接口。\n"
+    IDS_IFCTX_SHOW_INTERFACE_USAGE "\n用法: %1!s! [[name=]string]\n\n参数:\n\n      标记           值\n      name         - 要显示的接口的名称。\n\n注释: 显示每个网络接口或指定接口的类型、管理状态和连接状态。\n\n示例:\n\n       %1!s!\n       %1!s! name=""以太网""\n\n"
+    IDS_WLAN_ALL_USER_PROFILE "    所有用户配置文件      : %1!s!\n"
+    IDS_WLAN_AUTOCONFIG_DISABLED "    接口 ""%1!s!"" 上的自动配置逻辑已禁用\n"
+    IDS_WLAN_AUTOCONFIG_ENABLED "    接口 ""%1!s!"" 上的自动配置逻辑已启用\n"
+    IDS_WLAN_BSSID_CHANNEL "         信道               : %1!lu!\n"
+    IDS_WLAN_BSSID_DETAILS "         信号               : %1!lu!%%\n         无线电类型         : %2!s!\n"
+    IDS_WLAN_BSSID_ENTRY "    BSSID %1!lu!                 : %2!02x!:%3!02x!:%4!02x!:%5!02x!:%6!02x!:%7!02x!\n"
+    IDS_WLAN_BSSID_FREQUENCY "         中心频率           : %1!lu! kHz\n"
+    IDS_WLAN_CURRENT_USER_PROFILE "    当前用户配置文件      : %1!s!\n"
+    IDS_WLAN_GROUP_PROFILE "    组策略配置文件        : %1!s!\n"
+    IDS_WLAN_GROUP_PROFILES "\n组策略配置文件 (只读)\n---------------------\n"
+    IDS_WLAN_INTERFACE "\n    名称                   : %1!s!\n    描述                   : %2!s!\n    GUID                   : %3!s!\n"
+    IDS_WLAN_INTERFACE_COUNT "\n系统上的无线接口: %1!lu!\n"
+    IDS_WLAN_INVALID_ARGUMENT "'%1!s!' 不是此命令的有效参数。\n"
+    IDS_WLAN_INVALID_PARAMETERS "此命令的一个或多个参数不正确或缺失。\n"
+    IDS_WLAN_NETWORKS_INTERFACE "\n接口名称 : %1!s!\n当前有 %2!lu! 个网络可见。\n"
+    IDS_WLAN_NETWORK_ADHOC "临时"
+    IDS_WLAN_NETWORK_ENTRY "\nSSID %1!lu! : %2!s!\n    网络类型                : %3!s!\n    身份验证                : %4!s!\n    加密                    : %5!s!\n"
+    IDS_WLAN_NETWORK_INFRASTRUCTURE "基础结构"
+    IDS_WLAN_NETWORK_UNKNOWN "未知"
+    IDS_WLAN_NO_INTERFACE "系统上没有无线接口。\n"
+    IDS_WLAN_NO_PROFILES "    <无>\n"
+    IDS_WLAN_NO_SUCH_INTERFACE "系统上没有这样的无线接口。\n"
+    IDS_WLAN_PHYSICAL_ADDRESS "    物理地址               : %1!02x!:%2!02x!:%3!02x!:%4!02x!:%5!02x!:%6!02x!\n"
+    IDS_WLAN_PROFILES_ON_INTERFACE "\n接口 %1!s! 上的配置文件:\n"
+    IDS_WLAN_SERVICE_STOPPED "无线自动配置服务 (wlansvc) 未运行。\n"
+    IDS_WLAN_SETTINGS_HEADER "\n无线 LAN 设置\n-------------\n\n"
+    IDS_WLAN_STATE "    状态                   : %1!s!\n"
+    IDS_WLAN_STATE_AD_HOC "已形成临时网络"
+    IDS_WLAN_STATE_ASSOCIATING "正在关联"
+    IDS_WLAN_STATE_AUTHENTICATING "正在验证"
+    IDS_WLAN_STATE_CONNECTED "已连接"
+    IDS_WLAN_STATE_DISCONNECTED "已断开"
+    IDS_WLAN_STATE_DISCONNECTING "正在断开"
+    IDS_WLAN_STATE_DISCOVERING "正在发现"
+    IDS_WLAN_STATE_NOT_READY "未就绪"
+    IDS_WLAN_UNKNOWN_STATE "未知"
+    IDS_WLAN_USER_PROFILES "\n用户配置文件\n------------\n"
+END

@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LinOS"
+            }
+        ],
+        "Description": "LinOS Işıltı pencere süsü",
+        "Id": "linos-isilti",
+        "License": "GPL-2.0-or-later",
+        "Name": "LinOS Işıltı",
+        "Version": "1.0"
+    }
+}

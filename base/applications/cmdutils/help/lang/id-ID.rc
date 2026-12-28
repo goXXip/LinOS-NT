@@ -1,0 +1,61 @@
+/* Indonesian language file by Zaenal Mutaqin <ade999 at gmail dot com> 2007-02-15 */
+
+LANGUAGE LANG_INDONESIAN, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "Perintah ini tidak didukung oleh utilitas bantuan.\nCoba ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Menyediakan Informasi Bantuan untuk perintah LinOS.\n\n\
+HELP [command]\n\n\
+  command - Menampilkan informasi bantuan untuk perintah ini.\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "Menampilkan atau mengubah atribut file."
+    IDS_CALL "Memanggil program batch dari yang lain."
+    IDS_CD "Menampilkan nama atau mengubah direktori saat ini."
+    IDS_CHCP "Menampilkan atau menyetel nomor halaman kode aktif."
+    IDS_CHDIR "Menampilkan nama atau mengubah direktori saat ini."
+    IDS_CHOICE "Menunggu pengguna untuk memilih satu dari set pilihan."
+    IDS_CLS "Membersihkan layar."
+    IDS_CMD "Memulai instan interpreter perintah LinOS baru."
+    IDS_COLOR "Menyetel warna standar latar belakang dan depan konsol."
+    IDS_COPY "Menyalin satu atau lebih file ke lokasi lain."
+    IDS_DATE "Menampilkan atau menyetel tanggal."
+    IDS_DEL "Menghapus satu atau lebih file."
+    IDS_DIR "Menampilkan daftar file dan subdirektori dalam sebuah direktori."
+    IDS_ECHO "Menampilkan pesan, atau menghidupkan/mematikan echo perintah."
+    IDS_ERASE "Menghapus satu atau lebih file."
+    IDS_EXIT "Keluar dari program CMD.EXE (interpreter perintah)."
+    IDS_FOR "Menjalankan perintah tertentu untuk setiap file atau set  file."
+    IDS_GOTO "Melangsungkan interpreter perintah LinOS ke baris berlabel dalam program batch."
+    IDS_HELP "Menyediakan informasi Bantuan untuk perintah LinOS."
+    IDS_IF "Melakukan pemrosesan kondisional dalam program batch."
+    IDS_LABEL "Membuat, mengubah, atau menghapus label volume disk."
+    IDS_MD "Membuat sebuah direktori."
+    IDS_MKDIR "Membuat sebuah direktori."
+    IDS_MKLINK "Membuat obyek tautan berkas sistem."
+    IDS_MOVE "Memindahkan satu atau lebih file dari satu direktori ke yang lainnya directory."
+    IDS_PATH "Menampilkan atau menyetel path pencarian untuk file executable."
+    IDS_PAUSE "Menunda proses file batch dan menampilkan pesan."
+    IDS_POPD "Mengembalikan nilai sebelumnya dari direktori saat ini yang disimpan oleh PUSHD."
+    IDS_PROMPT "Mengubah prompt perintah."
+    IDS_PUSHD "Menyimpan direktori saat ini lalu mengubahnya."
+    IDS_RD "Menghapus direktori."
+    IDS_REM "Merekam komentar (remarks) dalam file batch."
+    IDS_REN "Mengganti nama file."
+    IDS_RENAME "Mengganti nama file."
+    IDS_REPLACE "Replace files in a destination directory."
+    IDS_RMDIR "Menghapus direktori."
+    IDS_SET "Menampilkan, menyetel, atau menghapus variabel lingkungan LinOS."
+    IDS_SHIFT "Mengangkat posisi parameter yang bisa diganti dalam file batch."
+    IDS_START "Memulai jendela terpisah untuk menjalankan perintah atau program tertentu. Menjalankan perintah."
+    IDS_TIME "Menampilkan atau menyetel jam sistem."
+    IDS_TITLE "Menyetel judul jendela untuk ses CMD.EXE."
+    IDS_TYPE "Menampilkan isi dari file teks."
+    IDS_VER "Menampilkan versi LinOS."
+    IDS_VERIFY "Memberitahu LinOS apakah memverifikasi bahwa file anda ditulis dengan benar ke sebuah disk."
+    IDS_VOL "Menampilkan label volume disk dan nomor seri."
+END

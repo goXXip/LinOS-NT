@@ -1,0 +1,105 @@
+#include <windef.h>
+#include <winnls.h>
+
+#pragma code_page(65001)
+
+#define REACTOS_VERSION_DLL
+#define REACTOS_STR_FILE_DESCRIPTION  "Power Profile Helper DLL"
+#define REACTOS_STR_INTERNAL_NAME     "powrprof"
+#define REACTOS_STR_ORIGINAL_FILENAME "powrprof.dll"
+#include <libernt/version.rc>
+
+/* The order is that of PowrProfTexts in powrprof.c */
+LANGUAGE LANG_ENGLISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    100 "Balanced"
+    101 "Automatically balances performance with energy consumption on capable hardware."
+    102 "Power saver"
+    103 "Saves energy by reducing your computer's performance where possible."
+    104 "High performance"
+    105 "Favors performance, but may use more energy."
+    106 "Processor power management"
+    107 "Settings that control the power management of the processor."
+    108 "Display"
+    109 "Display settings."
+    110 "Sleep"
+    111 "Sleep settings."
+    112 "Hard disk"
+    113 "Hard disk settings."
+    114 "Minimum processor state"
+    115 "Specify the minimum processor performance state in percent."
+    116 "Maximum processor state"
+    117 "Specify the maximum processor performance state in percent."
+    118 "Processor performance autonomous mode"
+    119 "Specify whether the processor manages its own performance state."
+    120 "Processor energy performance preference policy"
+    121 "Specify how much processor performance to trade for energy savings."
+    122 "Turn off display after"
+    123 "Specify how long the computer is inactive before the display turns off."
+    124 "Sleep after"
+    125 "Specify how long the computer is inactive before it sleeps."
+    126 "Hibernate after"
+    127 "Specify how long the computer is inactive before it hibernates."
+    128 "Turn off hard disk after"
+    129 "Specify how long the computer is inactive before the hard disk turns off."
+    130 "System cooling policy"
+    131 "Specify whether the processor slows down before the fans speed up."
+    132 "Seconds"
+    133 "Disabled"
+    134 "The operating system chooses the processor performance state."
+    135 "Enabled"
+    136 "The processor chooses its own performance state."
+    137 "Passive"
+    138 "Slow the processor down before speeding the fans up."
+    139 "Active"
+    140 "Speed the fans up before slowing the processor down."
+END
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    100 "Dengeli"
+    101 "Destekleyen donanımda başarım ile enerji tüketimini kendiliğinden dengeler."
+    102 "Güç tasarrufu"
+    103 "Mümkün olduğunda bilgisayarın başarımını düşürerek enerji tasarrufu sağlar."
+    104 "Yüksek başarım"
+    105 "Başarımı öne alır, ancak daha çok enerji kullanabilir."
+    106 "İşlemci güç yönetimi"
+    107 "İşlemcinin güç yönetimini belirleyen ayarlar."
+    108 "Ekran"
+    109 "Ekran ayarları."
+    110 "Uyku"
+    111 "Uyku ayarları."
+    112 "Sabit disk"
+    113 "Sabit disk ayarları."
+    114 "En düşük işlemci durumu"
+    115 "İşlemcinin en düşük başarım durumunu yüzde olarak belirtin."
+    116 "En yüksek işlemci durumu"
+    117 "İşlemcinin en yüksek başarım durumunu yüzde olarak belirtin."
+    118 "İşlemci başarımı özerk kipi"
+    119 "İşlemcinin başarım durumunu kendisinin yönetip yönetmeyeceğini belirtin."
+    120 "İşlemci enerji/başarım tercihi"
+    121 "Enerji tasarrufu için ne kadar işlemci başarımından vazgeçileceğini belirtin."
+    122 "Ekranı kapatma süresi"
+    123 "Ekran kapanmadan önce bilgisayarın ne kadar boşta kalacağını belirtin."
+    124 "Uykuya geçme süresi"
+    125 "Uykuya geçmeden önce bilgisayarın ne kadar boşta kalacağını belirtin."
+    126 "Hazırda bekletme süresi"
+    127 "Hazırda bekletmeye geçmeden önce bilgisayarın ne kadar boşta kalacağını belirtin."
+    128 "Sabit diski kapatma süresi"
+    129 "Sabit disk kapanmadan önce bilgisayarın ne kadar boşta kalacağını belirtin."
+    130 "Sistem soğutma ilkesi"
+    131 "Fanlar hızlanmadan önce işlemcinin yavaşlayıp yavaşlamayacağını belirtin."
+    132 "Saniye"
+    133 "Devre dışı"
+    134 "İşlemcinin başarım durumunu işletim sistemi seçer."
+    135 "Etkin"
+    136 "İşlemci başarım durumunu kendisi seçer."
+    137 "Edilgen"
+    138 "Fanları hızlandırmadan önce işlemciyi yavaşlat."
+    139 "Etkin"
+    140 "İşlemciyi yavaşlatmadan önce fanları hızlandır."
+END

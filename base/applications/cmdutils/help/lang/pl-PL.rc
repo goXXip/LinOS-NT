@@ -1,0 +1,69 @@
+/*
+ *    Translated by Caemyr - Olaf Siejka (Jan, 2008)
+ *    Updated by niski - Maciej Bialas (Mar, 2010)
+ *    Use ReactOS forum PM or IRC to contact me
+ *    https://reactos.org
+ *    IRC: irc.freenode.net #reactos-pl;
+ *    UTF-8 conversion by Caemyr (May, 2011)
+ *    Updated by Saibamen - Adam Stachowicz (saibamenppl@gmail.com) (November, 2013)
+ */
+
+LANGUAGE LANG_POLISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "To polecenie nie jest obsługiwane przez narzędzie pomocy.\nSpróbuj ""%s /?"".\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "Podaje informacje o poleceniach LinOS.\n\n\
+HELP [polecenie]\n\n\
+  polecenie - wyświetla informacje o tym poleceniu.\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "Wyświetla lub zmienia atrybuty plików."
+    IDS_CALL "Wywołuje program wsadowy z poziomu innego."
+    IDS_CD "Wyświetla ścieżkę lub przechodzi do innego katalogu."
+    IDS_CHCP "Wyświetla lub ustawia bieżącą stronę kodową."
+    IDS_CHDIR "Wyświetla ścieżkę lub przechodzi do innego katalogu."
+    IDS_CHOICE "Przedstawia użytkownikowi kilka możliwości i czeka na wybór."
+    IDS_CLS "Czyści ekran."
+    IDS_CMD "Uruchamia kolejne okno konsoli LinOS."
+    IDS_COLOR "Ustawia kolory tła i tekstu w oknie konsoli."
+    IDS_COPY "Kopiuje jeden lub więcej plików w inne miejsce."
+    IDS_DATE "Wyświetla lub ustawia datę."
+    IDS_DEL "Kasuje jeden lub więcej plików."
+    IDS_DIR "Wyświetla listę plików i podkatalogów w danym katalogu."
+    IDS_ECHO "Wyświetla wiadomości albo włącza/wyłącza komendę ECHO."
+    IDS_ERASE "Kasuje jeden lub więcej plików."
+    IDS_EXIT "Zamyka bieżące okno konsoli."
+    IDS_FOR "Wykonuje określoną komendę dla każdego pliku z określonej listy."
+    IDS_GOTO "Kieruje interpreter poleceń do określonej linii, oznaczonej, w danym programie wsadowym."
+    IDS_HELP "Lista komend konsoli LinOS wraz z opisem."
+    IDS_IF "Przetwarzanie warunkowe w programach wsadowych."
+    IDS_LABEL "Tworzy, zmienia lub kasuje etykietę woluminu w danym napędzie."
+    IDS_MD "Tworzy katalog."
+    IDS_MKDIR "Tworzy katalog."
+    IDS_MKLINK "Tworzy dowiązanie obiektu w systemie plików."
+    IDS_MOVE "Przenosi jeden lub więcej plików z jednego katalogu do drugiego."
+    IDS_PATH "Wyświetla lub ustawia ścieżki dostępu dla programów."
+    IDS_PAUSE "Zawiesza przetwarzanie programu wsadowego i wyświetla komunikat."
+    IDS_POPD "Odtwarza poprzednią nazwę danego katalogu, zapisaną przez PUSHD."
+    IDS_PROMPT "Zmienia znak zachęty w linii poleceń."
+    IDS_PUSHD "Zapisuje obecną nazwę katalogu, po czym zmienia ją."
+    IDS_RD "Usuwa katalog."
+    IDS_REM "Oznaczenie linii komentarza w programie wsadowym."
+    IDS_REN "Zmienia nazwę pliku lub plików."
+    IDS_RENAME "Zmienia nazwę pliku lub plików."
+    IDS_REPLACE "Replace files in a destination directory."
+    IDS_RMDIR "Usuwa katalog."
+    IDS_SET "Wyświetla, ustawia lub usuwa zmienne środowiskowe."
+    IDS_SHIFT "Przenosi zamienne parametry w programach wsadowych."
+    IDS_START "Uruchamia oddzielne okno do wykonania określonego polecenia lub komendy. Wykonuje polecenie."
+    IDS_TIME "Wyświetla lub zmienia czas systemowy."
+    IDS_TITLE "Ustanawia tytuł dla danej sesji CMD.EXE."
+    IDS_TYPE "Wyświetla zawartość pliku tekstowego."
+    IDS_VER "Wyświetla wersję systemu LinOS."
+    IDS_VERIFY "Decyduje czy LinOS ma sprawdzać poprawność zapisu plików na dysku."
+    IDS_VOL "Wyświetla etykietę woluminu na danym napędzie i numer seryjny."
+END

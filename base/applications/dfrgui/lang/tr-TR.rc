@@ -1,0 +1,83 @@
+/*
+ * PROJECT:     LiberNT Optimize Drives
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Turkish resources
+ * COPYRIGHT:   Copyright 2026 LiberNT
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_MAIN DIALOGEX 0, 0, 400, 253
+STYLE DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "Sürücüleri En İyileştir"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Bilgisayarınızın daha verimli çalışması için sürücülerinizi en iyileştirebilir veya gerekip gerekmediğini çözümleyebilirsiniz. Yalnızca bilgisayarınızdaki ve bağlı sürücüler gösterilir.\n", IDC_INTRO, 7, 7, 359, 25
+    LTEXT "Durum", IDC_STATIC, 7, 35, 55, 8
+    CONTROL "", IDC_LINE_STATUS, "Static", SS_ETCHEDHORZ, 58, 40, 336, 1
+    CONTROL "", IDC_DRIVES, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 7, 50, 387, 81
+    AUTOCHECKBOX " Gelişmiş &Görünüm", IDC_ADVANCED, 7, 136, 79, 10
+    PUSHBUTTON "&Çözümle", IDC_ANALYZE, 245, 136, 70, 14
+    PUSHBUTTON "&En İyileştir", IDC_OPTIMIZE, 323, 136, 70, 14
+    LTEXT "Zamanlanmış en iyileştirme", IDC_STATIC, 7, 162, 85, 8
+    CONTROL "", IDC_LINE_SCHEDULE, "Static", SS_ETCHEDHORZ, 92, 166, 302, 1
+    LTEXT "", IDC_SCHEDULE_STATE, 19, 177, 232, 8
+    LTEXT "", IDC_SCHEDULE_TEXT, 19, 188, 285, 8
+    LTEXT "", IDC_FREQUENCY_TEXT, 19, 200, 232, 8
+    PUSHBUTTON "", IDC_CHANGE, 308, 174, 85, 14
+    CONTROL "", IDC_LINE_BOTTOM, "Static", SS_ETCHEDHORZ, 0, 228, 400, 1
+    DEFPUSHBUTTON "&Kapat", IDC_CLOSE, 342, 234, 50, 14
+END
+
+IDD_SCHEDULE DIALOGEX 0, 0, 230, 92
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "En iyileştirme zamanlaması"
+FONT 9, "Segoe UI"
+BEGIN
+    AUTOCHECKBOX "&Zamanlanmış çalıştır (önerilir)", IDC_SCHEDULE_ON, 10, 12, 210, 10
+    LTEXT "&Sıklık", IDC_STATIC, 22, 34, 50, 8
+    COMBOBOX IDC_FREQUENCY, 76, 32, 90, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    DEFPUSHBUTTON "Tamam", IDOK, 116, 70, 50, 14
+    PUSHBUTTON "İptal", IDCANCEL, 172, 70, 50, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_COLUMN_DRIVE    "Sürücü"
+    IDS_COLUMN_MEDIA    "Ortam türü"
+    IDS_COLUMN_LAST     "Son çözümleme veya en iyileştirme"
+    IDS_COLUMN_STATUS   "Geçerli durum"
+    IDS_MEDIA_HDD       "Sabit disk sürücüsü"
+    IDS_MEDIA_SSD       "Katı hal sürücüsü"
+    IDS_MEDIA_REMOVABLE "Çıkarılabilir sürücü"
+    IDS_NEVER           "Hiç çalıştırılmadı"
+    IDS_STATUS_OK       "İyi (%%%u parçalı)"
+    IDS_STATUS_NEEDED   "En iyileştirme gerekli (%%%u parçalı)"
+    IDS_STATUS_UNKNOWN  "Henüz çözümlenmedi"
+    IDS_STATUS_NONE     "En iyileştirme kullanılamıyor"
+    IDS_STATUS_WAITING  "Bekliyor"
+    IDS_STATUS_ANALYSIS "Çözümleniyor"
+    IDS_STATUS_DEFRAG   "%%%u birleştirildi"
+    IDS_STATUS_JOIN     "%%%u toplandı"
+    IDS_STATUS_BUSY     "Başka bir en iyileştirme kullanıyor"
+    IDS_STATUS_DENIED   "Yönetici hakları gerekli"
+    IDS_STATUS_STOPPED  "Durduruldu"
+    IDS_STATUS_FAILED   "Başarısız (hata %u)"
+    IDS_ANALYZE         "&Çözümle"
+    IDS_ANALYZE_ALL     "Tümünü &çözümle"
+    IDS_OPTIMIZE        "&En İyileştir"
+    IDS_OPTIMIZE_ALL    "Tümünü &en iyileştir"
+    IDS_STOP            "&Durdur"
+    IDS_ON              "Açık"
+    IDS_OFF             "Kapalı"
+    IDS_SCHEDULE_ON     "Sürücüler düzenli olarak çözümleniyor ve gerektiğinde en iyileştiriliyor."
+    IDS_SCHEDULE_OFF    "Sürücüler kendiliğinden en iyileştirilmiyor."
+    IDS_FREQUENCY       "Sıklık: %s"
+    IDS_DAILY           "Günlük"
+    IDS_WEEKLY          "Haftalık"
+    IDS_MONTHLY         "Aylık"
+    IDS_CHANGE          "&Ayarları değiştir"
+    IDS_TURN_ON         "&Aç"
+    IDS_SCHEDULE_FAILED "Zamanlama değiştirilemedi (hata 0x%08X)."
+    IDS_TITLE           "Sürücüleri En İyileştir"
+END

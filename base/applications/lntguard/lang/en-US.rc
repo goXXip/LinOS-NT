@@ -1,0 +1,21 @@
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDD_ASK DIALOGEX 0, 0, 330, 150
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_TOPMOST
+CAPTION "LinOS Firewall"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "A program wants to open a port", IDC_TITLE, 108, 10, 214, 14, SS_NOPREFIX
+    LTEXT "", IDC_QUESTION, 108, 28, 214, 30, SS_NOPREFIX
+    LTEXT "", IDC_PORTS, 108, 61, 214, 20, SS_NOPREFIX
+    LTEXT "", IDC_PATH, 108, 83, 214, 10, SS_NOPREFIX | SS_PATHELLIPSIS
+    LTEXT "The port stays closed until you allow it. Programs you do not know should be blocked.", IDC_HINT, 108, 97, 214, 20, SS_NOPREFIX
+    PUSHBUTTON "&Allow", IDC_ALLOW, 180, 128, 68, 16
+    DEFPUSHBUTTON "&Block", IDC_BLOCK, 254, 128, 68, 16
+END
+
+STRINGTABLE
+BEGIN
+    IDS_QUESTION "%s wants to accept connections from other computers. Do you allow it?"
+END

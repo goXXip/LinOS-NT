@@ -1,0 +1,128 @@
+; PROJECT:     LinOS NT Intel Wireless Native 802.11 Miniport
+; LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+; PURPOSE:     Installation file
+; COPYRIGHT:   Copyright 2026 LinOS Team
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Net
+ClassGUID   = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider    = %LinOS%
+DriverVer   = 12/24/2026,1.0.0.0
+CatalogFile = netiwmwifi.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[Manufacturer]
+%Intel% = Models,NTx86,NTamd64
+
+[Models.NTx86]
+%iwm.08B3% = iwm.ndi, PCI\VEN_8086&DEV_08B3
+%iwm.08B4% = iwm.ndi, PCI\VEN_8086&DEV_08B4
+%iwm.3165% = iwm.ndi, PCI\VEN_8086&DEV_3165
+%iwm.3166% = iwm.ndi, PCI\VEN_8086&DEV_3166
+%iwm.24FB% = iwm.ndi, PCI\VEN_8086&DEV_24FB
+%iwm.08B1% = iwm.ndi, PCI\VEN_8086&DEV_08B1
+%iwm.08B2% = iwm.ndi, PCI\VEN_8086&DEV_08B2
+%iwm.095A% = iwm.ndi, PCI\VEN_8086&DEV_095A
+%iwm.095B% = iwm.ndi, PCI\VEN_8086&DEV_095B
+%iwm.24F3% = iwm.ndi, PCI\VEN_8086&DEV_24F3
+%iwm.24F4% = iwm.ndi, PCI\VEN_8086&DEV_24F4
+%iwm.24FD% = iwm.ndi, PCI\VEN_8086&DEV_24FD
+%iwm.2526% = iwm.ndi, PCI\VEN_8086&DEV_2526
+%iwm.9DF0% = iwm.ndi, PCI\VEN_8086&DEV_9DF0
+%iwm.A370% = iwm.ndi, PCI\VEN_8086&DEV_A370
+%iwm.31DC% = iwm.ndi, PCI\VEN_8086&DEV_31DC
+
+[Models.NTamd64]
+%iwm.08B3% = iwm.ndi, PCI\VEN_8086&DEV_08B3
+%iwm.08B4% = iwm.ndi, PCI\VEN_8086&DEV_08B4
+%iwm.3165% = iwm.ndi, PCI\VEN_8086&DEV_3165
+%iwm.3166% = iwm.ndi, PCI\VEN_8086&DEV_3166
+%iwm.24FB% = iwm.ndi, PCI\VEN_8086&DEV_24FB
+%iwm.08B1% = iwm.ndi, PCI\VEN_8086&DEV_08B1
+%iwm.08B2% = iwm.ndi, PCI\VEN_8086&DEV_08B2
+%iwm.095A% = iwm.ndi, PCI\VEN_8086&DEV_095A
+%iwm.095B% = iwm.ndi, PCI\VEN_8086&DEV_095B
+%iwm.24F3% = iwm.ndi, PCI\VEN_8086&DEV_24F3
+%iwm.24F4% = iwm.ndi, PCI\VEN_8086&DEV_24F4
+%iwm.24FD% = iwm.ndi, PCI\VEN_8086&DEV_24FD
+%iwm.2526% = iwm.ndi, PCI\VEN_8086&DEV_2526
+%iwm.9DF0% = iwm.ndi, PCI\VEN_8086&DEV_9DF0
+%iwm.A370% = iwm.ndi, PCI\VEN_8086&DEV_A370
+%iwm.31DC% = iwm.ndi, PCI\VEN_8086&DEV_31DC
+
+[iwm.ndi]
+Characteristics = 0x84
+*IfType = 71
+*MediaType = 16
+*PhysicalMediaType = 9
+BusType         = 5
+AddReg          = iwm.reg
+CopyFiles       = iwm.CopyFiles
+
+[iwm.ndi.Services]
+AddService = iwmwifi, 2, iwm.Service, iwm.EventLog
+
+[iwm.ndi.HW]
+AddReg = iwm.hw.reg
+
+[iwm.hw.reg]
+HKR, "Interrupt Management", , 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", , 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+
+[iwm.reg]
+HKR, ,                   *IfType,    0x00010001, 71
+HKR, ,                   *MediaType, 0x00010001, 16
+HKR, ,                   *PhysicalMediaType, 0x00010001, 9
+HKR, Ndi,               Service,    0, "iwmwifi"
+HKR, Ndi\Interfaces,    UpperRange, 0, "ndis5"
+HKR, Ndi\Interfaces,    LowerRange, 0, "nativewifi"
+
+[iwm.CopyFiles]
+iwmwifi.sys
+
+[iwm.Service]
+DisplayName    = %iwm.ServiceDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\iwmwifi.sys
+LoadOrderGroup = NDIS
+
+[iwm.EventLog]
+AddReg = iwm.EventLog.Reg
+
+[iwm.EventLog.Reg]
+HKR, , EventMessageFile, 0x00020000, "%%SystemRoot%%\System32\netevent.dll"
+HKR, , TypesSupported,   0x00010001, 7
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+iwmwifi.sys = 1
+
+[Strings]
+LinOS          = "LinOS Team"
+Intel          = "Intel"
+iwm.ServiceDesc = "LinOS Intel Wireless Driver"
+DiskName       = "LinOS Intel Wireless Driver Installation Disk"
+iwm.08B3 = "Intel(R) Wireless-AC 3160"
+iwm.08B4 = "Intel(R) Wireless-AC 3160"
+iwm.3165 = "Intel(R) Wireless-AC 3165"
+iwm.3166 = "Intel(R) Wireless-AC 3165"
+iwm.24FB = "Intel(R) Wireless-AC 3168"
+iwm.08B1 = "Intel(R) Wireless-AC 7260"
+iwm.08B2 = "Intel(R) Wireless-AC 7260"
+iwm.095A = "Intel(R) Wireless-AC 7265"
+iwm.095B = "Intel(R) Wireless-AC 7265"
+iwm.24F3 = "Intel(R) Wireless-AC 8260"
+iwm.24F4 = "Intel(R) Wireless-AC 8260"
+iwm.24FD = "Intel(R) Wireless-AC 8265 / 8275"
+iwm.2526 = "Intel(R) Wireless-AC 9260"
+iwm.9DF0 = "Intel(R) Wireless-AC 9560"
+iwm.A370 = "Intel(R) Wireless-AC 9560"
+iwm.31DC = "Intel(R) Wireless-AC 9560"

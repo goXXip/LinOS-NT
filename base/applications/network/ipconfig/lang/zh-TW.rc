@@ -1,0 +1,153 @@
+/*
+ * PROJECT:     ReactOS ipconfig utility
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Chinese (Traditional) resource file
+ * TRANSLATORS: Copyright 2015 Henry Tang Ih <henrytang2@hotmail.com>
+ *              Copyright 2021 Chan Chilung <eason066@gmail.com>
+ */
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL
+
+STRINGTABLE
+BEGIN
+    IDS_HEADER "\nLinOS IP 設定\n\n"
+    IDS_HOSTNAME            "\t主機名稱 . . . . . . . . . . . . . : %hs\n"
+    IDS_PRIMARYDNSSUFFIX    "\t主要 DNS 尾碼 . . . . . . . . . . : %hs\n"
+    IDS_NODETYPEBCAST       "\tNode Type . . . . . . . . . . . . : 廣播\n"
+    IDS_NODETYPEP2P         "\tNode Type . . . . . . . . . . . . : 點對點\n"
+    IDS_NODETYPEMIXED       "\tNode Type . . . . . . . . . . . . : 混合\n"
+    IDS_NODETYPEHYBRID      "\tNode Type . . . . . . . . . . . . : 混合\n"
+    IDS_NODETYPEUNKNOWN     "\tNode Type . . . . . . . . . . . . : 不明\n"
+    IDS_IPROUTINGNO         "\tIP 路由已啟用 . . . . . . . . . . : 否\n"
+    IDS_IPROUTINGYES        "\tIP 路由已啟用 . . . . . . . . . . : 是\n"
+    IDS_WINSPROXYNO         "\t已啟用 WINS 代理  . . . . . . . . : 否\n"
+    IDS_WINSPROXYYES        "\t已啟用 WINS 代理  . . . . . . . . : 是\n"
+    IDS_DNSSUFFIXLIST       "\tDNS 尾碼搜尋清單 . . . . . . . . . : %hs\n"
+    IDS_EMPTYLINE           "\t                                    %hs\n"
+    IDS_MEDIADISCONNECTED   "\t媒體狀態. . . . . . . . . . . . . : 媒體已中斷連線\n"
+    IDS_CONNECTIONDNSSUFFIX "\t連線特定 DNS 尾碼 . . . . . . . . : %hs\n"
+    IDS_DESCRIPTION         "\t描述 . . . . . . . . . . . . . . : "
+    IDS_PHYSICALADDRESS     "\t實體位址. . . . . . . . . . . . . : %hs\n"
+    IDS_DHCPNO              "\tDHCP 已啟用 . . . . . . . . . . . : 否\n"
+    IDS_DHCPYES             "\tDHCP 已啟用 . . . . . . . . . . . : 是\n"
+    IDS_AUTOCONFIGNO        "\t自動設定已啟用 . . . . . . . . . . : 否\n"
+    IDS_AUTOCONFIGYES       "\t自動設定已啟用 . . . . . . . . . . : 是\n"
+    IDS_IPADDRESS           "\tIPv4 位址 . . . . . . . . . . . . : %hs\n"
+    IDS_SUBNETMASK          "\t子網路遮罩. . . . . . . . . . . . : %hs\n"
+    IDS_DEFAULTGATEWAY      "\t預設閘道. . . . . . . . . . . . . : %hs\n"
+    IDS_DHCPSERVER          "\tDHCP 伺服器 . . . . . . . . . . . : %hs\n"
+    IDS_DNSSERVERS          "\tDNS 伺服器 . . . . . . . . . . . . : %hs\n"
+    IDS_PRIMARYWINSSERVER   "\t主要 WINS 伺服器  . . . . . . . . : %hs\n"
+    IDS_SECONDARYWINSSERVER "\t次要 WINS 伺服器  . . . . . . . . : %hs\n"
+    IDS_LEASEOBTAINED       "\t取得租約的時間 . . . . . . . . . . : %s\n"
+    IDS_LEASEEXPIRES        "\t租約到期的時間 . . . . . . . . . . : %s\n"
+    IDS_IPV6ADDRESS         "\tIPv6 位址 . . . . . . . . . . . . : %hs"
+    IDS_TEMPIPV6ADDRESS     "\t暫時 IPv6 位址. . . . . . . . . . : %hs"
+    IDS_LINKLOCALIPV6ADDRESS "\t連結-本機 IPv6 位址 . . . . . . . : %hs"
+    IDS_DHCPV6IAID          "\tDHCPv6 IAID . . . . . . . . . . . : %lu\n"
+    IDS_DHCPV6DUID          "\tDHCPv6 用戶端 DUID . . . . . . . . : %hs\n"
+    IDS_ADDRPREFERRED       "(慣用) \n"
+    IDS_ADDRTENTATIVE       "(暫定) \n"
+    IDS_ADDRDEPRECATED      "(已取代) \n"
+    IDS_ADDRDUPLICATE       "(重複) \n"
+    IDS_ADDREND             "\n"
+    IDS_CONNDNSSUFFIXLIST   "\t連線特定 DNS 尾碼搜尋清單 :\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_UNKNOWNADAPTER "\n未知的網路介面卡: %ls\n\n"
+    IDS_OTHER "\n其他類型的配接器: %ls\n\n"
+    IDS_ETH "\n乙太網配接器: %ls\n\n"
+    IDS_TOKEN "\n權杖環配接器: %ls\n\n"
+    IDS_FDDI "\nFDDI 配接器: %ls\n\n"
+    IDS_PPP "\nPPP 配接器: %ls\n\n"
+    IDS_LOOP "\n本地環回配接器: %ls\n\n"
+    IDS_SLIP "\nSLIP 配接器: %ls\n\n"
+    IDS_WIFI "\n無線網路介面卡: %ls\n\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_DNSNAME              "\t%ls\n"
+    IDS_DNSLINE              "\t----------------------------------------\n"
+    IDS_DNSRECORDNAME        "\t記錄名稱 . . . . . . . : %ls\n"
+    IDS_DNSRECORDTYPE        "\t記錄類型 . . . . . . . : %hu\n"
+    IDS_DNSRECORDTTL         "\t存留時間 . . . . . . . : %lu\n"
+    IDS_DNSRECORDLENGTH      "\t資料長度 . . . . . . . : %hu\n"
+    IDS_DNSSECTIONQUESTION   "\t區段 . . . . . . . . . : 問題\n"
+    IDS_DNSSECTIONANSWER     "\t區段 . . . . . . . . . : 回答\n"
+    IDS_DNSSECTIONAUTHORITY  "\t區段 . . . . . . . . . : 授權\n"
+    IDS_DNSSECTIONADDITIONAL "\t區段 . . . . . . . . . : 其他\n"
+    IDS_DNSTYPEA             "\tA (主機) 記錄 . . . . : %ls\n"
+    IDS_DNSTYPENS            "\tNS 記錄 . . . . . . . : %ls\n"
+    IDS_DNSTYPECNAME         "\tCNAME 記錄 . . . . . . : %ls\n"
+    IDS_DNSTYPESOA1          "\tSOA 記錄 . . . . . . . : %ls\n\t                        %ls\n\t                        %lu\n"
+    IDS_DNSTYPESOA2          "\t                        %lu\n\t                        %lu\n\t                        %lu\n\t                        %lu\n"
+    IDS_DNSTYPEPTR           "\tPTR 記錄 . . . . . . . : %ls\n"
+    IDS_DNSTYPEMX            "\tMX 記錄 . . . . . . . : %ls\n\t                        %hu\n\t                        %hu\n"
+    IDS_DNSTYPEAAAA          "\tAAAA 記錄 . . . . . . : %ls\n"
+    IDS_DNSTYPEATMA          "\tATMA 記錄 . . . . . . : \n"
+    IDS_DNSTYPESRV           "\tSRV 記錄 . . . . . . . : %ls\n\t                        %hu\n\t                        %hu\n\t                        %hu\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_DNSNORECORD         "\t沒有類型 %ls 的記錄\n\n"
+    IDS_DNSNONAME           "\t名稱不存在。\n\n"
+    IDS_DNSFLUSHERROR       "無法清除 DNS 解譯器快取: "
+    IDS_DNSFLUSHSUCCESS     "已成功清除 DNS 解譯器快取。\n"
+    IDS_DHCPNOTCONNECTED    "在 %ls 的媒體中斷連線時，無法對它執行任何操作。\n"
+    IDS_DHCPNOTENABLED      "介面卡 %ls 未啟用 DHCP。\n"
+    IDS_DHCPNOADAPTER       "操作失敗，因為沒有介面卡處於\n允許此操作的狀態。\n"
+    IDS_DHCPRELEASED        "介面卡 %ls 的 IP 位址已經釋放。\n"
+    IDS_DHCPRELEASEERROR    "An error occurred while releasing interface %ls: "
+    IDS_DHCPRENEWERROR      "An error occurred while renewing interface %ls: "
+    IDS_DHCPSETIDERROR      "嘗試設定介面卡 %ls 的類別識別碼失敗: "
+    IDS_DHCPSETIDSUCCESS    "已成功設定介面卡 %ls 的類別識別碼。\n"
+END
+
+STRINGTABLE
+BEGIN
+/* Please keep the spacing/formatting as per en-US.rc when translating */
+    IDS_USAGE
+"\n用法：\n\
+    ipconfig [/? | /all | /renew [配接器] | /release [配接器] |\n\
+              /flushdns | /displaydns | /registerdns |\n\
+              /showclassid 配接器 |\n\
+              /setclassid 配接器 [類ID] ]\n\
+\n\
+    其中：\n\
+    配接器          連接名稱\n\
+                    (可以使用萬用字元 * 和 ?，參見示例)\n\
+\n\
+選項：\n\
+    /?              顯示這個説明資訊。\n\
+    /all            顯示完整的配置資訊。\n\
+    /release        釋放指定配接器的 IPv4 位址。\n\
+    /renew          更新指定配接器的 IPv4 位址。\n\
+    /flushdns       清除 DNS 解析程式快取。\n\
+    /registerdns    重新整理所有的 DHCP 租約，並重新註冊 DNS 名稱。\n\
+    /displaydns     顯示 DNS 緩存中的內容。\n\
+    /showclassid    顯示所有被指定配接器允許的 DHCP 類 ID。\n\
+    /setclassid     修改 DHCP 類 ID。\n\
+\n\
+該程式的預設行為是僅顯示每個綁定到 TCP/IP 的配接器的 IP 位址，子網路遮罩\n\
+和預設閘道。\n\
+\n\
+對於釋放和更新操作，如果沒有指定配接器名稱，那麼所有綁定到 TCP/IP 的配接器\n\
+的 IP 位址將會被釋放或更新。\n\
+\n\
+對於設置類 ID 操作，如果沒有指定類 ID，那麼類 ID 將被刪除。\n\
+\n\
+示例：\n\
+    > ipconfig                   ... 顯示資訊\n\
+    > ipconfig /all              ... 顯示詳細資訊\n\
+    > ipconfig /renew            ... 更新所有配接器\n\
+    > ipconfig /renew EL*        ... 更新所有名稱以 EL 開頭\n\
+                                     的連接\n\
+    > ipconfig /release *Con*    ... 釋放所有相符的連接，\n\
+                                     如 ""Local Area Connection 1""\n\
+                                     或 ""Local Area Connection 2""\n"
+    IDS_CMDLINEERROR "\n錯誤: 無法辨識或不完整的命令列。\n"
+END

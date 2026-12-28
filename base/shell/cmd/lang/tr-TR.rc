@@ -1,0 +1,140 @@
+/*
+ * PROJECT:     LinOS NT Command Processor
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Turkish resources (the help of the single commands falls back to English)
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+{
+    WCMD_ALLHELP, "Yerleşik CMD komutları:\n\
+ASSOC\t\tDosya uzantısı ilişkilerini göster veya değiştir\n\
+ATTRIB\t\tDosya özniteliklerini göster veya değiştir\n\
+CALL\t\tBir toplu iş dosyasını başka birinin içinden çağır\n\
+CD (CHDIR)\tGeçerli dizini değiştir\n\
+CHOICE\t\tSeçenek listesinden bir tuşa basılmasını bekle\n\
+CLS\t\tEkranı temizle\n\
+COPY\t\tDosya kopyala\n\
+CTTY\t\tGiriş/çıkış aygıtını değiştir\n\
+DATE\t\tSistem tarihini göster veya değiştir\n\
+DEL (ERASE)\tDosya veya dosyaları sil\n\
+DIR\t\tDizinin içindekileri listele\n\
+ECHO\t\tMetni ekrana yaz\n\
+ENDLOCAL\tToplu iş dosyasındaki yerel ortam değişikliklerini bitir\n\
+FTYPE\t\tDosya türlerinin açma komutlarını göster veya değiştir\n\
+HELP\t\tBir konu hakkında kısa yardım göster\n\
+MD (MKDIR)\tDizin oluştur\n\
+MKLINK\t\tSimgesel bağlantı oluştur\n\
+MORE\t\tÇıktıyı sayfa sayfa göster\n\
+MOVE\t\tDosya, dosyalar veya dizin ağacı taşı\n\
+PATH\t\tArama yolunu göster veya değiştir\n\
+PAUSE\t\tToplu iş dosyasını beklet\n\
+POPD\t\tPUSHD ile saklanan son dizine dön\n\
+PROMPT\t\tKomut istemini değiştir\n\
+PUSHD\t\tGeçerli dizini saklayıp yeni dizine geç\n\
+REN (RENAME)\tDosyayı yeniden adlandır\n\
+RD (RMDIR)\tDizini sil\n\
+SET\t\tOrtam değişkenlerini göster veya değiştir\n\
+SETLOCAL\tToplu iş dosyasında yerel ortam değişikliklerini başlat\n\
+START\t\tBir program başlat veya belgeyi ilişkili programla aç\n\
+TIME\t\tSistem saatini göster veya değiştir\n\
+TITLE\t\tCMD oturumunun pencere başlığını değiştir\n\
+TYPE\t\tMetin dosyasının içeriğini yaz\n\
+VER\t\tCMD sürümünü göster\n\
+VOL\t\tDisk biriminin etiketini göster\n\
+XCOPY\t\tDosya veya dizin ağaçlarını hedefe kopyala\n\
+EXIT\t\tCMD'yi kapat\n\
+\n\
+Yukarıdaki komutlar hakkında daha fazla bilgi için HELP <komut> yazın.\n"
+    WCMD_CONFIRM, "Emin misiniz?"
+    WCMD_YES, "E"
+    WCMD_NO, "H"
+    WCMD_NOASSOC, "%1 uzantısı için dosya ilişkisi yok\n"
+    WCMD_NOFTYPE, "'%1' dosya türüyle ilişkili açma komutu yok\n"
+    WCMD_OVERWRITE, "%1 üzerine yazılsın mı?"
+    WCMD_MORESTR, "Devamı..."
+    WCMD_TRUNCATEDLINE, "Toplu iş dosyasındaki satır kesilmiş olabilir. Kullanılan:\n"
+    WCMD_NYI, "Henüz desteklenmiyor\n\
+\n"
+    WCMD_NOARG, "Bağımsız değişken eksik\n"
+    WCMD_SYNTAXERR, "Sözdizimi hatası\n"
+    WCMD_FILENOTFOUND, "%1: Dosya bulunamadı\n"
+    WCMD_NOCMDHELP, "%1 için yardım yok\n"
+    WCMD_NOTARGET, "GOTO hedefi bulunamadı\n"
+    WCMD_CURRENTDATE, "Geçerli tarih: %1 \n"
+    WCMD_CURRENTTIME, "Geçerli saat: %1\n"
+    WCMD_NEWDATE, "Yeni tarihi girin: (%1-%2-%3) "
+    WCMD_NEWTIME, "Yeni saati girin: "
+    WCMD_MISSINGENV, "%1 ortam değişkeni tanımlı değil\n"
+    WCMD_READFAIL, "'%1' açılamadı\n"
+    WCMD_CALLINSCRIPT, "Toplu iş etiketi yalnızca bir toplu iş dosyasının içinden çağrılabilir\n"
+    WCMD_ALL, "T"
+    WCMD_DELPROMPT, "%1 silinsin mi?"
+    WCMD_ECHOPROMPT, "Echo durumu: %1\n"
+    WCMD_VERIFYPROMPT, "Verify durumu: %1\n"
+    WCMD_VERIFYERR, "Verify için ON veya OFF yazılmalı\n"
+    WCMD_ARGERR, "Parametre hatası\n"
+    WCMD_VOLUMESERIALNO, "Birim Seri Numarası: %1!04X!-%2!04X!\n\
+\n"
+    WCMD_VOLUMEPROMPT, "Birim etiketi (11 karakter, boş bırakmak için <Enter>)?"
+    WCMD_ANYKEY, "Devam etmek için bir tuşa basın... "
+    WCMD_CONSTITLE, "Komut İstemi"
+    WCMD_VERSION, "Microsoft Windows [Version %1!S!]\n"
+    WCMD_BANNER, "LinOS [Sürüm %1!S! %2!S!]\n\
+(C) Telif Hakkı %3!S! LinOS Ekibi.\n"
+    WCMD_MOREPROMPT, "Devamı? "
+    WCMD_LINETOOLONG, "Giriş satırı çok uzun.\n"
+    WCMD_VOLUMELABEL, "%1!c! sürücüsündeki birim: %2\n"
+    WCMD_VOLUMENOLABEL, "%1!c! sürücüsündeki birimin etiketi yok.\n"
+    WCMD_DIRFILENOTFOUND, "Dosya Bulunamadı\n"
+    WCMD_BADTIME, "Sistem girilen saati kabul edemiyor.\n"
+    WCMD_BADDATE, "Sistem girilen tarihi kabul edemiyor.\n"
+    WCMD_DATEWEEKDAY, "%2 %1"
+    WCMD_DATEYEAR, "yy"
+    WCMD_DATEMONTH, "aa"
+    WCMD_DATEDAY, "gg"
+    WCMD_YESNO, " (Evet|Hayır)"
+    WCMD_YESNOALL, " (Evet|Hayır|Tümü)"
+    WCMD_NO_COMMAND_FOUND, "'%1' iç ya da dış komut, çalıştırılabilir program ya da toplu iş dosyası olarak tanınmıyor.\n"
+    WCMD_DIVIDEBYZERO, "Sıfıra bölme hatası.\n"
+    WCMD_NOOPERAND, "İşlenen eksik.\n"
+    WCMD_NOOPERATOR, "İşleç eksik.\n"
+    WCMD_BADPAREN, "Ayraçlar eşleşmiyor.\n"
+    WCMD_BADHEXOCT, "Sayı hatalı yazılmış - ondalık (12),\n\
+ onaltılık (0x34) veya sekizlik (056) olmalı.\n"
+    WCMD_FILENAMETOOLONG, "Dosya adı çok uzun.\n"
+    WCMD_BADTOKEN, "Sözdizimi hatası: beklenmeyen %1\n"
+    WCMD_ENDOFLINE, "Satır sonu"
+    WCMD_ENDOFFILE, "Dosya sonu"
+    WCMD_NUMCOPIED, "%t%1!u! dosya kopyalandı\n"
+    WCMD_NOCOPYTOSELF, "Dosya kendi üzerine kopyalanamaz.\n"
+}
+
+STRINGTABLE
+{
+    WCMD_LNT_SYNTAXERR, "Komutun sözdizimi yanlış.\n"
+    WCMD_LNT_FILESMOVED, "%1!9u! dosya taşındı.\n"
+    WCMD_LNT_DIRSMOVED, "%1!9u! dizin taşındı.\n"
+    WCMD_LNT_NOFILEFOUND, "Aynı adda bir dosya var veya dosya\nbulunamıyor.\n"
+    WCMD_LNT_MOVEMULTIPLE, "Birden çok dosya tek bir dosyaya taşınamaz.\n"
+    WCMD_LNT_BADSWITCH, "Geçersiz anahtar - ""%1"".\n"
+    WCMD_LNT_HARDLINKED, "%1 <<===>> %2 için sabit bağlantı oluşturuldu\n"
+    WCMD_LNT_SYMLINKED, "%1 <<===>> %2 için simgesel bağlantı oluşturuldu\n"
+    WCMD_LNT_JUNCTIONED, "%1 <<===>> %2 için birleşim noktası oluşturuldu\n"
+    WCMD_LNT_OVERWRITE_KEYS, "EHT"
+    WCMD_LNT_OVERWRITE, "%1 üzerine yazılsın mı? (Evet/Hayır/Tümü): "
+    WCMD_LNT_FILESCOPIED, "%1!9u! dosya kopyalandı.\n"
+    WCMD_LNT_NOCOPYTOSELF, "Dosya kendi üzerine kopyalanamaz.\n"
+    WCMD_LNT_MKLINKUSAGE, "Bir dosyaya veya dizine yeni bir adla erişmenizi sağlar.\n\
+\n\
+MKLINK [[/D] | [/H] | [/J]] Bağlantı Hedef\n\
+\n\
+  Bağlantı  Kullanılmayan yeni bir ad.\n\
+  Hedef     Dosyanın veya dizinin göreli ya da tam yolu.\n\
+\n\
+Anahtar verilmezse dosyaya simgesel bağlantı oluşturulur.\n\
+  /D  Dizine simgesel bağlantı oluşturur.\n\
+  /H  Sabit bağlantı oluşturur.\n\
+  /J  Dizin birleşim noktası oluşturur.\n"
+}

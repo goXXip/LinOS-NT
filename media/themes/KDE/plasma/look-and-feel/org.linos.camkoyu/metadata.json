@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LinOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Üstte menü çubuğu, altta yüzen dock, solda yuvarlak pencere düğmeleri",
+        "Id": "org.linos.camkoyu",
+        "License": "GPL-2.0-or-later",
+        "Name": "LinOS Cam Koyu",
+        "Version": "1.0",
+        "Website": "https://linos.basgelsin.net/nt/"
+    },
+    "X-Plasma-APIVersion": "2"
+}

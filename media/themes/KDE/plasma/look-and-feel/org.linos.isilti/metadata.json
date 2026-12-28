@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "LinOS"
+            }
+        ],
+        "Category": "",
+        "Description": "Açılış ekranının kuzey ışıkları masaüstünde: hareketli arka plan, ışıltılı pencereler",
+        "Id": "org.linos.isilti",
+        "License": "GPL-2.0-or-later",
+        "Name": "LinOS Işıltı",
+        "Version": "1.0",
+        "Website": "https://linos.basgelsin.net/nt/"
+    },
+    "X-Plasma-APIVersion": "2"
+}

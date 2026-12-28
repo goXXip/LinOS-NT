@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileCopyrightText: 2026 Ahmed ARIF <arif193@gmail.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_SETTINGS DIALOGEX 0, 0, 282, 284
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Pencere Efektleri"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    LTEXT "Masaüstü pencere efektlerini özelleştirin. Her değişiklik hemen kaydedilir.", -1, 12, 12, 258, 26
+    GROUPBOX "Ekran kartı pencere efektleri", IDC_EFFECTS_GROUP, 12, 42, 258, 110
+    AUTOCHECKBOX "&Pencere animasyonları", IDC_ANIMATIONS, 24, 58, 230, 12
+    AUTOCHECKBOX "Pencere &gölgeleri", IDC_SHADOWS, 24, 76, 230, 12
+    AUTOCHECKBOX "&Cam görünümünü aç", IDC_ACRYLIC, 24, 94, 230, 12
+    AUTOCHECKBOX "Pencere &başlıklarını bulanıklaştır", IDC_BLUR, 36, 112, 218, 12
+    AUTOCHECKBOX "Pencere &içeriğini bulanıklaştır", IDC_CONTENT_BLUR, 36, 130, 218, 12
+    GROUPBOX "Renk düzeni", IDC_SCHEME_GROUP, 12, 158, 258, 60
+    AUTORADIOBUTTON "&Açık", IDC_SCHEME_LIGHT, 24, 176, 100, 12, WS_GROUP
+    AUTORADIOBUTTON "&Koyu", IDC_SCHEME_DARK, 140, 176, 100, 12
+    LTEXT "Cam görünümü ve renk düzeni için önce Windows 8 görsel stilini seçin.", IDC_THEME_NOTE, 24, 194, 238, 18
+    LTEXT "", IDC_STATUS, 12, 228, 258, 28
+    DEFPUSHBUTTON "Kapat", IDCANCEL, 210, 262, 60, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ACTIVE "Ekran kartı ile birleştirme etkin. Değişiklikler hemen uygulanır."
+    IDS_APPLIED "Kaydedildi ve uygulandı. Yeniden başlatma gerekmez."
+    IDS_INACTIVE "Kaydedildi ve uygulandı. Yeniden başlatma gerekmez."
+    IDS_UNAVAILABLE "Kaydedildi. DWM değişikliği onaylamadı. Efektler değişmezse DWM'yi yeniden başlatın."
+    IDS_RELOAD_FAILED "Kaydedildi, ancak DWM bütün ayarları okuyamadı. Bazı efektler eski ayarında kalabilir."
+    IDS_READ_FAILED "Kayıtlı ayarlar okunamadı. Hata %lu."
+    IDS_WRITE_FAILED "Değişiklik kaydedilemedi. Hata %lu."
+    IDS_MISMATCH "Kaydedildi, ancak etkin ayarlar farklı. Yeniden denemek için seçeneği bir daha seçin."
+    IDS_DISCONNECTED "Pencere yöneticisi (DWM) bu panele bağlı değil. Değişiklikler kaydedilir; uygulanmazsa DWM'yi yeniden başlatın."
+    IDS_GPU_UNAVAILABLE "Yazılımla birleştirme etkin. Değişiklikler hemen uygulanır."
+END

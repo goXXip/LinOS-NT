@@ -1,0 +1,72 @@
+/* TRANSLATORS: 2012 Arda Tanrıkulu (ardatan) (ardatanrikulu [at] gmail [dot] com), 2016 Erdem Ersoy (eersoy93) (erdemersoy [at] erdemersoy [dot] net) */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_SECPAGE DIALOGEX 0, 0, 227, 215
+STYLE DS_SHELLFONT | WS_CHILD | WS_VISIBLE | WS_CAPTION
+CAPTION "Güvenlik"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    LTEXT "&Grup ya da Kullanıcı Adları:", IDC_LABEL_PRINCIPALS, 7, 25, 213, 8
+    CONTROL "", IDC_PRINCIPALS, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOCOLUMNHEADER | LVS_NOSORTHEADER | WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_TABSTOP, 7, 35, 213, 67, WS_EX_NOPARENTNOTIFY | WS_EX_CLIENTEDGE
+    LTEXT "Nesne adı:", IDC_LABEL_OBJECT, 7, 7, 52, 8, SS_NOPREFIX
+    EDITTEXT IDC_OBJECT, 60, 7, 160, 8, ES_READONLY | ES_AUTOHSCROLL | NOT WS_BORDER | NOT WS_TABSTOP
+    PUSHBUTTON "&Ekle...", IDC_ADD_PRINCIPAL, 116, 106, 50, 14
+    PUSHBUTTON "&Kaldır", IDC_REMOVE_PRINCIPAL, 170, 106, 50, 14
+    LTEXT "İzinleri değiştirmek için Düzenle düğmesine tıklayın.", IDC_LABEL_EDIT, 7, 106, 148, 16
+    PUSHBUTTON "&Düzenle...", IDC_EDIT_PERMISSIONS, 160, 106, 60, 14
+    LTEXT "", IDC_LABEL_PERMISSIONS_FOR, 7, 128, 124, 8, SS_LEFT | SS_NOPREFIX
+    LTEXT "", IDC_LABEL_PERMISSIONS_FOR_LONG, 7, 120, 124, 16, SS_LEFT | SS_NOPREFIX | NOT WS_VISIBLE
+    ICON "", IDC_WARNING, 7, 7, 10, 10, SS_CENTERIMAGE | NOT WS_VISIBLE
+    LTEXT "", IDC_UNAVAILABLE, 21, 7, 199, 32, SS_NOPREFIX | NOT WS_VISIBLE
+    CONTROL "", IDC_NOBODY, "EDIT", ES_MULTILINE | ES_READONLY | WS_CHILD | WS_VSCROLL, 7, 35, 213, 67, WS_EX_CLIENTEDGE
+    LTEXT "İzin Ver", IDC_LABEL_ALLOW, 135, 128, 40, 8, SS_CENTER
+    LTEXT "İzin Verme", IDC_LABEL_DENY, 176, 128, 40, 8, SS_CENTER
+    CONTROL "", IDC_ACE_CHECKLIST, "CHECKLIST_ACLUI", WS_CHILD | WS_VISIBLE | WS_VSCROLL, 7, 138, 213, 61, WS_EX_CLIENTEDGE | WS_EX_CONTROLPARENT
+    LTEXT "Özel izinler ya da gelişmiş ayarlar için Gelişmiş'i tıklayınız.", IDC_LABEL_ADVANCED, 7, 179, 148, 24, SS_LEFT
+    PUSHBUTTON "&Gelişmiş", IDC_ADVANCED, 160, 179, 60, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_PSP_TITLE "%1 İçin İzinler"
+    IDS_UNKNOWN "Bilinmeyen"
+    IDS_SPECIAL_PERMISSIONS "Özel İzinler"
+    IDS_PERMISSIONS_FOR "%1 İçin İzinler"
+    IDS_PERMISSIONS "İzinler"
+    IDS_USERDOMAINFORMAT "%1 (%2\\%3)"
+    IDS_USERFORMAT "%1"
+END
+
+IDD_REORDER DIALOGEX 0, 0, 260, 112
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "LinOS Güvenliği"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    ICON "", IDC_WARNING, 7, 7, 20, 20
+    LTEXT "", IDC_WRONG_ORDER, 34, 7, 219, 26, SS_NOPREFIX
+    LTEXT "- İzinleri doğru sıraya koymak için Yeniden Sırala'ya tıklayın.", -1, 34, 38, 219, 10
+    LTEXT "- İzinleri değiştirmeden bırakmak için İptal'e tıklayın (görünüm salt okunur olur).", -1, 34, 52, 219, 18
+    DEFPUSHBUTTON "&Yeniden Sırala", IDOK, 139, 91, 60, 14
+    PUSHBUTTON "İptal", IDCANCEL, 203, 91, 50, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_MESSAGE_TITLE "LinOS Güvenliği"
+    IDS_ACCOUNT_UNKNOWN "Bilinmeyen Hesap(%1)"
+    IDS_NO_DACL "Bu nesne için hiç izin atanmamış.\r\n\r\nUyarı: Bu olası bir güvenlik riskidir, çünkü bu nesneye erişebilen herkes sahipliğini alabilir. Nesnenin sahibi en kısa sürede izin atamalıdır."
+    IDS_EMPTY_DACL "Hiçbir grubun veya kullanıcının bu nesneye erişim izni yok. Ancak nesnenin sahibi izin atayabilir."
+    IDS_DENY_ENTRY "Bir reddetme izni girdisi ayarlıyorsunuz. Reddetme girdileri izin verme girdilerinden önce gelir. Yani bir kullanıcı, birine izin verilen, diğerine aynı izin reddedilen iki grubun üyesiyse bu izin kullanıcıya verilmez.\nDevam etmek istiyor musunuz?"
+    IDS_DENY_ALL "%1 için tüm kullanıcıların erişimini reddettiniz. %1 öğesine hiç kimse erişemeyecek ve izinleri yalnızca sahibi değiştirebilecek.\n\nDevam etmek istiyor musunuz?"
+    IDS_WRONG_ORDER "%1 üzerindeki izinlerin sırası yanlış; bu, bazı girdilerin etkisiz kalmasına neden olabilir."
+    IDS_CANNOT_REMOVE "%1 kaldırılamıyor, çünkü bu nesne izinleri üst öğesinden devralıyor. %1 girdisini kaldırmak için bu nesnenin izin devralmasını engellemelisiniz. İzin devralma seçeneğini kapatın ve %1 girdisini yeniden kaldırmayı deneyin."
+    IDS_SAVE_FAILED "%1 üzerindeki izin değişiklikleri kaydedilemiyor.\n\n%2"
+    IDS_READ_DENIED "%1 için geçerli izin ayarlarını görüntüleme izniniz yok, ancak izinleri değiştirebilirsiniz."
+    IDS_VIEW_DENIED "Bu nesnenin izin ayarlarını görüntüleme veya düzenleme izniniz yok."
+    IDS_UNAVAILABLE "İstenen güvenlik bilgileri kullanılamıyor veya görüntülenemiyor."
+    IDS_NO_INFORMATION3 "İstenen güvenlik bilgilerinin bu sayfada görüntülenebilmesi için yazılım geliştiricisinin şu sorunu düzeltmesi gerekiyor:\nISecurityInformation3 arabirimi uygulanmamış."
+    IDS_NO_FULL_NAME "İstenen güvenlik bilgilerinin bu sayfada görüntülenebilmesi için yazılım geliştiricisinin şu sorunu düzeltmesi gerekiyor:\nTam nesne adı boş."
+    IDS_BAD_OPTIONS "İstenen güvenlik bilgilerinin bu sayfada görüntülenebilmesi için yazılım geliştiricisinin şu sorunu düzeltmesi gerekiyor:\nGörüntüleme seçeneklerinin birleşimi geçersiz."
+    IDS_NO_EDITOR "Erişim denetimi düzenleyicisi açılamıyor. %1"
+END

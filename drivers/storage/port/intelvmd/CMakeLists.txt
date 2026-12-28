@@ -1,0 +1,6 @@
+add_library(intelvmd MODULE intelvmd.c intelvmd.rc)
+set_module_type(intelvmd kernelmodedriver)
+target_link_libraries(intelvmd nvmehub)
+add_importlibs(intelvmd storport ntoskrnl hal)
+add_cd_file(TARGET intelvmd DESTINATION reactos/system32/drivers NO_CAB FOR all)
+add_driver_inf(intelvmd intelvmd.inf)

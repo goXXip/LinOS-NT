@@ -1,0 +1,206 @@
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDD_FRAME DIALOGEX 0, 0, 600, 330
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "LinOS Sürücü Yükleyici"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_FRAME_TITLE, 120, 10, 470, 14, SS_NOPREFIX
+    LTEXT "", IDC_FRAME_SUBTITLE, 120, 26, 470, 18, SS_NOPREFIX
+    LTEXT "", IDC_FRAME_PAGE, 120, 48, 470, 250, NOT WS_VISIBLE
+    CONTROL "", -1, "Static", SS_ETCHEDHORZ, 120, 302, 480, 1
+    CONTROL "", IDC_CATALOG_LINK, "SysLink", WS_TABSTOP, 120, 312, 90, 9
+    PUSHBUTTON "&Geri", IDC_FRAME_BACK, 430, 309, 50, 14
+    DEFPUSHBUTTON "İ&leri", IDC_FRAME_NEXT, 485, 309, 50, 14
+    PUSHBUTTON "İptal", IDCANCEL, 540, 309, 50, 14
+END
+
+IDD_DEVICES DIALOGEX 0, 0, 470, 250
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_DEVICES_STATUS, 0, 0, 470, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    CONTROL "", IDC_DEVICES, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 12, 470, 206
+    LTEXT "", IDC_DEVICES_NOTE, 0, 222, 470, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    PUSHBUTTON "A&yrıntılar", IDC_DETAILS, 0, 236, 56, 14
+    PUSHBUTTON "&Tümünü seç", IDC_SELECT_ALL, 60, 236, 56, 14
+    PUSHBUTTON "Tümünü &bırak", IDC_SELECT_NONE, 120, 236, 56, 14
+    PUSHBUTTON "Ge&çmiş", IDC_HISTORY, 414, 236, 56, 14
+END
+
+IDD_PROGRESS DIALOGEX 0, 0, 470, 250
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_PROGRESS_TEXT, 0, 0, 470, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    LTEXT "", IDC_PROGRESS_DETAIL, 0, 14, 400, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    LTEXT "", IDC_PROGRESS_SPEED, 402, 14, 68, 9, SS_NOPREFIX | SS_RIGHT
+    CONTROL "", IDC_PROGRESS_ITEM, "msctls_progress32", PBS_SMOOTH, 0, 26, 470, 8
+    CONTROL "", IDC_PROGRESS_TOTAL, "msctls_progress32", PBS_SMOOTH, 0, 44, 470, 8
+    LTEXT "", IDC_PROGRESS_COUNT, 0, 55, 470, 9, SS_NOPREFIX
+END
+
+IDD_DONE DIALOGEX 0, 0, 470, 250
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_RESULTS, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 0, 470, 226
+    LTEXT "", IDC_DONE_NOTE, 0, 230, 470, 18, SS_NOPREFIX
+END
+
+IDD_HISTORY DIALOGEX 0, 0, 470, 250
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_HISTORY_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 0, 470, 230
+    PUSHBUTTON "&Geri al", IDC_ROLLBACK, 0, 236, 56, 14
+    PUSHBUTTON "Sürücüyü &kaldır", IDC_REMOVE, 60, 236, 64, 14
+    LTEXT "", IDC_HISTORY_NOTE, 130, 239, 340, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+END
+
+IDD_DETAILS DIALOGEX 0, 0, 300, 200
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Aygıt ayrıntıları"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT IDC_DETAILS_TEXT, 7, 7, 286, 166, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_VSCROLL | WS_HSCROLL
+    DEFPUSHBUTTON "Tamam", IDOK, 243, 179, 50, 14
+END
+
+STRINGTABLE
+BEGIN
+    IDS_CAPTION "LinOS Sürücü Yükleyici"
+    IDS_BACK "&Geri"
+    IDS_NEXT "İ&leri"
+    IDS_CANCEL "İptal"
+    IDS_INSTALL "&Yükle"
+    IDS_FINISH "&Bitir"
+    IDS_DEVICES_TITLE "Bu bilgisayar için sürücüler"
+    IDS_DEVICES_SUBTITLE "Sürücüsü olmayan ya da Microsoft Update Kataloğu'nda daha yeni sürücüsü bulunan aygıtlar. Yüklenecekleri işaretleyin."
+    IDS_ABOUT_MENU "LinOS Sürücü Yükleyici &hakkında..."
+    IDS_ABOUT_TEXT "LinOS Sürücü Yükleyici\nTelif Hakkı (C) 2026 Ahmed ARIF\nGNU Genel Kamu Lisansı sürüm 3 veya üstü ile lisanslanmıştır.\n\nSürücüler Microsoft'un Windows Update ve Microsoft Update Kataloğu hizmetlerinden indirilir.\nWindows Update, Microsoft Update Catalog: Copyright (c) Microsoft Corporation. All rights reserved.\nHer sürücü paketi yayımcısına aittir ve yayımcının lisans koşullarına tabidir."
+    IDS_INSTALL_TITLE "Sürücüler yükleniyor"
+    IDS_DONE_TITLE "Bitti"
+    IDS_DONE_SUBTITLE "Her aygıtın sonucu."
+    IDS_HISTORY_TITLE "Katalogdan yüklenen sürücüler"
+    IDS_HISTORY_SUBTITLE "LinOS Sürücü Yükleyici'nin bu bilgisayarda yaptığı değişiklikler, en yenisi üstte."
+    IDS_COL_DEVICE "Aygıt"
+    IDS_COL_VERSION "Sürüm"
+    IDS_COL_DRIVER "Sürücü"
+    IDS_COL_RESULT "Sonuç"
+    IDS_COL_DATE "Tarih"
+    IDS_COL_ACTION "İşlem"
+    IDS_DEVICES_NOTE "%1 aygıt, %2 tanesinin sürücüsü yok, %3 tanesi işaretli. Sürücüler %4 için aranıyor."
+    IDS_INSTALL_START "%1 sürücü yükleniyor"
+    IDS_INSTALL_STEP "Sürücü %1 / %2: %3"
+    IDS_INSTALL_CANCELLING "Bu adım bitince durdurulacak..."
+    IDS_PROGRESS_QUERY "Paket Microsoft Update Kataloğu'ndan isteniyor"
+    IDS_PROGRESS_DOWNLOAD "%1 indiriliyor (%2 KB)"
+    IDS_PROGRESS_UNPACK "Paket açılıyor"
+    IDS_PROGRESS_VERIFY "Paketin imzası denetleniyor"
+    IDS_PROGRESS_CHECK "Sürücünün bu aygıta uyduğu denetleniyor"
+    IDS_PROGRESS_INSTALL "Yükleniyor: %1"
+    IDS_RESULT_INSTALLED "Yüklendi"
+    IDS_RESULT_REBOOT "Yüklendi, yeniden başlatma gerekiyor"
+    IDS_RESULT_SKIPPED "Sürücüsü zaten var"
+    IDS_RESULT_FILE "%1 (%2)"
+    IDS_DONE_FAILED "%1 sürücü yüklenemedi."
+    IDS_DONE_OK "Sürücüler yüklendi."
+    IDS_DONE_REBOOT "Tamamlamak için bilgisayarı yeniden başlatın."
+    IDS_DONE_CANCELLED "Yükleme durduruldu."
+    IDS_ACTION_INSTALL "Yükleme"
+    IDS_ACTION_ROLLBACK "Geri alma"
+    IDS_ACTION_REMOVE "Kaldırma"
+    IDS_ROLLBACK_CONFIRM "%1 aygıtının önceki sürücüsüne (sürüm %2) dönülsün mü?"
+    IDS_REMOVE_CONFIRM "%1 aygıtından katalog sürücüsü kaldırılsın mı? LinOS bunun yerine elindeki en uygun sürücüyü yükler."
+    IDS_ACTION_DONE "Tamamlandı."
+    IDS_ACTION_DONE_REBOOT "Tamamlandı. Bitirmek için bilgisayarı yeniden başlatın."
+    IDS_ACTION_FAILED "Değişiklik yapılamadı: %1"
+    IDS_HISTORY_WORKING "Çalışıyor..."
+    IDS_ADMIN_REQUIRED "Sürücü yüklemek ve kaldırmak için yönetici yetkisi gerekir."
+    IDS_ADMIN_RESTART "LinOS Sürücü Yükleyici yönetici olarak yeniden başlatılsın mı?"
+    IDS_WORKER_FAILED "Çalışma iş parçacığı başlatılamadı: %1"
+    IDS_ERROR_CHECKSUM "İndirilen dosya, katalogda yayımlanan sağlama değeriyle uyuşmuyor."
+    IDS_ERROR_SERVER "Microsoft Update Kataloğu beklenmeyen bir yanıt verdi."
+    IDS_ERROR_CANCELLED "İptal edildi."
+    IDS_ERROR_NOT_BETTER "Yüklü sürücü bu aygıta daha uygun."
+    IDS_ERROR_NO_COMPAT "Pakette bu bilgisayardaki aygıta uygun sürücü yok."
+    IDS_ERROR_FORMAT "Microsoft Update Kataloğu sayfası değişmiş ve okunamıyor. LinOS Sürücü Yükleyici'nin güncellenmesi gerekiyor."
+    IDS_ERROR_PROGRAM "Katalogdaki paket bir sürücü paketi değil, bir program. Güveniyorsanız kendiniz çalıştırın."
+    IDS_ERROR_ALREADY "Bu sürücü zaten yüklü."
+    IDS_ERROR_NOT_NEWER "Yüklü sürücü bundan daha yeni."
+    IDS_ERROR_NOT_COVERED "Paketteki bir dosya paketin imzası kapsamında değil."
+    IDS_ERROR_NOT_IN_USE "Aygıt artık bu katalog sürücüsünü kullanmıyor."
+    IDS_ERROR_NO_SIGNATURE "Paketin imzası yok."
+    IDS_ERROR_OFFLINE "Microsoft Update Kataloğu'na ulaşılamıyor. Bilgisayarın internete bağlı olduğunu denetleyin."
+    IDS_ERROR_THROTTLED "Microsoft Update Kataloğu bu bilgisayardan yapılan aramaları sınırlıyor. Birkaç dakika sonra yeniden deneyin."
+    IDS_ERROR_SIGNATURE "Paketin imzasına güvenilmiyor: %1"
+    IDS_ERROR_CODE "Hata %1"
+    IDS_STATUS_MISSING "Sürücü yok"
+    IDS_STATUS_PROBLEM "Sorun kodu %1"
+    IDS_STATUS_WORKING "Çalışıyor"
+    IDS_STATUS_STOPPED "Başlatılmadı"
+    IDS_STATUS_NO_DRIVER_NEEDED "Çalışıyor, sürücü gerekmiyor"
+    IDS_PROGRESS_QUERY_UPDATE "Paket Windows Update'ten isteniyor"
+    IDS_SOURCE_CATALOG "Microsoft Update Kataloğu"
+    IDS_SOURCE_THIRD_PARTY "Üçüncü taraf"
+    IDS_DETAIL_NAME "Ad: %1"
+    IDS_DETAIL_STATUS "Durum: %1"
+    IDS_DETAIL_CLASS "Sınıf: %1"
+    IDS_DETAIL_INSTANCE "Örnek kimliği: %1"
+    IDS_DETAIL_DRIVER "Sürücü: %1 %2 %3"
+    IDS_DETAIL_INF "INF: %1"
+    IDS_DETAIL_SOURCE "Kaynak: %1"
+    IDS_DETAIL_SERVICE "Hizmet: %1"
+    IDS_DETAIL_HARDWARE "Donanım kimlikleri:"
+    IDS_DETAIL_COMPATIBLE "Uyumlu kimlikler:"
+    IDS_DETAIL_QUERIES "Katalogda aranan kimlikler:"
+    IDS_DETAIL_NONE "yok"
+    IDS_NOTE_NOT_SEARCHABLE "Aranamıyor"
+    IDS_NOTE_NOT_FOUND "Katalogda yok"
+    IDS_NOTE_FAILED "Arama başarısız: %1"
+    IDS_NOTE_AVAILABLE "Sürücü bulundu: %1"
+    IDS_NOTE_NEWER "Daha yeni sürücü: %1"
+    IDS_NOTE_CURRENT "Güncel"
+    IDS_CLI_LIST_ERROR "Aygıtlar listelenemedi: %1"
+    IDS_CLI_LIST_TOTAL "%1 aygıt, mimari %2"
+    IDS_CLI_MISSING_TOTAL "%1 aygıtın sürücüsü yok"
+    IDS_CLI_ALREADY "%1: sürücüsü zaten var"
+    IDS_CLI_INSTALLING "%1 (%2): yükleniyor"
+    IDS_CLI_INSTALLED "%1: %2 yüklendi"
+    IDS_CLI_INSTALLED_REBOOT "%1: %2 yüklendi, yeniden başlatma gerekiyor"
+    IDS_CLI_FAILED "%1: %2"
+    IDS_CLI_SUMMARY "Yüklenen %1, katalogda olmayan %2, başarısız %3."
+    IDS_CLI_RESTART "Yeniden başlatma gerekiyor."
+    IDS_CLI_NO_DEVICE "Örnek kimliği %1 olan takılı aygıt yok."
+    IDS_CLI_USAGE "Kullanım: lntdrv [/list | /scan | /auto | /installall [/generic] | /search <örnek kimliği> | /install <örnek kimliği> [güncelleme kimliği] | /query <donanım kimliği>]"
+    IDS_NOTE_OTHER_ARCH "Katalogda %1 için sürücü yok; yalnızca %2 için var"
+    IDS_NOTE_OTHER_WINDOWS "Katalogda yalnızca başka Windows sürümleri için sürücü var"
+    IDS_ERROR_OTHER_ARCH "Katalogda bu bilgisayarın mimarisi için sürücü yok."
+    IDS_CLI_GROUP "%1 (%2, %3 aygıt)"
+    IDS_DONE_NOTHING "Hiçbir sürücü yüklenmedi."
+    IDS_SCAN_PROGRESS "Microsoft Update Kataloğu'nda aranıyor... aygıt %1 / %2"
+    IDS_SCAN_FOUND "%1 aygıt için sürücü bulundu."
+    IDS_SCAN_NONE "Microsoft Update Kataloğu'nda bu bilgisayar için yeni bir şey yok."
+    IDS_RESULT_UNSIGNED "imza doğrulanamadı"
+    IDS_SCAN_THROTTLED "Arama %1 saatinde sürecek. Microsoft Update Kataloğu bu bilgisayardan yapılan aramaları sınırlıyor."
+    IDS_CATALOG_LINK "<a>Yasal bilgiler</a>"
+    IDS_CATALOG_NOTICE "Sürücüler Microsoft'un Windows Update ve Microsoft Update Kataloğu hizmetlerinden indirilir.\nWindows Update, Microsoft Update Catalog: Copyright (c) Microsoft Corporation. All rights reserved.\nMicrosoft ve Windows, Microsoft şirketler grubunun ticari markalarıdır. LinOS'un Microsoft Corporation ile bağı yoktur.\n\nHer sürücü paketi yayımcısına aittir ve yayımcının kendi lisans koşullarına tabidir."
+    IDS_PROGRESS_DOWNLOADING "%1 indiriliyor"
+    IDS_SPEED_KB "%1 KB/sn"
+    IDS_SPEED_MB "%1 MB/sn"
+    IDS_ERROR_PROTECTED "Paket korunan bir sistem dosyasını değiştirecekti."
+    IDS_ERROR_DRIVERLESS_FUNCTION "Sürücü aygıtın bir bölümünü sürücüsüz bıraktığı için önceki sürücüye dönüldü."
+    IDS_QUEUE_QUEUED "Bekliyor"
+    IDS_QUEUE_DOWNLOADING "İndiriliyor"
+    IDS_QUEUE_PERCENT "İndiriliyor %%%lu"
+    IDS_QUEUE_DOWNLOADED "Yüklenmeyi bekliyor"
+    IDS_QUEUE_INSTALLING "Yükleniyor..."
+    IDS_QUEUE_INSTALLED "Yüklendi"
+    IDS_QUEUE_FAILED "Yüklenemedi"
+    IDS_QUEUE_CANCELLED "Atlandı"
+    IDS_QUEUE_SUMMARY "%lu / %lu yüklendi"
+    IDS_QUEUE_ACTIVE "%lu sürüyor"
+    IDS_AUTO_RESTART "Şimdi yeniden başlatılsın mı?"
+    IDS_AUTO_RESTART_ASK "Yeni sürücüler yeniden başlattıktan sonra çalışmaya başlar. Önce açık dosyalarınızı kaydedin."
+END

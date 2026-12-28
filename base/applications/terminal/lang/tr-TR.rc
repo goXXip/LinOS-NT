@@ -1,0 +1,124 @@
+/*
+ * PROJECT:     LiberNT Terminal
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+ * PURPOSE:     English (United States) resources
+ * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE               "Terminal"
+    IDS_NEW_TAB                 "Yeni sekme"
+    IDS_SETTINGS                "Ayarlar"
+    IDS_ABOUT                   "Hakkında"
+    IDS_CLOSE_ALL_TABS          "Bu pencerede birden çok sekme var. Hepsi kapatılsın mı?"
+    IDS_CLOSE_ALL_TABS_TITLE    "Tüm sekmeleri kapat"
+    IDS_PROCESS_EXITED          "[Program %lu koduyla bitti. Sekmeyi kapatmak için Enter'a basın.]"
+    IDS_START_FAILED            "Bu profil başlatılamadı.\r\n\r\n%s"
+    IDS_SETTINGS_ERROR          "Terminal ayarları"
+    IDS_FIND_HINT               "Bul"
+    IDS_FIND_COUNT              "%d / %d"
+    IDS_FIND_NONE               "Sonuç yok"
+    IDS_RENAME_TAB              "Sekmeyi adlandır"
+    IDS_OPEN_SETTINGS_FILE      "Ayar dosyasını aç"
+    IDS_DUPLICATE_TAB           "Sekmeyi çoğalt"
+    IDS_CLOSE_TAB               "Sekmeyi kapat"
+    IDS_CLOSE_OTHER_TABS        "Diğer sekmeleri kapat"
+    IDS_CLOSE_TABS_RIGHT        "Sağdaki sekmeleri kapat"
+    IDS_COPYRIGHT               "(C) Telif Hakkı 2026 LinOS Ekibi."
+    IDS_VERSION_LINE            "Sürüm 1.0"
+    IDS_DESCRIPTION             "Komut istemi, PowerShell ve Linux kabukları için sekmeli terminal."
+    IDS_COPY                    "Kopyala"
+    IDS_PASTE                   "Yapıştır"
+    IDS_SELECT_ALL              "Tümünü seç"
+    IDS_FIND                    "Bul"
+    IDS_CLEAR_BUFFER            "Ekranı temizle"
+    IDS_PROFILE_NEW             "Yeni profil"
+    IDS_SCHEME_NEW              "Yeni düzen"
+    IDS_SETTINGS_SAVED          "Ayarlar kaydedildi."
+    IDS_SETTINGS_SAVE_FAILED    "Ayarlar kaydedilmedi"
+
+    IDS_THEME_SYSTEM            "Sistem ayarını kullan"
+    IDS_THEME_LIGHT             "Açık"
+    IDS_THEME_DARK              "Koyu"
+    IDS_CURSOR_BAR              "Çubuk"
+    IDS_CURSOR_BLOCK            "Dolu kutu"
+    IDS_CURSOR_UNDERLINE        "Alt çizgi"
+    IDS_EXIT_GRACEFUL           "Hatasız biterse kapat"
+    IDS_EXIT_ALWAYS             "Her zaman kapat"
+    IDS_EXIT_NEVER              "Sekmeyi açık tut"
+    IDS_COLUMN_ACTION           "Eylem"
+    IDS_COLUMN_KEYS             "Tuşlar"
+    IDS_COLOR_FOREGROUND        "Yazı"
+    IDS_COLOR_BACKGROUND        "Arka plan"
+    IDS_COLOR_CURSOR            "İmleç"
+    IDS_COLOR_SELECTION         "Seçim"
+
+    IDS_SETTINGS_WINDOW         "Terminal ayarları"
+    IDS_SET_SECTION_PROFILES    "Profiller"
+    IDS_SET_SECTION_COLORS      "Renkler"
+    IDS_SET_SECTION_WINDOW      "Pencere"
+    IDS_SET_SECTION_KEYS        "Tuşlar"
+    IDS_SET_ADD                 "Yeni"
+    IDS_SET_NAME                "Ad"
+    IDS_SET_COMMAND             "Komut satırı"
+    IDS_SET_DIRECTORY           "Başlangıç klasörü"
+    IDS_SET_TAB_TITLE           "Sekme başlığı"
+    IDS_SET_FONT                "Yazı tipi ve boyutu"
+    IDS_SET_BOLD                "Kalın"
+    IDS_SET_CURSOR              "İmleç"
+    IDS_SET_BLINK               "Yanıp sönme"
+    IDS_SET_HISTORY             "Geçmiş satırı"
+    IDS_SET_PADDING             "İç boşluk"
+    IDS_SET_ON_EXIT             "Program bitince"
+    IDS_SET_KEEP_TITLE          "Buradaki sekme başlığını koru"
+    IDS_SET_BELL_SOUND          "Zil için ses çal"
+    IDS_SET_HIDDEN              "Yeni sekme menüsünde gizle"
+    IDS_SET_SCHEME_NAME         "Düzen adı"
+    IDS_SET_SCHEME_COLORS       "Yazı ve imleç"
+    IDS_SET_PALETTE             "Palet"
+    IDS_SET_DEFAULT_PROFILE     "Varsayılan profil"
+    IDS_SET_THEME               "Tema"
+    IDS_SET_WINDOW_SIZE         "Yeni pencere boyutu"
+    IDS_SET_COLUMNS             "sütun"
+    IDS_SET_ROWS                "satır"
+    IDS_SET_WORD_DELIMITERS     "Sözcük ayırıcılar"
+    IDS_SET_COPY_ON_SELECT      "Seçilen metni hemen kopyala"
+    IDS_SET_CONFIRM_CLOSE       "Çok sekmeli pencereyi kapatmadan önce sor"
+    IDS_SET_BELL_MARK           "Zil çalan arka plan sekmelerini işaretle"
+    IDS_SET_DUPLICATE           "Çoğalt"
+    IDS_SET_DELETE              "Sil"
+    IDS_SET_BROWSE              "Gözat..."
+    IDS_SET_ASSIGN              "Ata"
+    IDS_SET_REMOVE              "Kaldır"
+    IDS_SET_RESET               "Tümünü sıfırla"
+    IDS_SET_SAVE                "Kaydet"
+    IDS_SET_CANCEL              "İptal"
+    IDS_SET_OPEN_JSON           "settings.json dosyasını düzenle"
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 250, 104
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Terminal Hakkında"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    ICON            "", IDC_ABOUT_ICON, 12, 12, 32, 32
+    LTEXT           "", IDC_ABOUT_NAME, 54, 12, 186, 10
+    LTEXT           "", IDC_ABOUT_VERSION, 54, 25, 186, 10
+    LTEXT           "", IDC_ABOUT_COPYRIGHT, 54, 38, 186, 10
+    LTEXT           "", IDC_ABOUT_DESCRIPTION, 54, 54, 186, 22
+    DEFPUSHBUTTON   "Tamam", IDOK, 190, 82, 50, 14
+END
+
+IDD_RENAME DIALOGEX 0, 0, 220, 58
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sekmeyi adlandır"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT        IDC_RENAME_EDIT, 7, 9, 206, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Tamam", IDOK, 108, 36, 50, 14
+    PUSHBUTTON      "İptal", IDCANCEL, 163, 36, 50, 14
+END
+

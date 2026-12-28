@@ -1,0 +1,595 @@
+/* TRANSLATORS:
+2012 Arda Tanrıkulu (ardatan) (ardatanrikulu [at] gmail [dot] com),
+2013-2016 Erdem Ersoy (eersoy93) (erdemersoy [at] erdemersoy [dot] net),
+2018 Ercan Ersoy (ercanersoy) (ercanersoy [at] ercanersoy [dot] net),
+2021 Süleyman Poyraz (zaryob [dot] dev [at] gmail [dot] com)
+*/
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+/* Dialogs */
+
+IDD_SETUPFRAME DIALOGEX 0, 0, 420, 240
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "LinOS Kurulumu"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_FRAME_TITLE, 120, 10, 290, 14, SS_NOPREFIX
+    LTEXT "", IDC_FRAME_SUBTITLE, 120, 26, 290, 18, SS_NOPREFIX
+    LTEXT "", IDC_FRAME_PAGE, 120, 48, 290, 160, NOT WS_VISIBLE
+    CONTROL "", IDC_STATIC, "Static", SS_ETCHEDHORZ, 120, 212, 300, 1
+    PUSHBUTTON "&Geri", IDC_FRAME_BACK, 231, 219, 50, 14
+    DEFPUSHBUTTON "İ&leri", IDC_FRAME_NEXT, 286, 219, 69, 14
+    PUSHBUTTON "İptal", IDCANCEL, 360, 219, 50, 14
+END
+
+IDD_DISKPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_DISKLIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 0, 290, 106
+    LTEXT "", IDC_DISKINFO, 0, 110, 200, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    AUTOCHECKBOX "Dış diskleri göster", IDC_DISKSHOWEXT, 205, 109, 85, 10
+    PUSHBUTTON "&Yeni", IDC_DISKNEW, 0, 123, 36, 14
+    PUSHBUTTON "&Sil", IDC_DISKDELETE, 39, 123, 36, 14
+    PUSHBUTTON "&Biçim", IDC_DISKFORMAT, 78, 123, 36, 14
+    PUSHBUTTON "&Genişlet", IDC_DISKEXTEND, 117, 123, 36, 14
+    PUSHBUTTON "&Küçült", IDC_DISKSHRINK, 156, 123, 36, 14
+    PUSHBUTTON "&Diski sil", IDC_DISKERASE, 195, 123, 50, 14
+    PUSHBUTTON "Y&enile", IDC_DISKREFRESH, 250, 123, 40, 14
+    LTEXT "", IDC_DISKNOTE, 0, 142, 290, 18, SS_NOPREFIX
+END
+
+IDD_NEWPARTITION DIALOGEX 0, 0, 210, 62
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Yeni bölüm"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_NEWSIZE_RANGE, 7, 10, 130, 9
+    EDITTEXT IDC_NEWSIZE, 140, 8, 52, 13, ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    CONTROL "", IDC_NEWSIZE_SPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 192, 8, 10, 13
+    DEFPUSHBUTTON "Tamam", IDOK, 97, 41, 50, 14
+    PUSHBUTTON "İptal", IDCANCEL, 153, 41, 50, 14
+END
+
+IDD_LANGUAGEPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "&Dil ve bölge:", IDC_STATIC, 0, 4, 95, 9
+    COMBOBOX IDC_LANGUAGELIST, 100, 2, 190, 140, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT "&Klavye ya da giriş yöntemi:", IDC_STATIC, 0, 24, 95, 9
+    COMBOBOX IDC_LAYOUTLIST, 100, 22, 190, 140, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "&İkinci klavye ya da IME:", IDC_SECONDLAYOUTLABEL, 0, 44, 95, 9
+    COMBOBOX IDC_SECONDLAYOUTLIST, 100, 42, 190, 140, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "Seçtiğiniz ikinci klavye ya da giriş yöntemi, ilk açılış kurulumu bitince kullanılmaya başlar.", IDC_SECONDHINT, 0, 60, 290, 18
+    LTEXT "Bu dil için yerleşik bir giriş yöntemi yok. Google Japanese Input gibi isteğe bağlı giriş yöntemlerini, isteğe bağlı bileşenler sayfasında indirmek için seçebilirsiniz.", IDC_IMEHINT, 0, 62, 290, 38
+    LTEXT "Klavye ve giriş yöntemi seçtiğiniz anda çalışır; hesap adınızı ve parolanızı onlarla yazabilirsiniz.", IDC_STATIC, 0, 128, 290, 26
+END
+
+IDD_APPSPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_APPLIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 0, 0, 290, 88
+    LTEXT "", IDC_APPSPACE, 0, 92, 290, 10, SS_NOPREFIX
+    LTEXT "Kurmak istemediğinizin işaretini kaldırın. İndirmeler internet bağlantınızı kullanır; her paket kurulmadan önce yayıncısının imzası ya da sağlamasıyla denetlenir.", IDC_STATIC, 0, 106, 290, 34
+END
+
+IDD_STORAGEPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_STORAGEINFO, 0, 2, 290, 18, SS_NOPREFIX
+    AUTORADIOBUTTON "C: sürücüsünü şimdi &genişlet", IDC_EXPANDNOW, 0, 28, 290, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "Ş&imdi değil", IDC_EXPANDLATER, 0, 42, 290, 10
+    LTEXT "Bunu sonra da yapabilirsiniz: Komut İstemi'nde yönetici olarak lntexpandstorage çalıştırın. Sıradaki bileşenler 1 GB'tan fazla boş yer ister.", IDC_STATIC, 0, 124, 290, 34
+END
+
+IDD_ACCOUNTPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "&Bilgisayar adı:", IDC_STATIC, 0, 4, 95, 9
+    EDITTEXT IDC_COMPUTERNAME, 100, 2, 190, 13, ES_UPPERCASE | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "&Kullanıcı adı:", IDC_STATIC, 0, 22, 95, 9
+    EDITTEXT IDC_USERNAME, 100, 20, 190, 13, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "&Parola:", IDC_STATIC, 0, 40, 95, 9
+    EDITTEXT IDC_PASSWORD1, 100, 38, 190, 13, ES_PASSWORD | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "Parola (&yeniden):", IDC_STATIC, 0, 58, 95, 9
+    EDITTEXT IDC_PASSWORD2, 100, 56, 190, 13, ES_PASSWORD | ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "Parola &ipucu:", IDC_STATIC, 0, 76, 95, 9
+    EDITTEXT IDC_PASSWORDHINT, 100, 74, 190, 13, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "&Saat dilimi:", IDC_STATIC, 0, 96, 95, 9
+    COMBOBOX IDC_TIMEZONELIST, 100, 94, 190, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX "&Yaz saatini kendiliğinden ayarla", IDC_AUTODAYLIGHT, 100, 111, 190, 10, WS_TABSTOP
+    LTEXT "Bu hesap Yöneticiler grubundadır. Parolayı boş bırakırsanız LinOS oturumu kendiliğinden açar.", IDC_STATIC, 0, 130, 290, 26
+END
+
+IDD_READYPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    EDITTEXT IDC_READY_SUMMARY, 0, 0, 290, 90, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
+    LTEXT "LinOS hâlâ geliştiriliyor. Denemek için kullanın, ana sisteminiz yapmayın. Verilerinize ya da donanımınıza zarar verebilir.", IDC_READY_WARNING, 0, 97, 290, 28
+    AUTOCHECKBOX "&Anladım, saklamak istediğim verileri yedekledim.", IDC_CONFIRM_INSTALL, 0, 132, 290, 20, BS_MULTILINE | BS_TOP | WS_TABSTOP
+END
+
+IDD_PROCESSPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_ACTIVITY, 0, 40, 290, 10, SS_NOPREFIX
+    CONTROL "", IDC_PROCESSPROGRESS, "msctls_progress32", PBS_SMOOTH | WS_CHILD | WS_VISIBLE | WS_BORDER, 0, 56, 290, 10
+    LTEXT "", IDC_ITEM, 0, 72, 290, 20, SS_NOPREFIX
+END
+
+IDD_FINISHPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "", IDC_FINISHLOGO, "Static", SS_OWNERDRAW, 0, 0, 290, 96
+    LTEXT "", IDC_FINISHTEXT, 0, 102, 290, 40, SS_NOPREFIX
+    CONTROL "", IDC_RESTART_PROGRESS, "msctls_progress32", PBS_SMOOTH | WS_CHILD | WS_BORDER, 0, 148, 290, 8
+END
+
+IDD_RESIZE DIALOGEX 0, 0, 300, 170
+STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Küçült"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_RESIZE_LABEL_TOTAL, 7, 13, 190, 8
+    EDITTEXT IDC_RESIZE_TOTAL, 203, 10, 90, 13, ES_READONLY | ES_AUTOHSCROLL | NOT WS_TABSTOP
+    LTEXT "", IDC_RESIZE_LABEL_AVAILABLE, 7, 32, 190, 8
+    EDITTEXT IDC_RESIZE_AVAILABLE, 203, 29, 90, 13, ES_READONLY | ES_AUTOHSCROLL | NOT WS_TABSTOP
+    LTEXT "", IDC_RESIZE_LABEL_AMOUNT, 7, 51, 190, 8
+    EDITTEXT IDC_RESIZE_AMOUNT, 203, 48, 80, 13, ES_NUMBER | ES_AUTOHSCROLL | WS_TABSTOP
+    CONTROL "", IDC_RESIZE_SPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 283, 48, 10, 13
+    LTEXT "", IDC_RESIZE_LABEL_AFTER, 7, 70, 190, 8
+    EDITTEXT IDC_RESIZE_AFTER, 203, 67, 90, 13, ES_READONLY | ES_AUTOHSCROLL | NOT WS_TABSTOP
+    ICON "", IDC_RESIZE_ICON, 8, 85, 10, 10, SS_ICON | SS_REALSIZEIMAGE
+    LTEXT "Bir birim, taşınamayan dosyaların bulunduğu noktadan daha fazla küçültülemez.", IDC_RESIZE_NOTE, 25, 86, 268, 26
+    DEFPUSHBUTTON "", IDOK, 180, 149, 54, 14
+    PUSHBUTTON "İptal", IDCANCEL, 239, 149, 54, 14
+END
+
+/* Strings */
+
+STRINGTABLE
+BEGIN
+    IDS_SHRINK_CAPTION "Küçült: %s"
+    IDS_EXTEND_CAPTION "Genişlet: %s"
+    IDS_SHRINK_TOTAL "Küçültmeden önceki boyut (MB):"
+    IDS_SHRINK_AVAILABLE "Küçültülebilecek alan (MB):"
+    IDS_SHRINK_AMOUNT "&Küçültülecek miktar (MB):"
+    IDS_SHRINK_AFTER "Küçültmeden sonraki boyut (MB):"
+    IDS_SHRINK_BUTTON "&Küçült"
+    IDS_EXTEND_TOTAL "Genişletmeden önceki boyut (MB):"
+    IDS_EXTEND_AVAILABLE "Kullanılabilir alan (MB):"
+    IDS_EXTEND_AMOUNT "&Eklenecek miktar (MB):"
+    IDS_EXTEND_AFTER "Genişletmeden sonraki boyut (MB):"
+    IDS_EXTEND_BUTTON "&Genişlet"
+    IDS_RESIZE_PENDING "Uygulanmayı bekleyen bölüm değişiklikleri var. Küçültme ve genişletme hemen uygulanır; bunları bölüm oluşturmadan, silmeden ya da biçimlendirmeden önce yapın."
+    IDS_RESIZE_FAILED "Bölüm yeniden boyutlandırılamadı."
+    IDS_CAPTION "LinOS Kur"
+    IDS_DRIVETITLE "LinOS nereye kurulsun?"
+    IDS_PROCESSTITLE "LinOS kuruluyor"
+    IDS_PROCESSSUBTITLE "Disk hazırlanıyor, dosyalar kopyalanıyor ve önyükleyici kuruluyor. Bu birkaç dakika sürebilir."
+    IDS_ABORTSETUP "LinOS henüz tamamen kurulmadı. Şimdi çıkarsanız kurulumu daha sonra baştan başlatmanız gerekir. Çıkılsın mı?"
+    IDS_ABORTSETUP2 "Kurulum iptal edilsin mi?"
+    IDS_NO_TXTSETUP_SIF """txtsetup.sif"" bulunamıyor.\nKurulum sürdürülemiyor."
+    IDS_FINISH_NO_REBOOT "Dosyalar kuruldu. LinOS'un açılması için bilgisayarın yeniden başlatılması gerekiyor.\n\nHemen yeniden başlatmak için Yeniden Başlat'a tıklayın.\nDaha sonra yapmak için Ertele'ye tıklayın."
+    IDS_ABORT_NO_REBOOT "Bilgisayarı hemen yeniden başlatmak için Yeniden Başlat'a tıklayın.\nKurulumdan çıkmak için Kapat'a tıklayın."
+    IDS_INSTALLBTN "&Kur"
+    IDS_RESTARTBTN "&Yeniden başlat"
+    IDS_POSTPONEBTN "&Ertele"
+END
+
+/* Setup window */
+
+STRINGTABLE
+BEGIN
+    IDS_DISKSUBTITLE "Bir bölüm ya da boş alan seçin. Küçültme ve genişletme dışında diskleriniz ancak Kur'a tıklayınca değişir."
+    IDS_ACCOUNTZONESUBTITLE "LinOS oturumunu bu hesapla açarsınız. Saat, seçtiğiniz dilime göre gösterilir."
+    IDS_READYTITLE "Kurulmaya hazır"
+    IDS_READYSUBTITLE "Seçimlerinizi gözden geçirin. Diskleriniz Kur'a tıkladığınızda değişmeye başlar."
+    IDS_DONETITLE "LinOS kuruldu"
+    IDS_ABORTTITLE "LinOS kurulamadı"
+    IDS_DONE_REBOOT "Bilgisayarınız birkaç saniye içinde yeniden başlayıp LinOS'u açacak. Kurulum diskinden yeniden başlatmayın.\n\nHemen başlatmak için Yeniden Başlat'a tıklayın."
+    IDS_ABORT_REBOOT "Kurulum tamamlanamadı. Bilgisayarınız birkaç saniye içinde yeniden başlayacak.\n\nHemen başlatmak için Yeniden Başlat'a tıklayın."
+    IDS_BACKBTN "&Geri"
+    IDS_NEXTBTN "İ&leri"
+    IDS_CANCELBTN "İptal"
+    IDS_CLOSEBTN "&Kapat"
+    IDS_SKIPBTN "&Atla"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_DISK_COL_NAME "Ad"
+    IDS_DISK_COL_TOTAL "Toplam"
+    IDS_DISK_COL_FREE "Boş alan"
+    IDS_DISK_COL_TYPE "Tür"
+    IDS_DISK_UNALLOCATED "Disk %lu Ayrılmamış Alan"
+    IDS_DISK_PARTITION "Disk %lu Bölüm %lu"
+    IDS_DISK_PARTITION_LABEL "Disk %lu Bölüm %lu: %s"
+    IDS_DISK_SUFFIX_NEW " (yeni)"
+    IDS_DISK_SUFFIX_FORMAT " (biçimlendirilecek)"
+    IDS_DISKINFO "Disk %lu:"
+    IDS_TYPE_SYSTEM "Sistem"
+    IDS_TYPE_MSR "MSR (Ayrılmış)"
+    IDS_TYPE_PRIMARY "Birincil"
+    IDS_TYPE_RECOVERY "Kurtarma"
+    IDS_TYPE_OEM "OEM (Ayrılmış)"
+    IDS_TYPE_LOGICAL "Mantıksal"
+    IDS_TYPE_EXTENDED "Genişletilmiş"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_DISK_SELECT "LinOS'un kurulacağı yeri seçin."
+    IDS_DISK_NO_REGION "Bu alan yeni bir bölüm için çok küçük."
+    IDS_DISK_NOT_BASIC "LinOS bu bölüme kurulamaz. Birincil bir bölüm ya da ayrılmamış alan seçin."
+    IDS_DISK_TOO_SMALL "Bu bölüm LinOS'u kurmak için çok küçük."
+    IDS_DISK_MBR_ON_UEFI "LinOS bu diske kurulamaz. Seçilen diskte MBR bölüm tablosu var. EFI sistemlerde LinOS yalnızca GPT disklere kurulabilir."
+    IDS_DISK_GPT_ON_BIOS "LinOS bu diske kurulamaz. Seçilen disk GPT bölüm yapısında."
+    IDS_DISK_NOT_FIRMWARE "Bu bilgisayarın üretici yazılımı seçilen diski görmüyor; LinOS bu diskten açılmayabilir.\n\nYine de kullanmak için Tamam'a tıklayın."
+    IDS_DISK_NEW_SYSTEM "LinOS'un bütün özellikleri düzgün çalışsın diye sistem dosyaları için ek bölümler de oluşturulur."
+    IDS_DISK_FORMAT_WARN "Bu bölümü biçimlendirirseniz üzerindeki bütün veriler silinir. Saklamak istediklerinizi önce yedekleyin."
+    IDS_DISK_FORMAT_NTFS "LinOS NTFS üzerine kurulur. Bu bölüm biçimlendirilecek ve üzerindeki bütün veriler silinecek."
+    IDS_DISK_FORMAT_EXISTING "Bu bölümde zaten bir Windows ya da LinOS kurulumu var. Bölüm biçimlendirilecek ve üzerindeki bütün veriler silinecek. Korumak istiyorsanız başka bir bölüm seçin."
+    IDS_DISK_ERASE_WARN "Kurulum başladığında Disk %lu üzerindeki bütün bölümler ve veriler silinir."
+    IDS_NEWPART_RANGE "&Boyut, MB (en çok %I64u):"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_READY_TARGET "LinOS şuraya kurulur: %s (%s)."
+    IDS_READY_ERASE "Disk %lu tamamen silinir."
+    IDS_READY_DELETE "%s silinir."
+    IDS_READY_CREATE "%s (%s) oluşturulur ve biçimlendirilir: %s."
+    IDS_READY_FORMAT "%s (%s) biçimlendirilir: %s."
+    IDS_READY_NOCHANGES "Hiçbir bölüm oluşturulmaz, silinmez ya da biçimlendirilmez."
+    IDS_READY_COMPUTER "Bilgisayar adı: %s"
+    IDS_READY_ACCOUNT "Hesap: %s"
+    IDS_READY_TIMEZONE "Saat dilimi: %s"
+    IDS_READY_LANGUAGE "Dil ve bölge: %s"
+    IDS_READY_KEYBOARD "Klavye ve giriş yöntemi: %s"
+    IDS_LANGUAGETITLE "Dilinizi, klavyenizi ve giriş yönteminizi seçin"
+    IDS_LANGUAGESUBTITLE "Kurulum ve LinOS bu dili; tarih, saat, sayı ve para biçimlerini kullanır."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_INSTALL_FAILED "LinOS kurulamadı"
+    IDS_INSTALL_STEP_FAILED "%s\nAdım 0x%08lx durumuyla başarısız oldu."
+    IDS_FORMAT_FAILED "%s biçimlendirilemedi (%s).\n%s"
+    IDS_CHECK_FAILED "%s üzerinde onarılamayan hatalar bulundu (durum 0x%08lx). Kurulum sürüyor."
+    IDS_SETUPLIB_MISSING "%s yüklenemiyor. libernt.exe'yi system32 klasörünün ve txtsetup.sif'in bulunduğu klasörden çalıştırın."
+    IDS_SETUP_ON_LIBERNT "Bu bilgisayarda LinOS çalışıyor. LinOS kurmak için bilgisayarı LinOS kalıbından başlatın. Bu kurulumu yükseltmek için LinOS Güncelleme'yi kullanın."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_OOBE_REGIONTITLE "Dilinizi, klavyenizi ve giriş yönteminizi seçin"
+    IDS_OOBE_REGIONSUBTITLE "LinOS bu dili; tarih, saat, sayı ve para biçimlerini ve yazmak için seçtiğiniz klavyeyi ve giriş yöntemini kullanır."
+    IDS_APPSTITLE "Programların çoğunun istediği bileşenler"
+    IDS_APPSSUBTITLE "LinOS bunları yayıncılarından indirir ve bütün hesaplar için kurar."
+    IDS_APPS_COL_NAME "Bileşen"
+    IDS_APPS_COL_SOURCE "Kaynak"
+    IDS_APPS_INSTALLED "%s (yüklü)"
+    IDS_PKGQ_QUEUED "Bekliyor"
+    IDS_PKGQ_DOWNLOADING "İndiriliyor"
+    IDS_PKGQ_PERCENT "İndiriliyor %%%lu"
+    IDS_PKGQ_DOWNLOADED "Kurulmayı bekliyor"
+    IDS_PKGQ_INSTALLING "Kuruluyor..."
+    IDS_PKGQ_INSTALLED "Kuruldu"
+    IDS_PKGQ_FAILED "Kurulamadı"
+    IDS_PKGQ_CANCELLED "Atlandı"
+    IDS_PKGQ_SUMMARY "%lu / %lu kuruldu"
+    IDS_PKGQ_ACTIVE "%lu sürüyor"
+    IDS_OOBE_FINISHTITLE "LinOS hazırlanıyor"
+    IDS_OOBE_FINISHSUBTITLE "Bu birkaç dakika sürebilir. Bilgisayarınızı kapatmayın."
+    IDS_OOBE_APPLY_REGION "Dil, klavye ve giriş yöntemi uygulanıyor..."
+    IDS_OOBE_APPLY_TIMEZONE "Saat dilimi ayarlanıyor..."
+    IDS_OOBE_APPLY_NAME "Bilgisayara ad veriliyor..."
+    IDS_OOBE_APPLY_ACCOUNT "Hesabınız oluşturuluyor..."
+    IDS_OOBE_DOWNLOADING "%s indiriliyor..."
+    IDS_OOBE_INSTALLING "%s kuruluyor..."
+    IDS_OOBE_APP_FAILED "%s: %s (%s)"
+    IDS_OOBE_APPS_FAILED "Bazı bileşenler kurulamadı"
+    IDS_OOBE_ACCOUNT_FAILED "LinOS hesabınızı oluşturamadı (hata %lu). Bunun yerine yerleşik User hesabıyla oturum açar."
+    IDS_OOBE_UNKNOWN_ERROR "Bilinmeyen hata"
+    IDS_OOBE_STORAGETITLE "Diskin tamamını kullanın"
+    IDS_OOBE_STORAGESUBTITLE "LinOS, C: sürücüsünü çalıştığı aygıtı dolduracak kadar büyütebilir."
+    IDS_OOBE_STORAGE_INFO "C: sürücüsü %I64u MB, boş alan %I64u MB. Aygıtın geri kalanı henüz kullanılmıyor."
+    IDS_OOBE_EXPAND_FAILED "C: sürücüsü genişletilemedi (lntexpandstorage çıkış kodu %lu). Kurulum sürüyor; daha sonra Komut İstemi'nde lntexpandstorage ile yeniden deneyebilirsiniz."
+    IDS_OOBE_APPS_SPACE "Seçilen bileşenler yaklaşık %lu MB ister. C: sürücüsünde %I64u MB boş."
+    IDS_OOBE_APPS_NOSPACE "Seçilen bileşenler için yeterli boş alan yok"
+    IDS_OOBE_APPS_NOSPACE_TEXT "Yaklaşık %lu MB gerekiyor, C: sürücüsünde %I64u MB boş. Sürdürmek için bazı işaretleri kaldırın. Sonra kurmak için C: sürücüsünü Komut İstemi'nde lntexpandstorage ile genişletip %%SystemRoot%%\\system32\\oobe\\oobe.exe /components çalıştırın."
+    IDS_OOBE_NO_SOFTGPU "Yazılımsal grafik sürücüleri seçili değil"
+    IDS_OOBE_NO_SOFTGPU_TEXT "Bu bilgisayarın ya da sanal makinenin kendi grafik sürücüsü yoksa Direct3D 12, Vulkan ya da yeni OpenGL kullanan programlar onlarsız çalışmaz.\n\nSonra kurmak için %SystemRoot%\\system32\\oobe\\oobe.exe /components çalıştırın.\n\nOnlarsız sürdürülsün mü?"
+    IDS_LICENSE_CAPTION "Lisans koşulları"
+    IDS_LICENSE_INTRO "%s, yayıncısının lisans koşullarıyla kurulur. Sürdürmeden önce okuyun."
+    IDS_LICENSE_CONFIRM "Windows lisansım var ve bu koşulları kabul ediyorum"
+    IDS_LICENSE_ACCEPT "Kabul et"
+    IDS_LICENSE_DECLINE "Kabul etme"
+    IDS_OOBE_RESTART_REQUIRED "İsteğe bağlı bileşen değişikliklerini tamamlamak için bilgisayarı yeniden başlatın."
+    IDS_TERMS_INTRO "Kurmak için yayıncısının lisans koşullarını okuyup kabul edin: %s"
+    IDS_TERMS_CONFIRM "Bu koşulları kabul ediyorum"
+    IDS_OOBE_APP_SUBSTITUTED "%s kurulamadı. Onun yerine %s kuruldu."
+    IDS_OOBE_SECOND_NONE "Yok"
+END
+
+/* Progress Strings */
+
+STRINGTABLE
+BEGIN
+    IDS_FORMATTING_PROGRESS1 "%c: birimi (%s) biçimlendiriliyor: %s..."
+    IDS_FORMATTING_PROGRESS2 "%s birimi biçimlendiriliyor: %s..."
+
+    IDS_CHECKING_PROGRESS1 "%c: birimi (%s) denetleniyor..."
+    IDS_CHECKING_PROGRESS2 "%s birimi denetleniyor..."
+
+    IDS_COPYING  "Kopyalanıyor: %s"
+    IDS_MOVING   "Taşınıyor: %s -> %s"
+    IDS_RENAMING "Yeniden adlandırılıyor: %s -> %s"
+    IDS_DELETING "Siliniyor: %s"
+
+    IDS_CONFIG_SYSTEM_PARTITION "Sistem bölümü yapılandırılıyor..."
+    IDS_PREPARE_PARTITIONS "Bölümler hazırlanıyor..."
+    IDS_PREPARE_FILES "Kopyalanacak dosyaların listesi hazırlanıyor, lütfen bekleyin..."
+    IDS_COPYING_FILES "Dosyalar kopyalanıyor..."
+
+    IDS_CREATE_REGISTRY "Kayıt defteri oluşturuluyor..."
+
+    // IDS_INSTALL_FINALIZE "Kurulum tamamlanıyor..."
+    IDS_INSTALL_BOOTLOADER "Önyükleyici kuruluyor..."
+END
+
+// Note to translators: please refer to the corresponding usetup/lang/*.h translations.
+STRINGTABLE
+BEGIN
+    IDS_REG_DONE "Bitti"
+    IDS_REG_REGHIVEUPDATE "Kayıt defteri kovanları güncelleniyor"
+    IDS_REG_IMPORTFILE "İçe aktarılıyor: %s"
+    IDS_REG_LOCALESETTINGSUPDATE "Yerel ayarlar güncelleniyor"
+    IDS_REG_ADDKBLAYOUTS "Klavye düzenleri ekleniyor"
+    IDS_REG_KEYBOARDSETTINGSUPDATE "Klavye düzeni ayarları güncelleniyor"
+    IDS_REG_CODEPAGEINFOUPDATE "Kod sayfası bilgileri ekleniyor"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_ACCOUNTTITLE "Bilgisayarınıza ad verin ve hesabınızı oluşturun"
+    IDS_CONFIGURE_SYSTEM "LinOS yapılandırılıyor..."
+    IDS_CONFIG_FOLDERS "Sistem ve profil klasörleri oluşturuluyor"
+    IDS_CONFIG_DEVICES "Aygıt sınıfları kuruluyor"
+    IDS_CONFIG_NETWORK "Ağ protokolleri kuruluyor"
+    IDS_CONFIG_SETTINGS "Bilgisayar ayarları uygulanıyor"
+    IDS_CONFIG_COMPONENTS "Bileşenler kaydediliyor"
+    IDS_CONFIG_SHORTCUTS "Başlat menüsü kısayolları oluşturuluyor"
+    IDS_CONFIG_SECURITY "Güvenlik ayarları uygulanıyor"
+    IDS_CONFIG_ACCOUNT "Hesabınız oluşturuluyor"
+    IDS_CONFIG_FINISH "Yapılandırma kaydediliyor"
+    IDS_ERROR_COMPUTERNAME "Bilgisayar adı 1-15 harf, rakam ya da tireden oluşmalı, yalnızca rakam içermemelidir."
+    IDS_ERROR_USERNAME "Kullanıcı adı 1-20 karakter olmalı ve şunları içermemelidir:\n"" / \\ [ ] : ; | = , + * ? < > @\nYalnızca nokta ve boşluktan oluşamaz."
+    IDS_ERROR_USEREXISTS "Bu ad yerleşik bir hesap ya da grup ya da bilgisayar tarafından kullanılıyor. Başka bir kullanıcı adı seçin."
+    IDS_ERROR_PASSWORDMATCH "Parolalar aynı değil. İki kutuya da aynı parolayı yazın."
+    IDS_ERROR_PASSWORDHINT "Bir parola ipucu yazın."
+    IDS_ERROR_HINTPASSWORD "Parola ipucu parolanın kendisini içeremez."
+END
+
+/* Error Strings */
+
+STRINGTABLE
+BEGIN
+
+    IDS_ERROR_CREATE_PARTITION "Yeni bölüm oluşturulamadı."
+
+    IDS_WARN_DELETE_PARTITION_TITLE "Bölüm silinsin mi?"
+    IDS_WARN_DELETE_PARTITION "Seçilen bölümü silmek istediğinizden emin misiniz?"
+    IDS_WARN_DELETE_MBR_EXTENDED_PARTITION "Seçilen genişletilmiş bölümü ve içindeki BÜTÜN mantıksal bölümleri silmek istediğinizden emin misiniz?"
+END
+
+IDD_INSTALLTYPEPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_TYPE_FOUND, 0, 0, 290, 9, SS_NOPREFIX | SS_ENDELLIPSIS
+    AUTORADIOBUTTON "", IDC_TYPE_ALONGSIDE, 0, 13, 290, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Başka bir şey: bölümleri kendim oluşturacağım, boyutlandıracağım ya da seçeceğim", IDC_TYPE_MANUAL, 0, 25, 290, 10
+    CONTROL "", IDC_TYPE_SPLIT, TRACKBAR_CLASS, TBS_HORZ | TBS_NOTICKS | TBS_BOTH | WS_GROUP | WS_TABSTOP, 6, 40, 284, 16
+    LTEXT "", IDC_TYPE_WINSIZE, 12, 57, 136, 9, SS_NOPREFIX
+    RTEXT "", IDC_TYPE_LNTSIZE, 148, 57, 136, 9, SS_NOPREFIX
+    LTEXT "Varsayılan açılış:", IDC_TYPE_DEFAULT_LABEL, 12, 73, 62, 9
+    AUTORADIOBUTTON "&LinOS", IDC_TYPE_DEFAULT_LIBERNT, 76, 72, 70, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "", IDC_TYPE_DEFAULT_WINDOWS, 150, 72, 120, 10
+    ICON "", IDC_TYPE_WARNICON, 12, 87, 10, 10, SS_ICON | SS_REALSIZEIMAGE
+    LTEXT "", IDC_TYPE_WARNING, 28, 87, 262, 36, SS_NOPREFIX
+    LTEXT "", IDC_TYPE_NOTE, 0, 126, 290, 32, SS_NOPREFIX
+END
+
+STRINGTABLE
+BEGIN
+    IDS_TYPETITLE "Kurulum türü"
+    IDS_TYPESUBTITLE "LinOS'un bu bilgisayarı nasıl paylaşacağını seçin."
+    IDS_TYPE_FOUND "Bu bilgisayarda kurulu: %s (%s)."
+    IDS_TYPE_ALONGSIDE "LinOS'u %s &yanına kur"
+    IDS_TYPE_SPLITSIZE "%s: %s"
+    IDS_TYPE_SHRINKNOTE "Alanı paylaştırmak için kaydırıcıyı sürükleyin. %s programlarını ve dosyalarını korur. İleri'yi seçtiğiniz anda bölümü küçülür."
+    IDS_TYPE_HIBERNATED "%s hazırda bekletilmiş ya da Hızlı başlatma ile kapatılmış, bu yüzden bölümü güvenle boyutlandırılamaz. %s sistemini açın, Başlat menüsünden Yeniden Başlat'ı seçin ve Kurulum'u yeniden başlatın. Hızlı başlatmayı Denetim Masası > Güç Seçenekleri'nden de kapatabilirsiniz."
+    IDS_TYPE_NOSPACE "%s içinde LinOS'a yetecek boş alan yok; en az %I64u GB gerekiyor. Yer açın ya da Başka bir şey'i seçin."
+    IDS_TYPE_NORESIZE "%s bölümü boyutlandırılamıyor. LinOS için başka bir yer seçmek üzere Başka bir şey'i seçin."
+    IDS_TYPE_PLANNED "%s yeni boyutu: %s. LinOS yeni %s bölümüne kurulacak."
+    IDS_TYPE_WARNING "Varsayılan olarak %s açılır. LinOS'u açmak için bilgisayar başlarken önyükleme menüsünü (çoğunlukla F12, F11, F9 ya da Esc) açıp LinOS Boot Manager'ı seçin. Windows'ta Ayarlar > Sistem > Kurtarma > Gelişmiş başlangıç > Aygıt kullan yolunu da izleyebilirsiniz."
+    IDS_TYPE_CONFIRM_TITLE "%s şimdi boyutlandırılsın mı?"
+    IDS_TYPE_CONFIRM "%s, kurulumun geri kalanından önce hemen küçülür (%s -> %s) ve LinOS'a %s kalır. Saklamak istediğiniz dosyaların yedeğini aldığınızdan emin olun."
+    IDS_TYPE_WINDOWS11 "Windows 11"
+    IDS_TYPE_WINDOWS10 "Windows 10"
+    IDS_TYPE_WINDOWS "Windows"
+    IDS_READY_DEFAULTOS "Varsayılan açılış: %s"
+    IDS_TYPE_LIBERNT "LinOS"
+END
+
+IDD_UPGRADEPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    AUTORADIOBUTTON "&Yükselt: bu sürümü kur; dosyaları, ayarları ve programları koru", IDC_UPGRADE_KEEP, 0, 0, 290, 10, WS_GROUP | WS_TABSTOP
+    COMBOBOX IDC_UPGRADE_LIST, 12, 14, 278, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "", IDC_UPGRADE_NEW, 0, 36, 290, 10, WS_GROUP | WS_TABSTOP
+    LTEXT "", IDC_UPGRADE_NOTE, 0, 56, 290, 44, SS_NOPREFIX
+    LTEXT "Varsayılan açılış:", IDC_UPGRADE_DEFAULT_LABEL, 0, 105, 74, 9
+    AUTORADIOBUTTON "&LinOS", IDC_UPGRADE_DEFAULT_LIBERNT, 76, 104, 70, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "", IDC_UPGRADE_DEFAULT_WINDOWS, 150, 104, 140, 10
+    LTEXT "", IDC_UPGRADE_WARNING, 0, 118, 290, 40, SS_NOPREFIX
+END
+
+STRINGTABLE
+BEGIN
+    IDS_UPGRADETITLE "LinOS'u yükselt"
+    IDS_UPGRADESUBTITLE "LinOS bu bilgisayarda zaten kurulu."
+    IDS_UPGRADE_NEW_INSTALL "&Özel: yeni bir LinOS kopyası kur (gelişmiş)"
+    IDS_UPGRADE_NEW_COPY "Yükselt&me: bunun yerine bu LinOS kopyasını kur"
+    IDS_UPGRADE_ENTRY "%s - %s"
+    IDS_UPGRADE_EARLIER "daha eski bir LinOS sürümü"
+    IDS_UPGRADE_NOTE "Yükseltme, LinOS sistem dosyalarını bu sürümle değiştirir; dosyalarınızı, kurduğunuz programları, kullanıcı hesaplarını ve ayarları korur.\n\nBu sürüm: %s"
+    IDS_UPGRADE_HIBERNATED "%s üzerindeki LinOS hazırda bekletilmiş, bu yüzden güvenle yükseltilemez. Onu açıp tümüyle kapatın, sonra Kurulum'u yeniden başlatın."
+    IDS_UPGRADE_READYTITLE "Yükseltmeye hazır"
+    IDS_UPGRADE_READYSUBTITLE "Seçiminizi gözden geçirin. Yükselt'e tıkladığınızda yükseltme başlar."
+    IDS_UPGRADEBTN "&Yükselt"
+    IDS_READY_UPGRADE "%s üzerindeki LinOS yükseltilir: %s -> %s."
+    IDS_READY_UPGRADE_KEEP "Dosyalarınız, programlarınız, hesaplar ve ayarlar korunur. LinOS sistem dosyaları, sistemin kayıt defteri girdileri ve önyükleyici değiştirilir. Hiçbir bölüm oluşturulmaz, silinmez ya da biçimlendirilmez."
+    IDS_UPGRADE_PROCESSTITLE "LinOS yükseltiliyor"
+    IDS_UPGRADE_PROCESSSUBTITLE "Sistem dosyaları değiştiriliyor, kayıt defteri güncelleniyor ve önyükleyici kuruluyor. Dosyalarınız, programlarınız ve ayarlarınız korunur. Bu birkaç dakika sürebilir."
+    IDS_UPGRADE_DONETITLE "LinOS yükseltildi"
+END
+
+IDD_UPDATECHECKPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_UPDATE_CHECKTEXT, 0, 40, 290, 40, SS_NOPREFIX
+    CONTROL "", IDC_UPDATE_CHECKPROGRESS, "msctls_progress32", PBS_MARQUEE | WS_CHILD | WS_BORDER, 0, 84, 290, 10
+END
+
+IDD_UPDATEPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "Yenilikler:", IDC_STATIC, 0, 0, 290, 9
+    EDITTEXT IDC_UPDATE_NOTES, 0, 11, 290, 110, ES_MULTILINE | ES_READONLY | WS_VSCROLL | NOT WS_TABSTOP
+    LTEXT "", IDC_UPDATE_SIZE, 0, 129, 190, 9, SS_NOPREFIX
+    PUSHBUTTON "&Sonra anımsat", IDC_UPDATE_LATER, 200, 126, 90, 14
+END
+
+IDD_UPDATEREADYPAGE DIALOGEX 0, 0, 290, 160
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT "", IDC_UPDATE_READYTEXT, 0, 0, 290, 110, SS_NOPREFIX
+END
+
+STRINGTABLE
+BEGIN
+    IDS_UPDATE_CHECKTITLE "LinOS Güncelleme"
+    IDS_UPDATE_CHECKSUBTITLE "LinOS yeni sürüm arıyor."
+    IDS_UPDATE_CHECKING "Güncellemeler denetleniyor..."
+    IDS_UPDATE_UNKNOWNBUILD "Yüklü derlemenin numarası bilinmediği için LinOS güncellemeleri denetleyemiyor."
+    IDS_UPDATE_UPTODATE "LinOS güncel (derleme %lu)."
+    IDS_UPDATE_CHECKFAILED "Güncellemeler denetlenemedi (hata 0x%08lx). Ağ bağlantısını denetleyip daha sonra yeniden deneyin."
+    IDS_UPDATE_TITLE "LinOS güncellemesi var"
+    IDS_UPDATE_SUBTITLE "%s (güncelleme %lu)"
+    IDS_UPDATE_SIZE "İndirme boyutu: %s"
+    IDS_UPDATE_DOWNLOADBTN "İ&ndir"
+    IDS_UPDATE_LATERBTN "&Daha sonra"
+    IDS_UPDATE_DOWNLOADTITLE "Güncelleme hazırlanıyor"
+    IDS_UPDATE_DOWNLOADSUBTITLE "LinOS güncellemeyi indirip hazırlarken bilgisayarınızı kullanabilirsiniz."
+    IDS_UPDATE_DOWNLOADING "%s indiriliyor"
+    IDS_UPDATE_DOWNLOADED "%s / %s"
+    IDS_UPDATE_VERIFYING "%s denetleniyor"
+    IDS_UPDATE_EXTRACTING "%s açılıyor"
+    IDS_UPDATE_PREPARING "%s kurulumu için yeniden başlatma hazırlanıyor"
+    IDS_UPDATE_COMPARING "%s için yüklü dosyalar karşılaştırılıyor"
+    IDS_UPDATE_SIZEPARTS "Yalnızca değişenler iner (tamamı %s)"
+    IDS_UPDATE_STAGEFAILED "Güncelleme hazırlanamadı (hata 0x%08lx)."
+    IDS_UPDATE_READYTITLE "Güncellemeyi kurmak için yeniden başlatın"
+    IDS_UPDATE_READYSUBTITLE "LinOS güncellemeyi yeniden başlarken kurar."
+    IDS_UPDATE_READYTEXT "%s hazır. Bilgisayarınız yeniden başlarken LinOS açılmadan önce kurulur; dosyalarınız, uygulamalarınız ve ayarlarınız korunur. Bitirmek için bir kez daha yeniden başlar. Bu birkaç dakika sürer.\n\nYeniden başlatmadan önce çalışmalarınızı kaydedin."
+    IDS_UPDATE_NOTIFYTITLE "LinOS güncellemesi var"
+    IDS_UPDATE_NOTIFYTEXT "%s çıktı. Yenilikleri görmek ve indirmek için bu bildirimi seçin."
+    IDS_UPDATE_NOTIFYSTAGED "%s kurulmaya hazır. Kurmak için bilgisayarınızı yeniden başlatın."
+    IDS_UPDATE_COMPLETETITLE "LinOS güncellemesi tamamlanıyor"
+    IDS_UPDATE_COMPLETESUBTITLE "Dosyalarınız, uygulamalarınız ve ayarlarınız korunur. Bitince bilgisayarınız yeniden başlar."
+    IDS_UPDATE_COMPLETE_REGISTRY "Sistem ayarları güncelleniyor"
+    IDS_UPDATE_COMPLETE_COMPONENTS "Sistem bileşenleri yapılandırılıyor"
+    IDS_UPDATE_COMPLETE_CLEANUP "Temizleniyor"
+    IDS_UPDATE_COMPLETE_FAILED "%s kurulamadı. LinOS önceki sürümünüzle devam ediyor."
+    IDS_UPDATE_COMPLETE_RETRYBOOT "%s kurulumu tamamlanamadı. Bilgisayarınızı yeniden başlattığınızda bir daha denenir."
+    IDS_UPDATE_COMPLETE_RETRYLOGON "%s kurulumu tamamlanamadı. Bir yönetici oturum açtığında bir daha denenir."
+    IDS_UPDATE_COMPLETE_NOSPACE "Sistem sürücüsünde yeterli boş yer olmadığı için %s kurulamadı. LinOS önceki sürümünüzle devam ediyor, güncellemeyi yeniden önerecek."
+    IDS_UPDATE_COMPLETE_DAMAGED "İndirilen kopya bozuk olduğu için %s kurulamadı. LinOS önceki sürümünüzle devam ediyor, güncellemeyi yeniden indirecek."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_HOST_STARTTITLE "Install or upgrade LinOS"
+    IDS_HOST_STARTSUBTITLE "LinOS bu bilgisayarda zaten kurulu."
+    IDS_HOST_INSTALLNEW "&Install a new copy of LinOS alongside %s"
+    IDS_HOST_UPGRADENOTE "Upgrade replaces the LinOS system files with this version and keeps your files, the apps you installed, the user accounts and the settings. The computer restarts, and LinOS installs the upgrade while it starts.\n\nThis version: %s"
+    IDS_HOST_INSTALLNOTE "%s gives part of its space to a new partition, and the computer restarts into LinOS Setup, which installs LinOS there.\n\nThis version: %s"
+    IDS_HOST_SHRINKNOTE "Drag the slider to share the space. %s keeps its programs and files. Windows shrinks its partition when you start the installation."
+    IDS_HOST_NOSPACE "%s does not have enough free space to make room for LinOS, which needs at least %I64u GB. Free some space in %s, then start Setup again."
+    IDS_HOST_NORESIZE "Windows cannot tell how far the %s partition can shrink (error 0x%08lx), so Setup cannot make room for LinOS."
+    IDS_HOST_READYSUBTITLE "Review your choices. Setup starts changing your disk when you click Install."
+    IDS_HOST_READY_SHRINK "%s (%s) shrinks from %s to %s."
+    IDS_HOST_READY_CREATE "A new %s partition is created for LinOS after it."
+    IDS_HOST_READY_PREPARED "LinOS is installed in the %s partition that Setup prepared earlier."
+    IDS_HOST_READY_RESTART "Setup copies the LinOS image (%s) to that partition, then restarts the computer into LinOS Setup, which installs LinOS there. Until then, nothing else changes."
+    IDS_HOST_READY_UPGRADE "Setup copies the LinOS image (%s) to the LinOS partition and restarts the computer. LinOS installs the upgrade while it starts, and finishes it when an administrator signs in."
+    IDS_HOST_PROCESSTITLE "Preparing LinOS Setup"
+    IDS_HOST_PROCESSSUBTITLE "Setup prepares the disk and the boot menu. The computer restarts when this is done."
+    IDS_HOST_STEP_SHRINK "Shrinking %s..."
+    IDS_HOST_STEP_CREATE "Creating the LinOS partition..."
+    IDS_HOST_STEP_FORMAT "Formatting the LinOS partition..."
+    IDS_HOST_STEP_COPY "Copying the LinOS image..."
+    IDS_HOST_STEP_CHECK "Checking the copied image..."
+    IDS_HOST_STEP_BOOT "Adding LinOS Setup to the boot menu..."
+    IDS_HOST_STEP_STAGE "Preparing the upgrade..."
+    IDS_HOST_PROGRESS "%I64u MB of %I64u MB"
+    IDS_HOST_DONETITLE "LinOS Setup is ready"
+    IDS_HOST_DONE "Setup prepared the installation. The computer restarts into LinOS Setup in a few seconds. Save your work in other apps first, or select Postpone: LinOS Setup then starts the next time the computer restarts."
+    IDS_HOST_UPGRADEDONETITLE "The upgrade is ready"
+    IDS_HOST_UPGRADEDONE "Setup prepared the upgrade. The computer restarts in a few seconds, and LinOS installs the upgrade while it starts. Save your work in other apps first, or select Postpone: the upgrade then starts the next time the computer restarts."
+    IDS_HOST_FAILEDTITLE "Setup could not prepare LinOS"
+    IDS_HOST_FAILED "Setup stopped at this step: %s\n\nError %lu (0x%08lx)."
+    IDS_HOST_CANNOTTITLE "LinOS cannot be installed from Windows"
+    IDS_HOST_NOTMEDIA "Start Setup from the LinOS image: open the LinOS .iso file in File Explorer, then run setup.exe from the drive that opens."
+    IDS_HOST_WRONGARCH "This LinOS image is made for another processor architecture than this computer. Download the LinOS image made for this computer."
+    IDS_HOST_NOUEFI "Windows started this computer in legacy BIOS mode. Setup can install LinOS from Windows only on computers that start in UEFI mode. Start the computer from the LinOS image instead."
+    IDS_HOST_NOGPT "Windows is on a disk that does not use the GPT partition style. Setup can install LinOS from Windows only on GPT disks. Start the computer from the LinOS image instead."
+    IDS_HOST_NOESP "Setup cannot find the EFI system partition that starts Windows (error %lu)."
+    IDS_HOST_ESPFULL "The EFI system partition needs %s of free space for the LinOS Setup boot files."
+    IDS_HOST_SECUREBOOT_TITLE "Turn off Secure Boot first"
+    IDS_HOST_SECUREBOOT "Secure Boot is on. The LinOS boot loader is not signed for Secure Boot, so this computer would refuse to start it. Turn off Secure Boot in the firmware settings, start Windows, then start Setup again."
+    IDS_HOST_FIRMWAREBTN "Restart to the firmware settings"
+    IDS_HOST_PENDING_TITLE "LinOS Setup is ready to continue"
+    IDS_HOST_PENDING "Setup already prepared a %s partition for LinOS on this computer. Continue to copy the image again and restart into LinOS Setup, or undo the preparation to give the space back to %s."
+    IDS_HOST_CONTINUEBTN "Continue the installation"
+    IDS_HOST_UNDOBTN "Undo the preparation"
+    IDS_HOST_UNDONE "The preparation was undone, and %s has its space back."
+    IDS_HOST_UNDOFAILED "The preparation could not be undone completely (error %lu, 0x%08lx). Use Disk Management to delete the LinOS partition and to extend %s."
+    IDS_HOST_INUSE "An upgrade of LinOS on %s is not finished. Start LinOS to finish it or to roll it back, then start Setup again."
+    IDS_HOST_NOSTORE "Setup cannot find the boot configuration of the LinOS installation on %s, so it cannot upgrade it from Windows. Start LinOS and upgrade it with LinOS Update, or start the computer from the LinOS image."
+    IDS_HOST_NOTADMIN "Setup needs administrator rights. Start it again and accept the administrator prompt."
+    IDS_HOST_LOWSPACE "The LinOS partition on %s needs %s of free space for the upgrade image."
+    IDS_HOST_VOLUMEERRORS "%s has file system errors, so Windows cannot shrink it. Run ""chkdsk %s /f"" as an administrator, restart the computer so that Windows repairs the drive, then start Setup again."
+    IDS_HOST_CHECKINGSIZE "Windows is checking how much space %s can give to LinOS..."
+    IDS_HOST_IMAGENOTE "%s gives part of its space to a new partition, and Setup installs LinOS there from this image. The computer then restarts into LinOS.\n\nThis version: %s"
+    IDS_HOST_READY_IMAGE "Setup installs LinOS from the image (%s) into that partition and adds it to the boot menu, then restarts the computer into LinOS."
+    IDS_HOST_IMAGEPROCESSTITLE "Installing LinOS"
+    IDS_HOST_STEP_INSTALLBOOT "Adding LinOS to the boot menu..."
+    IDS_HOST_INSTALLEDTITLE "LinOS kuruldu"
+    IDS_HOST_INSTALLED "Setup installed LinOS. The computer restarts into LinOS in a few seconds. Save your work in other apps first, or select Postpone: LinOS then starts the next time the computer restarts."
+END

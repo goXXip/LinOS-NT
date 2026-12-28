@@ -1,0 +1,24 @@
+/*
+ * PROJECT:     LiberNT Calculator
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     English (United States) resources
+ * COPYRIGHT:   Copyright 2026 Ahmed ARIF <arif.ing@outlook.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Hesap Makinesi"
+    IDS_DIVIDE_BY_ZERO "Sıfıra bölünemez"
+    IDS_INVALID_INPUT "Geçersiz giriş"
+    IDS_OVERFLOW "Taşma"
+    IDS_UNDEFINED "Sonuç tanımsız"
+    IDS_STANDARD "Standart"
+    IDS_SCIENTIFIC "Bilimsel"
+    IDS_PROGRAMMER "Programcı"
+    IDS_ABOUT "Hakkında"
+    IDS_COPY "Kopyala"
+    IDS_PASTE "Yapıştır"
+    IDS_NO_HISTORY "Henüz geçmiş yok"
+END

@@ -1,0 +1,64 @@
+/*
+ * Traditional Chinese translation by Henry Tang Ih 2016 (henrytang2@hotmail.com)
+ * modified by Chan Chilung 2021 (eason066@gmail.com)
+ */
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL
+
+STRINGTABLE
+BEGIN
+    IDS_NO_ENTRY "通過説明實用程式不支援此命令。\n請嘗試 ""%s /?""。\n"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_USAGE "提供 LinOS 命令的説明資訊。\n\n\
+HELP [command]\n\n\
+  command - 顯示此命令的説明資訊。\n"
+    IDS_ASSOC "Manage file name associations."
+    IDS_ATTRIB "顯示或更改檔案屬性。"
+    IDS_CALL "從一個批次程式中調用另一個。"
+    IDS_CD "顯示目前的目錄的名稱或更改目前的目錄。"
+    IDS_CHCP "顯示或設置活動字碼頁。"
+    IDS_CHDIR "顯示目前的目錄的名稱或更改目前的目錄。"
+    IDS_CHOICE "等待使用者在一組選項中做出選擇。"
+    IDS_CLS "清除螢幕。"
+    IDS_CMD "啟動新的 LinOS 命令直譯器實例。"
+    IDS_COLOR "設定主控台預設的前景和背景顏色。"
+    IDS_COPY "將一個或多個檔案複製到另一個位置。"
+    IDS_DATE "顯示或設定日期。"
+    IDS_DEL "刪除一個或多個檔案。"
+    IDS_DIR "顯示一個目錄中的檔案清單和子目錄。"
+    IDS_ECHO "顯示訊息，或開啟/關閉命令回顯。"
+    IDS_ERASE "刪除一個或多個檔案。"
+    IDS_EXIT "退出 CMD.EXE 程式 (命令直譯器)。"
+    IDS_FOR "為一組檔中的每一個檔執行指定命令。"
+    IDS_GOTO "在批次程式中指示 LinOS 命令直譯器跳轉到被標記的行繼續執行。"
+    IDS_HELP "為 LinOS 命令提供説明資訊。"
+    IDS_IF "在批次程式中執行條件控制。"
+    IDS_LABEL "建立、更改或刪除磁碟代號。"
+    IDS_MD "建立一個目錄。"
+    IDS_MKDIR "建立一個目錄。"
+    IDS_MKLINK "建立一個檔案系統連結化物件。"
+    IDS_MOVE "將一個或多個檔案從一個資料夾移動到另一個資料夾。"
+    IDS_PATH "顯示或設定可執行檔的搜尋路徑。"
+    IDS_PAUSE "掛起批次檔的執行並顯示一條消息。"
+    IDS_POPD "恢復由 PUSHD 存儲的前一個目前的目錄的值。"
+    IDS_PROMPT "更改命令提示字元。"
+    IDS_PUSHD "保存目前的目錄，然後更改它。"
+    IDS_RD "刪除一個目錄。"
+    IDS_REM "在批次檔中記錄注釋 (評論)。"
+    IDS_REN "重新命名一個或多個檔案。"
+    IDS_RENAME "重新命名一個或多個檔案。"
+    IDS_REPLACE "替換檔案。"
+    IDS_RMDIR "刪除一個目錄。"
+    IDS_SET "顯示、設定或刪除 LinOS 環境變數。"
+    IDS_SHIFT "在批次檔中移動可替換參數的位置。"
+    IDS_START "啟動一個分隔的視窗來運行指定的程式或命令。 執行命令。"
+    IDS_TIME "顯示或設定系統時間。"
+    IDS_TITLE "設定一個 CMD.EXE 會話的視窗標題。"
+    IDS_TYPE "顯示一個文字檔案的內容。"
+    IDS_VER "顯示 LinOS 版本。"
+    IDS_VERIFY "告訴 LinOS 是否驗證您的檔案已正確地寫入至磁碟。"
+    IDS_VOL "顯示磁碟代號和序號。"
+END

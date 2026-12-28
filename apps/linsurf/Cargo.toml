@@ -1,0 +1,22 @@
+[package]
+name = "linsurf"
+version = "0.9.4"
+edition = "2021"
+description = "LinSurf web tarayıcısı — Windows ve LinOS NT sürümü"
+license = "GPL-2.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+# Program Chromium'a yalnızca libcef.lib ile bağlanır; "dox" kasanın kendi C++ derlemesini kapatır.
+[target.'cfg(windows)'.dependencies]
+cef = { version = "=156.7.0", default-features = false, features = ["dox"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true
