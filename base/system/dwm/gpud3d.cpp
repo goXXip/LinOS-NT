@@ -4636,27 +4636,84 @@ DwmD3dCommitStableWindow(const DWM_WIN *Window)
     Slot->Valid = TRUE;
 }
 
+/* The buffer of a swap chain that was shown last; its other buffers stay open beside it */
 static DCompGpuSurface *
-OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
+NewestDCompSurface(ULONGLONG Token)
 {
-    DCompGpuSurface *Slot = NULL;
-    DCompGpuSurface *Oldest = NULL;
+    DCompGpuSurface *Newest = NULL;
 
     for (ULONG i = 0; i < ARRAYSIZE(State.DCompSurfaces); ++i)
     {
         DCompGpuSurface *Cur = &State.DCompSurfaces[i];
-        if (Cur->Used && Cur->Token == Desc->SurfaceToken)
+        if (Cur->Used && Cur->Token == Token && Cur->Resource != NULL && Cur->View != NULL &&
+            (Newest == NULL || Cur->UpdateId > Newest->UpdateId))
         {
-            Slot = Cur;
-            break;
+            Newest = Cur;
         }
-        if (!Cur->Used && Slot == NULL)
-            Slot = Cur;
-        else if (Cur->Used && (Oldest == NULL || Cur->LastFrame < Oldest->LastFrame))
+    }
+    return Newest;
+}
+
+/* A swap chain shows its buffers in turn. Each stays open while the chain uses it: opening one again for
+ * every frame costs the driver a new mapping, and a frame whose buffer cannot be opened is not drawn. */
+#define DWM_DCOMP_KEEP_FRAMES 120
+
+static BOOL
+IsSharedDCompBuffer(const DCompGpuSurface *Surface)
+{
+    return Surface->Used && !Surface->Foreign && !Surface->Retained && Surface->Resource != NULL && Surface->View != NULL;
+}
+
+static DCompGpuSurface *
+FindDCompSlot(const DWM_VISUAL_SURFACE_DESC *Desc, BOOL Buffer)
+{
+    DCompGpuSurface *Free = NULL, *Oldest = NULL;
+
+    for (ULONG i = 0; i < ARRAYSIZE(State.DCompSurfaces); ++i)
+    {
+        DCompGpuSurface *Cur = &State.DCompSurfaces[i];
+        if (!Cur->Used)
+        {
+            if (Free == NULL)
+                Free = Cur;
+            continue;
+        }
+        if (Cur->Token == Desc->SurfaceToken)
+        {
+            if (!Buffer || !IsSharedDCompBuffer(Cur) || Cur->Share == Desc->GlobalShare)
+                return Cur;
+        }
+        if (Cur->LastFrame != State.Frame && (Oldest == NULL || Cur->LastFrame < Oldest->LastFrame))
             Oldest = Cur;
     }
-    if (Slot == NULL)
-        Slot = Oldest;
+    return Free != NULL ? Free : Oldest;
+}
+
+/* Buffers the chain gave up, by a resize or with fewer buffers */
+static void
+DropOldDCompBuffers(const DCompGpuSurface *Current)
+{
+    for (ULONG i = 0; i < ARRAYSIZE(State.DCompSurfaces); ++i)
+    {
+        DCompGpuSurface *Cur = &State.DCompSurfaces[i];
+        if (Cur != Current && Cur->Used && Cur->Token == Current->Token &&
+            (!IsSharedDCompBuffer(Cur) || Cur->Width != Current->Width || Cur->Height != Current->Height ||
+             Cur->Format != Current->Format || State.Frame - Cur->LastFrame > DWM_DCOMP_KEEP_FRAMES))
+        {
+            Cur->Reset();
+        }
+    }
+}
+
+static DCompGpuSurface *
+OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
+{
+    BOOL IsForeign = (Desc->AdapterLuid.LowPart != 0 || Desc->AdapterLuid.HighPart != 0) &&
+                     (Desc->AdapterLuid.LowPart != State.AdapterLuid.LowPart ||
+                      Desc->AdapterLuid.HighPart != State.AdapterLuid.HighPart);
+    DCompGpuSurface *Slot = Desc->GlobalShare == 0 ? NewestDCompSurface(Desc->SurfaceToken)
+                                                   : FindDCompSlot(Desc, !IsForeign);
+
     if (Slot == NULL)
         return NULL;
 
@@ -4669,10 +4726,6 @@ OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
         }
         return NULL;
     }
-
-    BOOL IsForeign = (Desc->AdapterLuid.LowPart != 0 || Desc->AdapterLuid.HighPart != 0) &&
-                     (Desc->AdapterLuid.LowPart != State.AdapterLuid.LowPart ||
-                      Desc->AdapterLuid.HighPart != State.AdapterLuid.HighPart);
 
     if (IsForeign)
     {
@@ -4738,11 +4791,16 @@ OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
         return Slot;
     }
 
-    if (Slot->Used && !Slot->Foreign && !Slot->Retained && Slot->Token == Desc->SurfaceToken &&
-        Slot->Share == Desc->GlobalShare && Slot->Generation == Desc->Generation &&
-        Slot->View != NULL)
+    /* An open buffer keeps its share, so the share alone tells the buffers apart. The generation changes with
+     * every buffer that is shown. */
+    if (IsSharedDCompBuffer(Slot) && Slot->Token == Desc->SurfaceToken && Slot->Share == Desc->GlobalShare &&
+        Slot->Width == (LONG)Desc->Width && Slot->Height == (LONG)Desc->Height)
     {
+        Slot->Generation = Desc->Generation;
+        Slot->UpdateId = Desc->UpdateId;
         Slot->LastFrame = State.Frame;
+        if (State.Frame % DWM_DCOMP_KEEP_FRAMES == 0)
+            DropOldDCompBuffers(Slot);
         return Slot;
     }
 
@@ -4751,8 +4809,20 @@ OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
                                                  IID_ID3D11Texture2D, (void **)&Slot->Resource),
                 "OpenSharedResource dcomp"))
     {
+        static ULONG Failures;
+
         Slot->Reset();
-        return NULL;
+        ++Failures;
+        if ((Failures & (Failures - 1)) == 0)
+        {
+            char Message[96];
+
+            snprintf(Message, sizeof(Message), "DWM: a buffer of a composition surface did not open (%lu so far)\n", Failures);
+            DwmGpuLog(Message);
+        }
+        /* The frame before is a better picture than a hole in the window */
+        Slot = NewestDCompSurface(Desc->SurfaceToken);
+        return Slot != NULL && Slot->Width == (LONG)Desc->Width && Slot->Height == (LONG)Desc->Height ? Slot : NULL;
     }
     D3D11_TEXTURE2D_DESC TexDesc;
     Slot->Resource->GetDesc(&TexDesc);
@@ -4778,6 +4848,7 @@ OpenDCompSurface(const DWM_VISUAL_SURFACE_DESC *Desc)
     Slot->Foreign = FALSE;
     Slot->Retained = FALSE;
     Slot->Used = TRUE;
+    DropOldDCompBuffers(Slot);
     return Slot;
 }
 
@@ -4860,16 +4931,7 @@ DwmD3dVisualRetainSurface(ULONGLONG FromToken, ULONGLONG ToToken)
         return FALSE;
     }
 
-    DCompGpuSurface *FromSlot = NULL;
-    for (ULONG i = 0; i < ARRAYSIZE(State.DCompSurfaces); ++i)
-    {
-        DCompGpuSurface *Cur = &State.DCompSurfaces[i];
-        if (Cur->Used && Cur->Token == FromToken && Cur->Resource != NULL && Cur->View != NULL)
-        {
-            FromSlot = Cur;
-            break;
-        }
-    }
+    DCompGpuSurface *FromSlot = NewestDCompSurface(FromToken);
     if (FromSlot == NULL)
         return FALSE;
 
@@ -4954,6 +5016,13 @@ DwmD3dVisualRetainSurface(ULONGLONG FromToken, ULONGLONG ToToken)
     ToSlot->Foreign = TRUE;
     ToSlot->Retained = TRUE;
     ToSlot->Used = TRUE;
+    /* The copy stands for the surface now, not one of its buffers */
+    for (ULONG i = 0; i < ARRAYSIZE(State.DCompSurfaces); ++i)
+    {
+        DCompGpuSurface *Cur = &State.DCompSurfaces[i];
+        if (Cur != ToSlot && Cur->Used && Cur->Token == ToToken)
+            Cur->Reset();
+    }
     return TRUE;
 }
 
