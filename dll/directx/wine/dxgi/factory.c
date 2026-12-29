@@ -186,6 +186,8 @@ static HRESULT STDMETHODCALLTYPE dxgi_factory_EnumAdapters1(IWineDXGIFactory *if
 #if defined(__LIBERNT__) && defined(REACTOS_DXGI_D3DKMT_ADAPTER_ORDER)
     if (user_preference != DXGI_GPU_PREFERENCE_UNSPECIFIED)
         preference = user_preference;
+    else if (preference == DXGI_GPU_PREFERENCE_UNSPECIFIED)
+        preference = dxgi_get_default_gpu_preference();
     if (FAILED(hr = dxgi_get_wddm_adapter(factory, adapter_idx, preference, &adapter_idx, &luid, &foreign)))
 #else
     dxgi_factory_lock(factory);

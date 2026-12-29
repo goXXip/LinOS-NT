@@ -670,6 +670,7 @@ struct ProcessesPage : Page, ITreeListOwner
             { 2, L"Efficiency mode",
               (canAct ? 0u : MIF_DISABLED) | (eff ? MIF_CHECKED : 0u), NULL, 0 },
             { 0, NULL, MIF_SEP, NULL, 0 },
+            { 7, L"Create dump file", canAct ? 0u : MIF_DISABLED, NULL, 0 },
             { 3, L"Open file location",
               (p->x && p->x->path[0]) ? 0u : MIF_DISABLED, NULL, 0 },
             { 4, L"Search online", 0, NULL, 0 },
@@ -698,6 +699,7 @@ struct ProcessesPage : Page, ITreeListOwner
         }
         case 5: Frame_SwitchToDetails(p->pid); break;
         case 6: Data::ShowFileProperties(*p); break;
+        case 7: Action_CreateDump(hwnd, p); break;
         }
     }
 

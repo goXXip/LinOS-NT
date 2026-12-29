@@ -12,6 +12,7 @@ list(APPEND SOURCE
     menu.cpp
     controls.cpp
     dialogs.cpp
+    dump.cpp
     page_processes.cpp
     page_performance.cpp
     page_apphistory.cpp
@@ -36,6 +37,6 @@ set_module_type(taskmgr win32gui UNICODE)
 target_link_libraries(taskmgr uuid wdmguid dx10guid cpprt)
 add_dependencies(taskmgr d3d_idl_headers)
 add_importlibs(taskmgr advapi32 user32 gdi32 gdiplus shlwapi ole32 oleaut32 psapi comctl32 dwmapi uxtheme msvcrt kernel32 ntdll)
-add_delay_importlibs(taskmgr shell32 setupapi comdlg32 wtsapi32 iphlpapi ws2_32 version)
+add_delay_importlibs(taskmgr shell32 setupapi comdlg32 wtsapi32 iphlpapi ws2_32 version dbghelp)
 add_pch(taskmgr app.h SOURCE)
 add_cd_file(TARGET taskmgr DESTINATION reactos/system32 FOR all)

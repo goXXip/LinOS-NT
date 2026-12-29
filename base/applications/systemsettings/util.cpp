@@ -30,6 +30,8 @@ static const PageInfo Pages[] =
     { PageId::Legacy, IDS_PAGE_LEGACY, L"settings_20_regular", PageId::None, NULL, NULL },
     { PageId::Display, IDS_PAGE_DISPLAY, L"desktop_20_regular", PageId::System, BuildDisplay,
       L"display;screenrotation;display-advanced" },
+    { PageId::ProgramGraphics, IDS_PAGE_PROGRAM_GRAPHICS, L"desktop_pulse_20_regular", PageId::Display,
+      BuildProgramGraphics, L"display-advancedgraphics" },
     { PageId::Sound, IDS_PAGE_SOUND, L"speaker_2_20_regular", PageId::System, BuildSound,
       L"sound;sound-devices;apps-volume" },
     { PageId::Power, IDS_PAGE_POWER, L"power_20_regular", PageId::System, BuildPower, L"powersleep;batterysaver" },

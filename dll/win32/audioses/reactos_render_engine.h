@@ -31,6 +31,8 @@ struct reactos_render_transport_ops
     BOOL (*open_period)(void *transport, UINT64 *number);
     /* Writes the first frames of that period, in place of those it has. FALSE if the device may have got to it. */
     BOOL (*write_period)(void *transport, UINT64 number, const BYTE *data, UINT32 frames);
+    /* Optional: how much the mix is turned up before the limiter, 1.0 for not at all */
+    float (*boost)(void *transport);
 };
 
 /* The float format the clients of a shared endpoint write and its loopback clients read */

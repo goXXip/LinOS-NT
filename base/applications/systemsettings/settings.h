@@ -86,6 +86,7 @@ enum class PageId
     LanguageOptions,
     Gaming,
     Controller,
+    ProgramGraphics,
     Accessibility,
     Privacy,
     Firewall,
@@ -501,6 +502,7 @@ void BuildLanguageOptions(PageBuilder &page);
 void BuildInputLanguages(PageBuilder &page);
 void BuildGaming(PageBuilder &page);
 void BuildController(PageBuilder &page);
+void BuildProgramGraphics(PageBuilder &page);
 void BuildAccessibility(PageBuilder &page);
 void BuildPrivacy(PageBuilder &page);
 void BuildFirewall(PageBuilder &page);

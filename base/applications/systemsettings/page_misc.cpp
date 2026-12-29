@@ -11,6 +11,7 @@
 #include <setupapi.h>
 #include <devguid.h>
 #include <tlhelp32.h>
+#include <dxgi1_6.h>
 #include <uxtheme.h>
 #include <uxundoc.h>
 
@@ -82,6 +83,205 @@ BuildGaming(PageBuilder &page)
     page.Group(Str(IDS_GRAPHICS));
     if (!page.Indexing)
         AddDisplayAdapters(page);
+    page.Navigate(Str(IDS_PAGE_PROGRAM_GRAPHICS), Str(IDS_PROGRAM_GRAPHICS_DESC), L"desktop_pulse_20_regular",
+                  PageId::ProgramGraphics).Keywords = Str(IDS_GRAPHICS_KEYWORDS);
+}
+
+#define GRAPHICS_KEY L"Software\\Microsoft\\DirectX\\UserGpuPreferences"
+#define GRAPHICS_FIELD L"GpuPreference="
+
+/* The name of the adapter DXGI puts first for a preference */
+static std::wstring
+PreferredAdapter(DXGI_GPU_PREFERENCE preference)
+{
+    static const GUID factoryId = { 0xc1b6694f, 0xff09, 0x44a9, { 0xb0, 0x3c, 0x77, 0x90, 0x0a, 0x0a, 0x1d, 0x17 } };
+    static const GUID adapterId = { 0x29038f61, 0x3839, 0x4626, { 0x91, 0xfd, 0x08, 0x68, 0x79, 0x01, 0x1a, 0x05 } };
+    typedef HRESULT (WINAPI *CREATE_FACTORY)(REFIID, void **);
+    static const CREATE_FACTORY create =
+        reinterpret_cast<CREATE_FACTORY>(GetProcAddress(LoadLibraryW(L"dxgi.dll"), "CreateDXGIFactory1"));
+    IDXGIFactory6 *factory = NULL;
+    IDXGIAdapter1 *adapter = NULL;
+    DXGI_ADAPTER_DESC1 description;
+    std::wstring name;
+
+    if (!create || FAILED(create(factoryId, reinterpret_cast<void **>(&factory))))
+        return name;
+    if (SUCCEEDED(factory->EnumAdapterByGpuPreference(0, preference, adapterId, reinterpret_cast<void **>(&adapter))))
+    {
+        if (SUCCEEDED(adapter->GetDesc1(&description)))
+            name = description.Description;
+        adapter->Release();
+    }
+    factory->Release();
+    return name;
+}
+
+static int
+GraphicsPreference(const std::wstring &setting)
+{
+    size_t start = setting.find(GRAPHICS_FIELD);
+    WCHAR digit;
+
+    if (start == std::wstring::npos || start + _countof(GRAPHICS_FIELD) - 1 >= setting.size())
+        return 0;
+    digit = setting[start + _countof(GRAPHICS_FIELD) - 1];
+    return digit == L'1' ? 1 : digit == L'2' ? 2 : 0;
+}
+
+/* Other fields of the setting belong to Windows features and stay as they are */
+static void
+SetGraphicsPreference(HWND owner, const std::wstring &program, int preference)
+{
+    std::wstring setting = ReadString(HKEY_CURRENT_USER, GRAPHICS_KEY, program.c_str());
+    size_t start = setting.find(GRAPHICS_FIELD);
+
+    if (start != std::wstring::npos)
+    {
+        size_t end = setting.find(L';', start);
+        setting.erase(start, end == std::wstring::npos ? end : end - start + 1);
+    }
+    if (!setting.empty() && setting[setting.size() - 1] != L';')
+        setting += L';';
+    setting += Printf(GRAPHICS_FIELD L"%d;", preference);
+    if (!WriteString(HKEY_CURRENT_USER, GRAPHICS_KEY, program.c_str(), setting))
+        ShowError(owner, ERROR_CANTWRITE);
+}
+
+static BOOL CALLBACK
+CollectProgram(HWND window, LPARAM parameter)
+{
+    std::vector<std::wstring> &programs = *reinterpret_cast<std::vector<std::wstring> *>(parameter);
+    WCHAR path[MAX_PATH], windows[MAX_PATH];
+    DWORD process = 0, size = _countof(path);
+    HANDLE handle;
+    BOOL found;
+
+    if (!IsWindowVisible(window) || GetWindow(window, GW_OWNER) || !GetWindowTextLengthW(window))
+        return TRUE;
+    GetWindowThreadProcessId(window, &process);
+    if (process == GetCurrentProcessId() ||
+        !(handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, process)))
+        return TRUE;
+    found = QueryFullProcessImageNameW(handle, 0, path, &size);
+    CloseHandle(handle);
+    if (!found)
+        return TRUE;
+    size = GetWindowsDirectoryW(windows, _countof(windows));
+    if (size && !_wcsnicmp(path, windows, size) && path[size] == L'\\')
+        return TRUE;
+    for (size_t i = 0; i < programs.size(); i++)
+    {
+        if (!_wcsicmp(programs[i].c_str(), path))
+            return TRUE;
+    }
+    programs.push_back(path);
+    return TRUE;
+}
+
+static void
+AddRunningProgram(SettingsHost *host)
+{
+    std::vector<std::wstring> programs, names;
+    int choice;
+
+    EnumWindows(CollectProgram, reinterpret_cast<LPARAM>(&programs));
+    if (programs.empty())
+    {
+        MessageBoxW(host->Window(), Str(IDS_GRAPHICS_NO_RUNNING).c_str(), Str(IDS_PAGE_PROGRAM_GRAPHICS).c_str(),
+                    MB_OK | MB_ICONINFORMATION);
+        return;
+    }
+    for (size_t i = 0; i < programs.size(); i++)
+        names.push_back(PathFindFileNameW(programs[i].c_str()));
+    choice = PickFromMenu(host->Window(), names, -1);
+    if (choice < 0 || choice >= (int)programs.size())
+        return;
+    SetGraphicsPreference(host->Window(), programs[choice], 2);
+    host->Refresh();
+}
+
+static void
+AddProgramFile(SettingsHost *host)
+{
+    WCHAR file[MAX_PATH] = L"";
+    std::wstring filter = Str(IDS_GRAPHICS_FILTER);
+    OPENFILENAMEW ofn = { sizeof(ofn) };
+
+    std::replace(filter.begin(), filter.end(), L'|', L'\0');
+    filter.push_back(L'\0');
+    ofn.hwndOwner = host->Window();
+    ofn.lpstrFilter = filter.c_str();
+    ofn.lpstrFile = file;
+    ofn.nMaxFile = _countof(file);
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY;
+    if (!GetOpenFileNameW(&ofn))
+        return;
+    SetGraphicsPreference(host->Window(), file, 2);
+    host->Refresh();
+}
+
+void
+BuildProgramGraphics(PageBuilder &page)
+{
+    SettingsHost *host = page.Host;
+    std::vector<std::wstring> programs, options;
+    std::wstring saving, fast;
+    HKEY key;
+
+    page.Group();
+    page.Button(Str(IDS_GRAPHICS_ADD_RUNNING), Str(IDS_GRAPHICS_ADD_RUNNING_DESC), L"apps_list_20_regular",
+                Str(IDS_GRAPHICS_CHOOSE), [host](int) { AddRunningProgram(host); });
+    page.Button(Str(IDS_GRAPHICS_ADD_FILE), Str(IDS_GRAPHICS_ADD_FILE_DESC), L"apps_add_in_20_regular",
+                Str(IDS_GRAPHICS_CHOOSE), [host](int) { AddProgramFile(host); });
+    page.Text(Str(IDS_GRAPHICS_NOTE));
+    if (page.Indexing)
+        return;
+
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, GRAPHICS_KEY, 0, KEY_QUERY_VALUE, &key) == ERROR_SUCCESS)
+    {
+        WCHAR name[MAX_PATH];
+
+        for (DWORD i = 0; ; i++)
+        {
+            DWORD length = _countof(name), type;
+            LSTATUS result = RegEnumValueW(key, i, name, &length, NULL, &type, NULL, NULL);
+
+            if (result == ERROR_MORE_DATA)
+                continue;
+            if (result != ERROR_SUCCESS)
+                break;
+            /* DirectXUserGlobalSettings is not a program */
+            if (type == REG_SZ && wcschr(name, L'\\'))
+                programs.push_back(name);
+        }
+        RegCloseKey(key);
+    }
+    if (programs.empty())
+    {
+        page.Text(Str(IDS_GRAPHICS_NONE));
+        return;
+    }
+
+    saving = PreferredAdapter(DXGI_GPU_PREFERENCE_MINIMUM_POWER);
+    fast = PreferredAdapter(DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE);
+    options.push_back(Str(IDS_GRAPHICS_AUTOMATIC));
+    options.push_back(Str(IDS_GRAPHICS_SAVING) + (saving.empty() ? saving : L": " + saving));
+    options.push_back(Str(IDS_GRAPHICS_FAST) + (fast.empty() ? fast : L": " + fast));
+    for (size_t i = 0; i < programs.size(); i++)
+    {
+        const std::wstring program = programs[i];
+
+        page.Group(PathFindFileNameW(program.c_str()));
+        page.Choice(Str(IDS_DISPLAY_ADAPTER), program, L"desktop_pulse_20_regular", options,
+                    GraphicsPreference(ReadString(HKEY_CURRENT_USER, GRAPHICS_KEY, program.c_str())),
+                    [host, program](int choice) { SetGraphicsPreference(host->Window(), program, choice); });
+        page.Link(Str(IDS_GRAPHICS_REMOVE), std::wstring(), L"delete_20_regular",
+                  [host, program](int)
+                  {
+                      RegDeleteKeyValueW(HKEY_CURRENT_USER, GRAPHICS_KEY, program.c_str());
+                      host->Refresh();
+                  });
+    }
 }
 
 static void

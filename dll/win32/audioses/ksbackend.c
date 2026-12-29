@@ -2824,6 +2824,30 @@ static BOOL shared_render_transport_software_gains(void *transport, float *gains
     return hardware_volume;
 }
 
+#define BOOST_MAX_DB 12
+#define BOOST_READ_INTERVAL_MS 500
+
+/* The setting is one of the computer: the audio service plays for programs of every user */
+static float shared_render_transport_boost(void *transport)
+{
+    static volatile LONG level;
+    static volatile LONG next_read;
+    LONG due = next_read, now = (LONG)GetTickCount();
+
+    (void)transport;
+    if ((!due || now - due >= 0) &&
+        InterlockedCompareExchange(&next_read, (now + BOOST_READ_INTERVAL_MS) | 1, due) == due)
+    {
+        DWORD value = 0, size = sizeof(value);
+
+        if (RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\LinOS\\Audio", L"BoostDecibels", RRF_RT_REG_DWORD, NULL,
+                         &value, &size))
+            value = 0;
+        InterlockedExchange(&level, (LONG)min(value, BOOST_MAX_DB));
+    }
+    return level ? (float)pow(10.0, level / 20.0) : 1.0f;
+}
+
 static HRESULT request_shared_render_host(DWORD endpoint_index, const WAVEFORMATEXTENSIBLE *format)
 {
     AUDIO_ENGINE_HOST_REQUEST request;
@@ -2886,6 +2910,7 @@ static const struct reactos_render_transport_ops shared_render_transport_ops =
     request_shared_render_host,
     shared_render_transport_open_period,
     shared_render_transport_write_period,
+    shared_render_transport_boost,
 };
 
 static const struct reactos_render_transport_ops hosted_render_transport_ops =
@@ -2903,6 +2928,7 @@ static const struct reactos_render_transport_ops hosted_render_transport_ops =
     NULL,
     shared_render_transport_open_period,
     shared_render_transport_write_period,
+    shared_render_transport_boost,
 };
 
 HRESULT WINAPI ReactOSAudioEngineHost(DWORD session_id, const AUDIO_ENGINE_HOST_REQUEST *request, HANDLE ready_event)

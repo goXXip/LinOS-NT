@@ -1207,6 +1207,8 @@ BuildDisplay(PageBuilder &page)
     page.Info(Str(IDS_DESKTOP_MODE),
               Printf(L"%lu \x00D7 %lu, %lu Hz", current.dmPelsWidth, current.dmPelsHeight, current.dmDisplayFrequency));
     page.Info(Str(IDS_COLOR_DEPTH), Format(IDS_BITS_FORMAT, current.dmBitsPerPel));
+    page.Navigate(Str(IDS_PAGE_PROGRAM_GRAPHICS), Str(IDS_PROGRAM_GRAPHICS_DESC), L"desktop_pulse_20_regular",
+                  PageId::ProgramGraphics).Keywords = Str(IDS_GRAPHICS_KEYWORDS);
 }
 
 static const DWORD PowerTimes[] = { 60, 120, 180, 300, 600, 900, 1200, 1500, 1800, 2700, 3600, 7200, 10800,

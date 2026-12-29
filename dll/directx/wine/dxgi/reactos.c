@@ -64,7 +64,7 @@ static BOOL dxgi_get_wddm_first_adapter(struct dxgi_factory *factory, LUID *firs
 
     if (!factory->first_adapter_known)
     {
-        if (FAILED(dxgi_get_wddm_adapter(factory, 0, dxgi_get_user_gpu_preference(), &wined3d_idx,
+        if (FAILED(dxgi_get_wddm_adapter(factory, 0, dxgi_get_default_gpu_preference(), &wined3d_idx,
                 &factory->first_adapter_luid, &foreign)))
             return FALSE;
         factory->first_adapter_known = TRUE;
@@ -780,6 +780,25 @@ DXGI_GPU_PREFERENCE dxgi_get_user_gpu_preference(void)
         case '2': return DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE;
         default: return DXGI_GPU_PREFERENCE_UNSPECIFIED;
     }
+}
+
+static BOOL dxgi_program_exports_flag(const char *name)
+{
+    const DWORD *flag = (const DWORD *)GetProcAddress(GetModuleHandleW(NULL), name);
+
+    return flag && *flag == 1;
+}
+
+/* A program asks for the discrete adapter of a hybrid system with a variable its executable exports.
+ * The choice the user made for the program comes first. */
+DXGI_GPU_PREFERENCE dxgi_get_default_gpu_preference(void)
+{
+    DXGI_GPU_PREFERENCE preference = dxgi_get_user_gpu_preference();
+
+    if (preference == DXGI_GPU_PREFERENCE_UNSPECIFIED && (dxgi_program_exports_flag("NvOptimusEnablement")
+            || dxgi_program_exports_flag("AmdPowerXpressRequestHighPerformance")))
+        preference = DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE;
+    return preference;
 }
 
 enum dxgi_wddm_output_class

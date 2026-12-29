@@ -371,6 +371,7 @@ BOOL dxgi_wddm_adapter_supports_mpo(LUID luid);
 HRESULT dxgi_get_wddm_adapter(struct dxgi_factory *factory, UINT wddm_adapter_idx, DXGI_GPU_PREFERENCE preference,
         UINT *wined3d_adapter_idx, LUID *luid, BOOL *foreign);
 DXGI_GPU_PREFERENCE dxgi_get_user_gpu_preference(void);
+DXGI_GPU_PREFERENCE dxgi_get_default_gpu_preference(void);
 HRESULT dxgi_get_wddm_output_device_name(struct dxgi_factory *factory, const LUID *luid,
         UINT output_idx, WCHAR device_name[CCHDEVICENAME]);
 BOOL dxgi_wddm_display_is_detached(const WCHAR *device_name);

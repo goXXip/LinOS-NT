@@ -1106,6 +1106,17 @@ mix_one_chunk(struct local_render_endpoint *endpoint)
         ZeroMemory(endpoint->float_buffer, (SIZE_T)period * channels * sizeof(float));
     add_clients_locked(endpoint, consumed, cyclic, endpoint->float_buffer);
 
+    if (endpoint->transport_ops.boost)
+    {
+        float boost = endpoint->transport_ops.boost(endpoint->transport);
+
+        if (boost > 1.0f)
+        {
+            for (sample = 0; sample < period * channels; ++sample)
+                endpoint->float_buffer[sample] *= boost;
+        }
+    }
+
     hardware_volume = endpoint->transport_ops.software_gains(endpoint->transport, volumes, channels);
     gain = endpoint->limiter_gain;
     finish_mix(endpoint, period, volumes, hardware_volume, &gain);

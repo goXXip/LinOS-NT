@@ -564,10 +564,31 @@ ApplySoundScheme(HWND owner, const std::wstring &scheme)
     RegCloseKey(apps);
 }
 
+#define BOOST_KEY L"SOFTWARE\\LinOS\\Audio"
+
 void
 BuildSound(PageBuilder &page)
 {
     AddAudioGroup(page, eRender);
+    {
+        SettingsHost *host = page.Host;
+        DWORD boost = ReadDword(HKEY_LOCAL_MACHINE, BOOST_KEY, L"BoostDecibels", 0);
+        std::vector<std::wstring> levels;
+
+        levels.push_back(Str(IDS_SOUND_BOOST_OFF));
+        levels.push_back(Str(IDS_SOUND_BOOST_MEDIUM));
+        levels.push_back(Str(IDS_SOUND_BOOST_HIGH));
+        page.Choice(Str(IDS_SOUND_BOOST), Str(IDS_SOUND_BOOST_DESC), L"speaker_2_20_regular", levels,
+                    !boost ? 0 : boost <= 6 ? 1 : 2,
+                    [host](int index)
+                    {
+                        static const DWORD decibels[] = { 0, 6, 10 };
+
+                        if (!WriteDword(HKEY_LOCAL_MACHINE, BOOST_KEY, L"BoostDecibels", decibels[index]))
+                            ShowError(host->Window(), ERROR_ACCESS_DENIED);
+                    })
+            .Enabled = IsAdmin();
+    }
     AddAudioGroup(page, eCapture);
 
     page.Group(Str(IDS_APP_VOLUME));

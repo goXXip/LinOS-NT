@@ -215,6 +215,7 @@ struct DetailsPage : Page, ITreeListOwner
             { 5, L"Efficiency mode",
               (canAct ? 0u : MIF_DISABLED) | (eff ? MIF_CHECKED : 0u), NULL, 0 },
             { 0, NULL, MIF_SEP, NULL, 0 },
+            { 9, L"Create dump file", canAct ? 0u : MIF_DISABLED, NULL, 0 },
             { 6, L"Open file location",
               (p->x && p->x->path[0]) ? 0u : MIF_DISABLED, NULL, 0 },
             { 7, L"Search online", 0, NULL, 0 },
@@ -246,6 +247,7 @@ struct DetailsPage : Page, ITreeListOwner
         case 6: Data::OpenFileLocation(*p); break;
         case 7: Data::SearchOnline(p->image); break;
         case 8: Data::ShowFileProperties(*p); break;
+        case 9: Action_CreateDump(hwnd, p); break;
         case 20: case 21: case 22: case 23: case 24: case 25:
         {
             static const DWORD clsMap[] =
