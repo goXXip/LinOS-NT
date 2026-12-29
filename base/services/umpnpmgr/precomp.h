@@ -142,6 +142,14 @@ DeviceInstallThread(
     LPVOID lpParameter);
 
 
+/* restart.c */
+
+DWORD
+WINAPI
+DisplayRestartThread(
+    LPVOID lpParameter);
+
+
 /* rpcserver.c */
 
 extern LIST_ENTRY NotificationListHead;

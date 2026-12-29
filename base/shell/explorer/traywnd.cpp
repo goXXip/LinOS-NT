@@ -6562,8 +6562,9 @@ HandleTrayContextMenu:
         m_DesktopRaised = !(lParam & 1);
         m_DesktopRaising = FALSE;
         m_ToggleDesktopAgain = FALSE;
+        /* The raised desktop can be topmost, too: the dock, the panel and the menu bar all go above it */
         if (m_DesktopRaised && IsAlwaysOnTop())
-            SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+            SendMessageW(TWM_SETZORDER, (WPARAM)HWND_TOPMOST, 0);
         if (bAgain)
             ToggleDesktop();
         else if (m_DesktopRaised && m_ActivatedWhileRaising && m_ActivatedWhileRaising == ::GetForegroundWindow())

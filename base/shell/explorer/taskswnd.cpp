@@ -109,8 +109,12 @@ SHELL_IsRudeWindowActive(_In_ HWND hWnd)
 static BOOL
 SHELL_IsRudeWindow(_In_opt_ HMONITOR hMonitor, _In_ HWND hWnd, _In_ BOOL bDontCheckActive, _In_ BOOL bMarked)
 {
-    if (!::IsWindowVisible(hWnd) || hWnd == ::GetDesktopWindow() || ::GetPropW(hWnd, L"NonRudeHWND"))
+    /* The desktop shares its thread with its raised window, but it is never a full-screen program */
+    if (!::IsWindowVisible(hWnd) || hWnd == ::GetDesktopWindow() || hWnd == ::GetShellWindow() ||
+        ::GetPropW(hWnd, L"NonRudeHWND"))
+    {
         return FALSE;
+    }
 
     if (bMarked)
         return bDontCheckActive || SHELL_IsRudeWindowActive(hWnd);
@@ -4844,6 +4848,10 @@ public:
 
     void HandleFullScreenApp(_In_opt_ HWND hwndRude)
     {
+        /* While the desktop is shown nothing is full screen: the bars stay on it */
+        if (hwndRude && ::SendMessageW(m_Tray->GetHWND(), TWM_ISDESKTOPRAISED, 0, 0))
+            hwndRude = NULL;
+
         // Notify ABN_FULLSCREENAPP for every monitor
         RECT rc;
         FULLSCREENDATA Data = { NULL, NULL, NULL };

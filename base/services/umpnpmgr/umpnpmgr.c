@@ -215,6 +215,10 @@ ServiceMain(DWORD argc, LPTSTR *argv)
     else
         SetEvent(hBootInstallComplete);
 
+    hThread = CreateThread(NULL, 0, DisplayRestartThread, NULL, 0, &dwThreadId);
+    if (hThread != NULL)
+        CloseHandle(hThread);
+
     if (hRpcReady != NULL)
     {
         WaitForSingleObject(hRpcReady, INFINITE);

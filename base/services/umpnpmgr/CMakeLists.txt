@@ -12,6 +12,7 @@ add_library(umpnpmgr MODULE
     event.c
     install.c
     listener.c
+    restart.c
     rpcserver.c
     swdevice.c
     umpnpmgr.c
