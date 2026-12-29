@@ -278,7 +278,11 @@ static DWORD
 dwm_get_cloaked(HWND hwnd)
 {
     HWND root = GetAncestor(hwnd, GA_ROOT);
+    WCHAR name[32];
 
+    /* The compositor's own output window is no window of the desktop */
+    if (root && GetClassNameW(root, name, ARRAY_SIZE(name)) && !wcscmp(name, L"DwmD3dCompositor"))
+        return DWM_CLOAKED_SHELL;
     if (!root || !dwm_get_dword_attribute(root, DWMWA_CLOAK))
         return 0;
     return root == hwnd ? DWM_CLOAKED_APP : DWM_CLOAKED_APP | DWM_CLOAKED_INHERITED;

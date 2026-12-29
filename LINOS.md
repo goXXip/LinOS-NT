@@ -33,7 +33,7 @@ the LiberNT, ReactOS or Microsoft.
   in `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation` silences the startup sound.
 
 - `winload.exe` shows the boot animation while it installs an update (`OslScreen*` in `bootloader/winload/install.c`).
-- `LINOS_PACKAGES_DIR` holds the component packages that LinOS carries (FFmpeg, ICU, Wine Mono); `oobe.exe /background`
+- `LINOS_PACKAGES_DIR` holds the component packages that LinOS carries (FFmpeg, ICU, Wine Mono, Wine Gecko); `oobe.exe /background`
   downloads the others (VC++, WebView2, Chrome, Firefox) after the first sign-in. Steam stays optional.
 
 ## Build

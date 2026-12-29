@@ -1734,6 +1734,24 @@ IntMoveImeWindowsToEnd(PWINDOWLIST pwl)
     }
 }
 
+/* The compositor's output window covers the whole screen. Windows has no such window, and a program that looks
+ * for what lies on top would take it for one that hides everything else. */
+static VOID FASTCALL
+IntRemoveCompositorWindows(PWINDOWLIST pwl)
+{
+    HWND *phwnd, *phwndKept = pwl->ahwnd;
+
+    if (IntCompositionIsAttachedProcess())
+        return;
+    for (phwnd = pwl->ahwnd; phwnd < pwl->phwndLast; ++phwnd)
+    {
+        if (!IntCompositionOwnsWindow(ValidateHwndNoErr(*phwnd)))
+            *phwndKept++ = *phwnd;
+    }
+    pwl->phwndLast = phwndKept;
+    *phwndKept = HWND_TERMINATOR;
+}
+
 /* FUNCTIONS *****************************************************************/
 
 /*
@@ -1901,6 +1919,7 @@ NtUserBuildHwndList(
       }
    }
 
+   IntRemoveCompositorWindows(pwl);
    IntMoveImeWindowsToEnd(pwl);
    if (pwlMessage)
       IntMoveImeWindowsToEnd(pwlMessage);

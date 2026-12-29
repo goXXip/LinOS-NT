@@ -55,7 +55,8 @@ typedef struct tagNOTIFY_CONTEXT
 #define QUERY_RESULT_ERROR    3
 #define QUERY_RESULT_FORCE    4
 
-#define BLOCK_SCREEN_TIMEOUT    60000
+#define BLOCK_SCREEN_TIMEOUT        60000
+#define BLOCK_SCREEN_HIDDEN_TIMEOUT 15000
 #define BLOCK_SCREEN_MAX_APPS   16
 
 typedef struct tagBLOCK_SCREEN_APP
@@ -72,6 +73,7 @@ typedef struct tagBLOCK_SCREEN
     DWORD Result;
     HFONT TitleFont;
     HFONT TextFont;
+    WCHAR ProcessName[64];
     ULONG AppCount;
     BLOCK_SCREEN_APP Apps[BLOCK_SCREEN_MAX_APPS];
 } BLOCK_SCREEN, *PBLOCK_SCREEN;
@@ -322,6 +324,9 @@ BlockScreenPaint(HWND Wnd, PBLOCK_SCREEN Screen)
                    BlockScreenScale(Wnd, 32), BlockScreenScale(Wnd, 32), 0, NULL, DI_NORMAL);
         if (!InternalGetWindowText(Screen->Apps[Index].Wnd, Text, ARRAYSIZE(Text)))
             Text[0] = UNICODE_NULL;
+        /* The window that refuses may be a hidden one without a title */
+        if (!Text[0] && Screen->Apps[Index].Wnd == Screen->BlockingWnd)
+            RtlStringCchCopyW(Text, ARRAYSIZE(Text), Screen->ProcessName);
         SetTextColor(hdc, RGB(255, 255, 255));
         SetRect(&Rect, Left + BlockScreenScale(Wnd, 62), Item, Client.right, Item + BlockScreenScale(Wnd, 20));
         DrawTextW(hdc, Text, -1, &Rect, DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
@@ -354,7 +359,7 @@ BlockScreenCreateButton(HWND Wnd, PBLOCK_SCREEN Screen, UINT Id, UINT StringId, 
         GetTextExtentPoint32W(hdc, Text, (INT)wcslen(Text), &Size);
         ReleaseDC(Wnd, hdc);
     }
-    Width = max(Size.cx + BlockScreenScale(Wnd, 8), BlockScreenScale(Wnd, 120));
+    Width = max(Size.cx + BlockScreenScale(Wnd, 24), BlockScreenScale(Wnd, 120));
     Button = CreateWindowExW(0, L"BUTTON", Text, WS_CHILD | WS_VISIBLE | WS_TABSTOP | Style,
                              x, 0, Width, BlockScreenScale(Wnd, 34), Wnd, (HMENU)UlongToHandle(Id),
                              UserServerDllInstance, NULL);
@@ -498,12 +503,54 @@ BlockScreenThreadProc(LPVOID Parameter)
     }
 }
 
+typedef struct tagPROCESS_WINDOW_SEARCH
+{
+    DWORD ProcessId;
+    BOOL Found;
+} PROCESS_WINDOW_SEARCH, *PPROCESS_WINDOW_SEARCH;
+
+static BOOL CALLBACK
+FindVisibleProcessWindow(HWND Wnd, LPARAM lParam)
+{
+    PPROCESS_WINDOW_SEARCH Search = (PPROCESS_WINDOW_SEARCH)lParam;
+    DWORD ProcessId = 0;
+
+    GetWindowThreadProcessId(Wnd, &ProcessId);
+    if (ProcessId != Search->ProcessId || !IsWindowVisible(Wnd))
+        return TRUE;
+    Search->Found = TRUE;
+    return FALSE;
+}
+
+static BOOL
+ProcessHasVisibleWindow(PCSR_PROCESS CsrProcess)
+{
+    PROCESS_WINDOW_SEARCH Search = { HandleToUlong(CsrProcess->ClientId.UniqueProcess), FALSE };
+
+    EnumWindows(FindVisibleProcessWindow, (LPARAM)&Search);
+    return Search.Found;
+}
+
+static VOID
+GetBlockingProcessName(PCSR_PROCESS CsrProcess, PWSTR Name, ULONG Count)
+{
+    WCHAR Path[MAX_PATH];
+    PWSTR File;
+
+    Name[0] = UNICODE_NULL;
+    if (!GetProcessImageFileNameW(CsrProcess->ProcessHandle, Path, ARRAYSIZE(Path)))
+        return;
+    File = wcsrchr(Path, L'\\');
+    RtlStringCchCopyW(Name, Count, File ? File + 1 : Path);
+}
+
 static DWORD
 AskUserAboutBlockingApp(PCSR_PROCESS CsrProcess, PNOTIFY_CONTEXT Context)
 {
     BLOCK_SCREEN Screen;
     HANDLE Handles[3];
-    DWORD Count, Wait, Start, Passed, Reply, Result = QUERY_RESULT_ABORT;
+    DWORD Count, Wait, Start, Passed, Timeout, Reply, Result = QUERY_RESULT_ABORT;
+    BOOL HasWindow;
 
     ASSERT(Context->BlockingWnd != NULL);
 
@@ -516,6 +563,7 @@ AskUserAboutBlockingApp(PCSR_PROCESS CsrProcess, PNOTIFY_CONTEXT Context)
 
     RtlZeroMemory(&Screen, sizeof(Screen));
     Screen.BlockingWnd = Context->BlockingWnd;
+    GetBlockingProcessName(CsrProcess, Screen.ProcessName, ARRAYSIZE(Screen.ProcessName));
     if (BlockScreenFlags & EWX_REBOOT)
         Screen.StringBase = IDS_BLOCK_RESTART_TITLE_ONE;
     else if (BlockScreenFlags & EWX_SHUTDOWN)
@@ -535,12 +583,23 @@ AskUserAboutBlockingApp(PCSR_PROCESS CsrProcess, PNOTIFY_CONTEXT Context)
     Handles[2] = Context->PendingReply;
     Count = Context->PendingReply ? 3 : 2;
 
+    /*
+     * A program without a window has nothing the user could go back to and save, and a hung one will not save
+     * anything: the shutdown goes on without them. For the others the screen stays until the user decides;
+     * giving up on its own would leave a computer the user has asked to restart running without a word.
+     */
+    HasWindow = ProcessHasVisibleWindow(CsrProcess);
+    Timeout = HasWindow ? BLOCK_SCREEN_TIMEOUT : BLOCK_SCREEN_HIDDEN_TIMEOUT;
     Start = GetTickCount();
     for (;;)
     {
         Passed = GetTickCount() - Start;
-        Wait = Passed < BLOCK_SCREEN_TIMEOUT ? WaitForMultipleObjects(Count, Handles, FALSE, BLOCK_SCREEN_TIMEOUT - Passed)
-                                             : WAIT_TIMEOUT;
+        Wait = WaitForMultipleObjects(Count, Handles, FALSE, Passed < Timeout ? Timeout - Passed : 0);
+        if (Wait == WAIT_TIMEOUT && HasWindow && !IsHungAppWindow(Context->BlockingWnd))
+        {
+            Start = GetTickCount();
+            continue;
+        }
         if (Wait != WAIT_OBJECT_0 + 2)
             break;
         if (!GetExitCodeThread(Handles[2], &Reply))
@@ -560,11 +619,10 @@ AskUserAboutBlockingApp(PCSR_PROCESS CsrProcess, PNOTIFY_CONTEXT Context)
     CloseHandle(Screen.CloseEvent);
     ASSERT(Screen.TitleFont == NULL && Screen.TextFont == NULL);
 
-    if (Wait == WAIT_OBJECT_0 + 1 || Wait == WAIT_OBJECT_0 + 2)
+    if (Wait == WAIT_OBJECT_0 + 1 || Wait == WAIT_OBJECT_0 + 2 || Wait == WAIT_TIMEOUT)
         Result = QUERY_RESULT_CONTINUE;
     else if (Wait == WAIT_OBJECT_0 && Screen.Result == QUERY_RESULT_FORCE)
         Result = QUERY_RESULT_CONTINUE;
-    /* TODO: Windows 11 locks the workstation when the screen times out */
 
 Done:
     if (Context->PendingReply)
@@ -612,7 +670,9 @@ ThreadShutdownNotify(IN PCSR_THREAD CsrThread,
     Context->wParam = Flags2 | ((Flags & EWX_CALLER_WINLOGON_LOGOFF) ? ENDSESSION_LOGOFF : 0);
     Context->lParam = 0;
 
-    Context->StartTime = 0;
+    /* All threads of a process share the time it gets to end its session */
+    if (Flags2 & MCS_QUERYENDSESSION)
+        Context->StartTime = 0;
     Context->ForceIfHung = !!(Flags & EWX_FORCEIFHUNG);
     Context->ShowUI = !IsConsoleMode() && (Flags2 & MCS_QUERYENDSESSION) && !Context->ForceIfHung;
 
@@ -736,6 +796,7 @@ NotifyUserProcessForShutdown(PCSR_PROCESS CsrProcess,
     /* Now send the ENDSESSION messages to the threads */
     MY_DPRINT2("Now sending the ENDSESSION messages...\n");
 
+    Context.StartTime = 0;
     for (Index = 0; Index < ThreadCount; ++Index)
     {
         Thread = Threads[Index];

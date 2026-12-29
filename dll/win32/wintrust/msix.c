@@ -198,19 +198,24 @@ static BYTE *msix_unpack(const struct msix_layout *zip, const struct msix_entry 
     return NULL;
 }
 
-BOOL msix_signature(const BYTE *view, ULONGLONG size, const BYTE **message, DWORD *message_size)
+/* The PKCS #7 message, for the caller to free; a bundle may hold its signature compressed */
+BYTE *msix_signature(const BYTE *view, ULONGLONG size, DWORD *message_size)
 {
     struct msix_layout zip;
     struct msix_entry entry;
-    const BYTE *data;
+    BYTE *data;
     BOOL present;
 
-    if (!msix_open(view, size, &zip) || !msix_find(&zip, "AppxSignature.p7x", &entry, &present) || !present) return FALSE;
-    if (entry.method || entry.size != entry.packed || entry.size <= 4 || entry.size > MSIX_MAX_PART) return FALSE;
-    if (!(data = msix_data(&zip, &entry)) || memcmp(data, "PKCX", 4)) return FALSE;
-    *message = data + 4;
+    if (!msix_open(view, size, &zip) || !msix_find(&zip, "AppxSignature.p7x", &entry, &present) || !present) return NULL;
+    if (entry.size <= 4 || !(data = msix_unpack(&zip, &entry))) return NULL;
+    if (memcmp(data, "PKCX", 4))
+    {
+        free(data);
+        return NULL;
+    }
     *message_size = (DWORD)entry.size - 4;
-    return TRUE;
+    memmove(data, data + 4, *message_size);
+    return data;
 }
 
 static BOOL msix_check_part(const struct msix_layout *zip, const char *name, const BYTE *expected, MSIX_HASH hash, void *context)
@@ -347,7 +352,8 @@ static const BYTE *msix_map(SIP_SUBJECTINFO *info, ULONGLONG *size)
 
 BOOL msix_get_signed_message(SIP_SUBJECTINFO *info, DWORD *encoding, DWORD index, DWORD *size, BYTE *data)
 {
-    const BYTE *view, *message;
+    const BYTE *view;
+    BYTE *message;
     ULONGLONG view_size;
     DWORD message_size;
     BOOL ret = FALSE;
@@ -358,7 +364,7 @@ BOOL msix_get_signed_message(SIP_SUBJECTINFO *info, DWORD *encoding, DWORD index
         return FALSE;
     }
     if (!(view = msix_map(info, &view_size))) return FALSE;
-    if (!msix_signature(view, view_size, &message, &message_size))
+    if (!(message = msix_signature(view, view_size, &message_size)))
         SetLastError(TRUST_E_NOSIGNATURE);
     else if (data && *size < message_size)
     {
@@ -372,6 +378,7 @@ BOOL msix_get_signed_message(SIP_SUBJECTINFO *info, DWORD *encoding, DWORD index
         if (encoding) *encoding = X509_ASN_ENCODING | PKCS_7_ASN_ENCODING;
         ret = TRUE;
     }
+    free(message);
     UnmapViewOfFile(view);
     return ret;
 }

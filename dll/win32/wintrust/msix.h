@@ -15,7 +15,7 @@ struct msix_chunk
 /* SHA-256 over the chunks, one after the other */
 typedef BOOL (*MSIX_HASH)(void *context, const struct msix_chunk *chunks, DWORD count, BYTE digest[32]);
 
-BOOL msix_signature(const BYTE *view, ULONGLONG size, const BYTE **message, DWORD *message_size);
+BYTE *msix_signature(const BYTE *view, ULONGLONG size, DWORD *message_size);
 BOOL msix_verify(const BYTE *view, ULONGLONG size, const BYTE *digest, DWORD digest_size, MSIX_HASH hash, void *context);
 
 #ifndef MSIX_HOST_TEST

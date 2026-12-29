@@ -1,0 +1,29 @@
+/*
+ * PROJECT:     LinOS NT App Package Installer
+ * LICENSE:     GPL-3.0-or-later (https://spdx.org/licenses/GPL-3.0-or-later)
+ * PURPOSE:     Resources
+ * COPYRIGHT:   Copyright 2026 LinOS NT contributors
+ */
+
+#define REACTOS_STR_FILE_DESCRIPTION   "LinOS App Package Installer"
+#define REACTOS_STR_INTERNAL_NAME      "lntmsix"
+#define REACTOS_STR_ORIGINAL_FILENAME  "lntmsix.exe"
+#include <libernt/version.rc>
+
+#include <windef.h>
+#include <winuser.h>
+#include "resource.h"
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+IDI_LNTMSIX ICON "../cmdutils/lntget/res/lntget.ico"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "lntmsix.exe.manifest"
+
+#pragma code_page(65001)
+
+#ifdef LANGUAGE_EN_US
+    #include "lang/en-US.rc"
+#endif
+#ifdef LANGUAGE_TR_TR
+    #include "lang/tr-TR.rc"
+#endif

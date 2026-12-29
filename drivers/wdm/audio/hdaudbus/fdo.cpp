@@ -1312,39 +1312,8 @@ Fdo_EvtDeviceSelfManagedIoInit(
 #endif
 
     fdoCtx->dspInterruptCallback = NULL;
-    if (fdoCtx->m_BAR4.Base.Base && fdoCtx->subClass == PCI_SUBCLASS_MM_AUDIO_DEV) { //Populate ADSP if present
-        PDO_IDENTIFICATION_DESCRIPTION description;
-        //
-        // Initialize the description with the information about the detected codec.
-        //
-        WDF_CHILD_IDENTIFICATION_DESCRIPTION_HEADER_INIT(
-            &description.Header,
-            sizeof(description)
-        );
-
-        description.FdoContext = fdoCtx;
-
-        description.CodecIds.CtlrDevId = fdoCtx->devId;
-        description.CodecIds.CtlrVenId = fdoCtx->venId;
-
-        description.CodecIds.CodecAddress = 0x10000000;
-        description.CodecIds.IsDSP = TRUE;
-
-        //
-        // Call the framework to add this child to the childlist. This call
-        // will internaly call our DescriptionCompare callback to check
-        // whether this device is a new device or existing device. If
-        // it's a new device, the framework will call DescriptionDuplicate to create
-        // a copy of this description in nonpaged pool.
-        // The actual creation of the child device will happen when the framework
-        // receives QUERY_DEVICE_RELATION request from the PNP manager in
-        // response to InvalidateDeviceRelations call made as part of adding
-        // a new child.
-        //
-        status = WdfChildListAddOrUpdateChildDescriptionAsPresent(
-            WdfFdoGetDefaultChildList(Device), &description.Header,
-            NULL); // AddressDescription
-    }
+    /* The audio DSP is not reported as a child: the codecs work without it, no driver for it exists here, and
+       it would only stay in the Device Manager as a device without a driver */
 
     WdfChildListEndScan(WdfFdoGetDefaultChildList(Device));
 

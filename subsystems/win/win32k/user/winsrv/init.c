@@ -19,7 +19,7 @@
 #define DEFAULT_AUTO_END_TASKS              FALSE
 #define DEFAULT_HUNG_APP_TIMEOUT            5000
 #define DEFAULT_WAIT_TO_KILL_APP_TIMEOUT    20000
-#define DEFAULT_PROCESS_TERMINATE_TIMEOUT   90000
+#define DEFAULT_PROCESS_TERMINATE_TIMEOUT   10000
 
 SHUTDOWN_SETTINGS ShutdownSettings =
 {
@@ -151,8 +151,6 @@ GetTimeouts(IN PSHUTDOWN_SETTINGS ShutdownSettings)
          * See ftp://ftp.microsoft.com/MISC1/BUSSYS/WINNT/KB/Q234/6/06.TXT
          * and https://web.archive.org/web/20050216235758/http://support.microsoft.com/kb/234606/EN-US/
          * for more details.
-         *
-         * NOTE: Unused at the moment...
          */
         ShutdownSettings->ProcessTerminateTimeout = GetRegIntFromID(KeyHandle,
                                                                    L"ProcessTerminateTimeout",
