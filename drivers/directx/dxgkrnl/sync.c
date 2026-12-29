@@ -30,7 +30,25 @@ typedef struct _DXGKRNL_CPU_WAIT_REQUEST
     ULONG ObjectCount;
     PDXGKRNL_SYNC_OBJECT Objects[D3DDDI_MAX_OBJECT_WAITED_ON];
     DXGK_SYNC_WAIT_CORE_TARGET Targets[D3DDDI_MAX_OBJECT_WAITED_ON];
+    LIST_ENTRY PendingEntry;
+    ULONGLONG StartTime;
+    ULONGLONG LastLook;
+    BOOLEAN Reported;
 } DXGKRNL_CPU_WAIT_REQUEST, *PDXGKRNL_CPU_WAIT_REQUEST;
+
+#define DXGK_SYNC_RECHECK_BATCH 32
+#define DXGK_SYNC_RECHECK_AGE (10ULL * 10000)
+#define DXGK_SYNC_RECHECK_BUSY (10ULL * 10000)
+#define DXGK_SYNC_RECHECK_QUIET (500ULL * 10000)
+#define DXGK_SYNC_RECHECK_LINGER (1000ULL * 10000)
+#define DXGK_SYNC_REPORT_AGE (5000ULL * 10000)
+#define DXGK_SYNC_RECHECK_MAX_REPORTS 100
+
+static KSPIN_LOCK DxgkSyncPendingWaitLock;
+static LIST_ENTRY DxgkSyncPendingWaitList;
+static volatile LONG DxgkSyncRecheckReports;
+static volatile LONG DxgkSyncMissedFences;
+static volatile LONG64 DxgkSyncLastPendingWait;
 
 typedef struct _DXGKRNL_SYNC_PUBLISH_ADMISSION
 {
@@ -170,6 +188,8 @@ DxgkpSyncShareInitialize(VOID)
         ExInitializeFastMutex(&DxgkSyncFenceStorageLock);
         InitializeListHead(&DxgkSyncShareListHead);
         InitializeListHead(&DxgkSyncPeriodicListHead);
+        KeInitializeSpinLock(&DxgkSyncPendingWaitLock);
+        InitializeListHead(&DxgkSyncPendingWaitList);
 #if (REACTOS_WDDM_TARGET_LEVEL >= 2200)
         KeInitializeSpinLock(&DxgkSyncMonitoredLock);
         InitializeListHead(&DxgkSyncMonitoredListHead);
@@ -1721,6 +1741,36 @@ DxgkpCpuWaitRequestDereference(
     ExFreePoolWithTag(Request, TAG_DXGK_SYNC);
 }
 
+/* Pending waits only: the device of a listed request cannot go away, because its teardown completes the request first */
+static VOID
+DxgkpCpuWaitLink(
+    _Inout_ PDXGKRNL_CPU_WAIT_REQUEST Request)
+{
+    KIRQL OldIrql;
+
+    DxgkpSyncShareInitialize();
+    Request->StartTime = KeQueryInterruptTime();
+    InterlockedExchange64(&DxgkSyncLastPendingWait, (LONG64)Request->StartTime);
+    KeAcquireSpinLock(&DxgkSyncPendingWaitLock, &OldIrql);
+    InsertTailList(&DxgkSyncPendingWaitList, &Request->PendingEntry);
+    KeReleaseSpinLock(&DxgkSyncPendingWaitLock, OldIrql);
+}
+
+static VOID
+DxgkpCpuWaitUnlink(
+    _Inout_ PDXGKRNL_CPU_WAIT_REQUEST Request)
+{
+    KIRQL OldIrql;
+
+    KeAcquireSpinLock(&DxgkSyncPendingWaitLock, &OldIrql);
+    if (DxgkpIsListEntryLinked(&Request->PendingEntry))
+    {
+        RemoveEntryList(&Request->PendingEntry);
+        InitializeListHead(&Request->PendingEntry);
+    }
+    KeReleaseSpinLock(&DxgkSyncPendingWaitLock, OldIrql);
+}
+
 static VOID
 NTAPI
 DxgkpCpuWaitCleanupWorker(
@@ -1748,6 +1798,7 @@ DxgkpCpuWaitComplete(
     ASSERT(PreviousCleanupQueued == 0);
     if (PreviousCleanupQueued != 0)
         return;
+    DxgkpCpuWaitUnlink(Request);
     KeSetEvent(Request->CompletionEvent, IO_NO_INCREMENT, FALSE);
     ExQueueWorkItem(&Request->CleanupWorkItem, DelayedWorkQueue);
 }
@@ -3987,6 +4038,7 @@ DxgkSyncObjectCpuWaitBatch(
     RtlZeroMemory(Request, sizeof(*Request));
     Request->ReferenceCount = 1;
     Request->Device = Device;
+    InitializeListHead(&Request->PendingEntry);
     /*
      * The event is taken first so a refused batch can still signal it: Windows
      * 11 wakes the caller's event even when it rejects the wait request, and an
@@ -4034,9 +4086,11 @@ DxgkSyncObjectCpuWaitBatch(
     ExInitializeWorkItem(&Request->CleanupWorkItem, DxgkpCpuWaitCleanupWorker, Request);
     DxgkSyncWaitCoreInitializeRequest(&Request->CoreRequest, Request->Targets, ObjectCount, WaitAny, DxgkpCpuWaitAdmission, DxgkpCpuWaitComplete, Request);
     InterlockedIncrement(&Request->ReferenceCount);
+    DxgkpCpuWaitLink(Request);
     Status = DxgkSyncWaitCoreRegister(&Device->SyncWaitRegistry, &Request->CoreRequest);
     if (!NT_SUCCESS(Status))
     {
+        DxgkpCpuWaitUnlink(Request);
         if (Request->EventObjectReferenced)
             KeSetEvent(Request->CompletionEvent, IO_NO_INCREMENT, FALSE);
         DxgkpCpuWaitRequestDereference(Request);
@@ -4082,6 +4136,121 @@ DxgkSyncObjectCpuWaitBatch(
         Status = Request->CoreRequest.CompletionStatus;
     DxgkpCpuWaitRequestDereference(Request);
     return Status;
+}
+
+/*
+ * Looks again at the waits of an adapter that have been pending for a while: a fence value the engine wrote
+ * without a notification, or a context stream nobody woke, would otherwise hold its program forever.
+ * Answers how long the caller may leave the next look: a program that waits for every frame notices a late one.
+ */
+ULONGLONG
+DxgkSyncRecheckPendingWaits(
+    _In_ PDXGKRNL_ADAPTER Adapter)
+{
+    PDXGKRNL_CPU_WAIT_REQUEST Pending[DXGK_SYNC_RECHECK_BATCH];
+    PDXGKRNL_DEVICE Devices[DXGK_SYNC_RECHECK_BATCH];
+    ULONGLONG Now = KeQueryInterruptTime();
+    PLIST_ENTRY Entry;
+    KIRQL OldIrql;
+    BOOLEAN Logged = FALSE;
+    ULONG Count = 0;
+    ULONG Index;
+    ULONG Node;
+
+    PAGED_CODE();
+    if (Adapter == NULL || InterlockedCompareExchange(&DxgkSyncShareInitialized, 2, 2) != 2)
+        return DXGK_SYNC_RECHECK_QUIET;
+
+    KeAcquireSpinLock(&DxgkSyncPendingWaitLock, &OldIrql);
+    for (Entry = DxgkSyncPendingWaitList.Flink;
+         Entry != &DxgkSyncPendingWaitList && Count < DXGK_SYNC_RECHECK_BATCH;
+         Entry = Entry->Flink)
+    {
+        PDXGKRNL_CPU_WAIT_REQUEST Request = CONTAINING_RECORD(Entry, DXGKRNL_CPU_WAIT_REQUEST, PendingEntry);
+
+        /* The oldest come first */
+        if (Now < Request->StartTime + DXGK_SYNC_RECHECK_AGE)
+            break;
+        /* A wait this old is an idle program's; it is looked at twice a second */
+        if (Now >= Request->StartTime + DXGK_SYNC_RECHECK_LINGER &&
+            Now < Request->LastLook + DXGK_SYNC_RECHECK_QUIET)
+        {
+            continue;
+        }
+        if (Request->Device->Adapter != Adapter || !DxgkReferenceDevice(Request->Device))
+            continue;
+        InterlockedIncrement(&Request->ReferenceCount);
+        Request->LastLook = Now;
+        Pending[Count] = Request;
+        Devices[Count] = Request->Device;
+        Count++;
+    }
+    KeReleaseSpinLock(&DxgkSyncPendingWaitLock, OldIrql);
+
+    for (Index = 0; Index < Count; ++Index)
+    {
+        PDXGKRNL_CPU_WAIT_REQUEST Request = Pending[Index];
+        BOOLEAN Reached, Woken;
+        ULONG Object;
+
+        Reached = InterlockedCompareExchange(&Request->CleanupQueued, 0, 0) == 0 &&
+                  *(volatile UINT64 *)Request->Objects[0]->MonitoredValueKernelVa >= Request->Targets[0].TargetValue;
+        for (Object = 0; Object < Request->ObjectCount; ++Object)
+            DxgkpSyncRefreshFromPage(Request->Objects[Object]);
+        DxgkSyncWaitCoreReevaluate(&Devices[Index]->SyncWaitRegistry);
+        DxgkContextOrderQueueDeviceWake(Devices[Index]);
+        Woken = Reached && InterlockedCompareExchange(&Request->CleanupQueued, 0, 0) != 0;
+        if (Woken)
+        {
+            LONG Missed = InterlockedIncrement(&DxgkSyncMissedFences);
+
+            /* A few of these are notifications on their way; many of them are not */
+            if ((Missed & (Missed - 1)) == 0)
+            {
+                DPRINT1("Fence notification %ld came late: process %Iu waited %I64u ms for value %I64u\n",
+                        Missed,
+                        (ULONG_PTR)PsGetProcessId(Devices[Index]->ProcessRecord->Process),
+                        (Now - Request->StartTime) / 10000,
+                        Request->Targets[0].TargetValue);
+            }
+        }
+
+        if (Woken || Request->Reported || Now < Request->StartTime + DXGK_SYNC_REPORT_AGE)
+        {
+            DxgkpCpuWaitRequestDereference(Request);
+            DxgkDereferenceDevice(Devices[Index]);
+            continue;
+        }
+
+        /* One line a pass says enough about a program with many waits */
+        Request->Reported = TRUE;
+        if (!Logged && InterlockedIncrement(&DxgkSyncRecheckReports) <= DXGK_SYNC_RECHECK_MAX_REPORTS)
+        {
+            Logged = TRUE;
+            DPRINT1("Process %Iu still waits after %I64u ms: fence %p wants %I64u, value %I64u, page %I64u, queued %I64u\n",
+                    (ULONG_PTR)PsGetProcessId(Devices[Index]->ProcessRecord->Process),
+                    (Now - Request->StartTime) / 10000,
+                    Request->Objects[0],
+                    Request->Targets[0].TargetValue,
+                    (UINT64)InterlockedCompareExchange64(&Request->Objects[0]->FenceValue, 0, 0),
+                    *(volatile UINT64 *)Request->Objects[0]->MonitoredValueKernelVa,
+                    (UINT64)InterlockedCompareExchange64(&Request->Objects[0]->FenceQueuedValue, 0, 0));
+            for (Node = 0; Node < min(Adapter->NodeCount, DXGK_MAX_TRACKED_NODES); ++Node)
+            {
+                if (Adapter->NodeLastSubmittedFenceId[Node] != Adapter->NodeLastCompletedFenceId[Node])
+                {
+                    DPRINT1("  node %lu: submitted %lu, completed %lu\n",
+                            Node, Adapter->NodeLastSubmittedFenceId[Node], Adapter->NodeLastCompletedFenceId[Node]);
+                }
+            }
+        }
+        DxgkpCpuWaitRequestDereference(Request);
+        DxgkDereferenceDevice(Devices[Index]);
+    }
+
+    return Now < (ULONGLONG)InterlockedCompareExchange64(&DxgkSyncLastPendingWait, 0, 0) + DXGK_SYNC_RECHECK_LINGER
+               ? DXGK_SYNC_RECHECK_BUSY
+               : DXGK_SYNC_RECHECK_QUIET;
 }
 
 NTSTATUS

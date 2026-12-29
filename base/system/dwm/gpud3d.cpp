@@ -650,7 +650,8 @@ WaitCompletionFence(DWM_GPU_WAIT_TIMING *Timing, BOOL *Complete)
     while (State.CompletionFence->GetCompletedValue() < Value)
     {
         ULONGLONG Tick = Timing ? DptNow() : 0;
-        DWORD Wait = WaitForSingleObject(State.FenceEvent, 1000);
+        /* The value is what counts: a notification that went missing must not hold the whole screen for a second */
+        DWORD Wait = WaitForSingleObject(State.FenceEvent, 20);
         if (Timing)
         {
             ULONGLONG Elapsed = DptNow() - Tick;

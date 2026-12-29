@@ -787,7 +787,8 @@ KiParkingDpcRoutine(
         {
             KiParkingTimerMode = KiParkingTimerIdle;
             /* TODO: leave out the load of EcoQoS threads, which never run on the performance processors */
-            if ((BusiestCore >= KI_PARKING_CORE_UNPARK_PERCENT) ||
+            if (PopOnExternalPower() ||
+                (BusiestCore >= KI_PARKING_CORE_UNPARK_PERCENT) ||
                 (EfficientBusy * 100 >= EfficientCapacity * KI_PARKING_UNPARK_PERCENT))
             {
                 DPRINT1("Unparking %lu performance processors: efficiency processors are %lu%% busy, the busiest one %lu%%\n",
@@ -806,7 +807,10 @@ KiParkingDpcRoutine(
         }
         else
         {
-            if ((BusiestCore < KI_PARKING_CORE_PARK_PERCENT) &&
+            /* It takes up to a quarter of a second to get the performance processors back, which a game that
+             * waits for the display between two frames shows as a stutter. Only a battery is worth that. */
+            if (!PopOnExternalPower() &&
+                (BusiestCore < KI_PARKING_CORE_PARK_PERCENT) &&
                 ((EfficientBusy + KI_PARKING_PERFORMANCE_SCALE * PerformanceBusy) * 100 <=
                  EfficientCapacity * KI_PARKING_PARK_PERCENT))
             {

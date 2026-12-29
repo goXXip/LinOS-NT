@@ -733,17 +733,27 @@ DxgkpContextOrderSchedulerThread(
     _In_ PVOID Parameter)
 {
     PVIDSCH_CONTEXT Scheduler = Parameter;
+    ULONGLONG LastRecheck = KeQueryInterruptTime();
+    ULONGLONG Interval = 500 * 10000ULL;
 
     KeSetPriorityThread(KeGetCurrentThread(), LOW_REALTIME_PRIORITY);
     for (;;)
     {
         BOOLEAN Stop;
 
+        LARGE_INTEGER Timeout;
+
+        Timeout.QuadPart = -(LONGLONG)Interval;
         (VOID)KeWaitForSingleObject(&Scheduler->ContextOrderReadyEvent,
                                     Executive,
                                     KernelMode,
                                     FALSE,
-                                    NULL);
+                                    &Timeout);
+        if (KeQueryInterruptTime() >= LastRecheck + Interval)
+        {
+            Interval = DxgkSyncRecheckPendingWaits(Scheduler->Adapter);
+            LastRecheck = KeQueryInterruptTime();
+        }
         for (;;)
         {
             PDXGKRNL_CONTEXT Context = NULL;

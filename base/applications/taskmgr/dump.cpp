@@ -63,7 +63,14 @@ static void WriteStack(HANDLE file, HANDLE process, HANDLE thread)
     context.ContextFlags = CONTEXT_FULL;
     if (SuspendThread(thread) == (DWORD)-1)
     {
-        Line(file, "    (cannot be stopped, error %lu)\r\n", GetLastError());
+        DWORD error = GetLastError();
+        DWORD code;
+
+        /* A thread that ended keeps its entry as long as somebody holds a handle to it */
+        if (GetExitCodeThread(thread, &code) && code != STILL_ACTIVE)
+            Line(file, "    (ended, exit code 0x%lx)\r\n", code);
+        else
+            Line(file, "    (cannot be stopped, error %lu)\r\n", error);
         return;
     }
     if (GetThreadContext(thread, &context))

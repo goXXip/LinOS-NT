@@ -4173,6 +4173,10 @@ DxgkSyncObjectDuplicateTrackedSignal(
     _In_ PDXGKRNL_DEVICE Device,
     _Outptr_ PVOID *DuplicateReference);
 
+ULONGLONG
+DxgkSyncRecheckPendingWaits(
+    _In_ PDXGKRNL_ADAPTER Adapter);
+
 _IRQL_requires_max_(DISPATCH_LEVEL)
 NTSTATUS
 DxgkSyncNotifyMonitoredFence(

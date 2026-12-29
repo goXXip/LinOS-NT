@@ -2827,23 +2827,32 @@ static BOOL shared_render_transport_software_gains(void *transport, float *gains
 #define BOOST_MAX_DB 12
 #define BOOST_READ_INTERVAL_MS 500
 
+static volatile LONG boost_level;
+
 /* The setting is one of the computer: the audio service plays for programs of every user */
+static DWORD WINAPI read_boost(void *context)
+{
+    DWORD value = 0, size = sizeof(value);
+
+    (void)context;
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\LinOS\\Audio", L"BoostDecibels", RRF_RT_REG_DWORD, NULL,
+                     &value, &size))
+        value = 0;
+    InterlockedExchange(&boost_level, (LONG)min(value, BOOST_MAX_DB));
+    return 0;
+}
+
+/* Runs between two periods of the device with the endpoint locked, so it never waits for the registry itself */
 static float shared_render_transport_boost(void *transport)
 {
-    static volatile LONG level;
     static volatile LONG next_read;
-    LONG due = next_read, now = (LONG)GetTickCount();
+    LONG due = next_read, now = (LONG)GetTickCount(), level = boost_level;
 
     (void)transport;
     if ((!due || now - due >= 0) &&
         InterlockedCompareExchange(&next_read, (now + BOOST_READ_INTERVAL_MS) | 1, due) == due)
     {
-        DWORD value = 0, size = sizeof(value);
-
-        if (RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\LinOS\\Audio", L"BoostDecibels", RRF_RT_REG_DWORD, NULL,
-                         &value, &size))
-            value = 0;
-        InterlockedExchange(&level, (LONG)min(value, BOOST_MAX_DB));
+        QueueUserWorkItem(read_boost, NULL, WT_EXECUTEDEFAULT);
     }
     return level ? (float)pow(10.0, level / 20.0) : 1.0f;
 }

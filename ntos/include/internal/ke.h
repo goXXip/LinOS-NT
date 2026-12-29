@@ -1046,6 +1046,11 @@ NTAPI
 KiSetPowerParkedProcessors(
     _In_reads_(KE_MAXIMUM_GROUPS) const KAFFINITY *ParkedSet);
 
+/* TRUE while the computer runs on external power */
+BOOLEAN
+NTAPI
+PopOnExternalPower(VOID);
+
 VOID
 FASTCALL
 KiHeteroPreferredProcessorSet(

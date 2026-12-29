@@ -104,6 +104,13 @@ PopSourceQuery(
     return Status;
 }
 
+BOOLEAN
+NTAPI
+PopOnExternalPower(VOID)
+{
+    return *(volatile ULONG *)&PopSourceCurrent == PoAc;
+}
+
 /* No system battery means the machine runs from the mains; one that reports AC power means the same */
 static
 VOID
