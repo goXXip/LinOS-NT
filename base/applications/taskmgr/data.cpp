@@ -3053,8 +3053,8 @@ static void ResolveExtra(ProcRow& p)
         StringCchCopyW(x->desc, _countof(x->desc), p.image);
 }
 
-/* company name of an exe (startup page) */
-BOOL GetFileCompany(const WCHAR* path, WCHAR* buf, int cch)
+/* CompanyName or FileDescription of an exe (startup page) */
+BOOL GetFileVersionString(const WCHAR* path, const WCHAR* string, WCHAR* buf, int cch)
 {
     buf[0] = 0;
     DWORD dummy;
@@ -3071,7 +3071,7 @@ BOOL GetFileCompany(const WCHAR* path, WCHAR* buf, int cch)
         WORD lang = 0x0409, cp = 0x04B0;
         if (lc && lcLen >= 4) { lang = lc->lang; cp = lc->cp; }
         WCHAR sub[64];
-        StringCchPrintfW(sub, _countof(sub), L"\\StringFileInfo\\%04x%04x\\CompanyName", lang, cp);
+        StringCchPrintfW(sub, _countof(sub), L"\\StringFileInfo\\%04x%04x\\%s", lang, cp, string);
         WCHAR* v = NULL; UINT vLen = 0;
         if (VerQueryValueW(blk, sub, (void**)&v, &vLen) && v && v[0])
         {
@@ -4121,7 +4121,16 @@ static void AddRunEntries(HKEY root, int source)
         WCHAR exe[MAX_PATH];
         ExtractExePath(data, exe, _countof(exe));
         if (exe[0])
-            GetFileCompany(exe, r->publisher, _countof(r->publisher));
+        {
+            GetFileVersionString(exe, L"CompanyName", r->publisher, _countof(r->publisher));
+            /* The value name is meant for the registry; a host program would not tell what it runs */
+            WCHAR descr[_countof(r->name)];
+            if (lstrcmpiW(PathFindFileNameW(exe), L"rundll32.exe") != 0 &&
+                GetFileVersionString(exe, L"FileDescription", descr, _countof(descr)))
+            {
+                StringCchCopyW(r->name, _countof(r->name), descr);
+            }
+        }
     }
     RegCloseKey(hk);
 }
@@ -4176,7 +4185,7 @@ static void AddFolderEntries(int csidl, int source)
             StringCchCopyW(target, _countof(target), r->command);
         }
         if (target[0])
-            GetFileCompany(target, r->publisher, _countof(r->publisher));
+            GetFileVersionString(target, L"CompanyName", r->publisher, _countof(r->publisher));
     } while (FindNextFileW(hf, &fd));
     FindClose(hf);
 }

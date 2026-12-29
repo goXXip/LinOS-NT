@@ -365,7 +365,8 @@ DwmBackdropRenderWindow(const DWM_WIN *Window, const RECTL *BlurRects,
                        !DwmGpuInternalShownBackdrop(Window->SurfaceId, &Shown))
                 : DwmGpuInternalCapturingSnapshot())
     {
-        if (Plan.Effect == DwmBackdropEffectBlurBehind)
+        /* The picture of an animated glass window stays clear: the live glass is drawn below it in every frame */
+        if (Plan.Effect == DwmBackdropEffectBlurBehind || (!Reading && DwmBackdropIsShellWindowGlass(Window)))
             return TRUE;
         SetBrushColor(Data.Brush, ResolveSolidFallbackColor(Window), 1.0f);
     }

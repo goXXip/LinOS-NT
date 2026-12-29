@@ -13004,6 +13004,7 @@ DxgkpDispatchKmtRequest(
     ULONG IoControlCode = Request->IoControlCode;
     ULONG Operation = 0;
     DXGKP_KMT_INFLIGHT *InFlight;
+    LONGLONG Start = DxgkFrameGapTime();
     NTSTATUS Status;
 #if DXGKRNL_ENABLE_KMT_IOCTL_DIAGNOSTICS
     ULONGLONG Start100ns = DxgkDiagNow100ns();
@@ -13023,6 +13024,7 @@ DxgkpDispatchKmtRequest(
         KeMemoryBarrier();
         InterlockedExchangePointer(&InFlight->Thread, NULL);
     }
+    DxgkFrameGapRequest(IoControlCode, Operation, Start);
 #if DXGKRNL_ENABLE_KMT_IOCTL_DIAGNOSTICS
     DxgkAccountKmtIoctl(IoControlCode, DxgkDiagNow100ns() - Start100ns);
     DxgkRecordKmtIoctl(IoControlCode, Operation, Status);

@@ -1867,7 +1867,11 @@ DwmComposeLoop(HANDLE hStopEvent)
 
                         if (wins[i].AnimFlags != 0)
                         {
-                            if (!DwmComposeWindowShadow(g_W, g_H, &wins[i]) ||
+                            const BOOL Glass = DwmBackdropIsShellWindowGlass(&wins[i]);
+
+                            if ((Glass && !DwmGpuComposeCaptureBackdrop(&wins[i], blurRects, g_originX, g_originY, blurRadius)) ||
+                                !DwmComposeWindowShadow(g_W, g_H, &wins[i]) ||
+                                (Glass && !DwmGpuComposeBlurWindow(&wins[i], blurRects, g_originX, g_originY, blurRadius)) ||
                                 !DwmGpuComposeAnimatedWindow(&wins[i], gpix, g_originX, g_originY))
                             {
                                 gpuFrame = FALSE;

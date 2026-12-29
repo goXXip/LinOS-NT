@@ -58,6 +58,7 @@ list(APPEND SOURCE
     vidsch.c
     vidpn.c
     d3dkmt.c
+    framegap.c
     blocklist.c
     sharedpower.c
     sharedpower_core.c

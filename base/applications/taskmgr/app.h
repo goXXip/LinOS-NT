@@ -1034,4 +1034,4 @@ struct ProcTarget
 void Action_EndTask(HWND owner, ProcRow* p, BOOL confirm);
 void Action_ToggleEfficiency(HWND owner, ProcRow* p);
 void Action_CreateDump(HWND owner, ProcRow* p);
-BOOL GetFileCompany(const WCHAR* path, WCHAR* buf, int cch);
+BOOL GetFileVersionString(const WCHAR* path, const WCHAR* string, WCHAR* buf, int cch);

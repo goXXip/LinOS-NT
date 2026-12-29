@@ -14069,6 +14069,41 @@ DxgkpVidMmGetPlacementOrder(
     return Count;
 }
 
+/* Full segments, segments the allocation may not use and a refused reservation end the same way: tell which it was. */
+static VOID
+DxgkpVidMmReportUnplaced(
+    _In_ PDXGKRNL_ADAPTER Adapter,
+    _In_ PDXGKVMM_ALLOCATION Allocation,
+    _In_ ULONG SegmentIdCount,
+    _In_ NTSTATUS LastStatus)
+{
+    static volatile LONG Reports;
+    PDXGMMS2_VIDMM_INTERFACE_V1 VidMm = DxgkpVidMmOwner(Adapter);
+    PDXGKRNL_SEGMENT Segments = ADAPTER_SEGMENTS(Adapter);
+    ULONG Index;
+
+    DPRINT1("DxgkVidMmMakeResident: cannot make alloc %p resident\n", Allocation);
+    if (InterlockedIncrement(&Reports) > 12)
+        return;
+    DPRINT1("  adapter %p: size %I64u alignment %I64u, usable segments 0x%lx (%lu of %lu), swizzled %u linear %u memory only %u, "
+            "system memory %u, stale mappings %ld/%ld, last status 0x%08lx\n",
+            Adapter, (ULONGLONG)Allocation->Size, (ULONGLONG)Allocation->Alignment, (ULONG)Allocation->SupportedWriteSegmentSet,
+            SegmentIdCount, Adapter->SegmentCount, (UINT)Allocation->Swizzled, (UINT)Allocation->BackingLinear,
+            (UINT)Allocation->RequireMemorySegment, Allocation->SystemMemory != NULL,
+            ReadAcquire(&Adapter->StaleMappingRetries), ReadAcquire(&Adapter->StaleMappingsUntilReset), LastStatus);
+    for (Index = 0; Index < Adapter->SegmentCount; Index++)
+    {
+        DXGMMS2_VIDMM_SEGMENT_STATUS_V1 Space;
+
+        RtlZeroMemory(&Space, sizeof(Space));
+        if (VidMm != NULL)
+            (VOID)VidMm->QuerySegmentStatus(VidMm->VidMmHandle, Index, &Space);
+        DPRINT1("  segment %lu: size %I64u MB limit %I64u MB used %I64u MB in %lu placements, flags 0x%lx, aperture %u\n",
+                Segments[Index].SegmentId, Segments[Index].Size >> 20, Segments[Index].CommitLimit >> 20, Space.UsedSize >> 20,
+                Space.PlacementCount, (ULONG)Segments[Index].Flags.Value, VidMmSegmentIsAperture(&Segments[Index]));
+    }
+}
+
 static NTSTATUS
 DxgkpVidMmPlaceResidentOwned(
     _In_ PDXGKVMM_ALLOCATION Allocation,
@@ -14240,7 +14275,7 @@ DxgkpVidMmPlaceResidentOwned(
             Status = STATUS_DEVICE_BUSY;
             goto Cleanup;
         }
-        DPRINT1("DxgkVidMmMakeResident: cannot make alloc %p resident — all segments full\n", Allocation);
+        DxgkpVidMmReportUnplaced(Adapter, Allocation, SegmentIdCount, Status);
         Status = STATUS_NO_MEMORY;
         goto Cleanup;
     }
@@ -20056,6 +20091,10 @@ DxgkVidMmPublishSegments(
             Status = VidMm->ReserveFixedPlacement(VidMm->VidMmHandle, i, 0, &Info);
             Seg->NullPageCookie = NT_SUCCESS(Status) ? Info.OwnerCookie : 0;
         }
+        /* A miniport may offer different memory from one start to the next. */
+        DPRINT1("VidMm: adapter %p segment %lu: size %I64u MB limit %I64u MB base 0x%I64x cpu 0x%I64x flags 0x%lx, %I64u KB unusable\n",
+                Adapter, Seg->SegmentId, Seg->Size >> 20, Desc.CommitLimit >> 20, (ULONGLONG)Seg->BaseAddress.QuadPart,
+                (ULONGLONG)Seg->CpuTranslatedAddress.QuadPart, (ULONG)Seg->Flags.Value, Seg->InvalidBytes >> 10);
     }
     return STATUS_SUCCESS;
 }

@@ -570,6 +570,16 @@ typedef struct _D3DKMT_EVICT_LOCAL
 /* All D3DKMT dispatch prototypes are declared in dxgkrnl_private.h. */
 
 /* Called from display.c to forward D3DKMT IOCTLs received on \Device\Video0 */
+/* framegap.c */
+LONGLONG
+DxgkFrameGapTime(VOID);
+
+VOID
+DxgkFrameGapRequest(
+    _In_ ULONG Code,
+    _In_ ULONG Operation,
+    _In_ LONGLONG Start);
+
 NTSTATUS
 DxgkpDispatchBufferedIoctl(
     _In_ PIRP              Irp,

@@ -530,6 +530,7 @@ BuildDefaultApps(PageBuilder &page)
 struct StartupItem
 {
     std::wstring Name;
+    std::wstring Title;
     std::wstring Command;
     HKEY Root;
     bool Folder;
@@ -565,6 +566,52 @@ SetStartupApproved(HWND owner, const StartupItem &item, bool enabled)
         ShowError(owner, (DWORD)result);
 }
 
+/* The value name is meant for the registry: show what the program calls itself, or nothing when it does not tell */
+static std::wstring
+ProgramDescription(LPCWSTR command)
+{
+    WCHAR path[2048], block[64];
+    std::vector<BYTE> version;
+    std::wstring description;
+    LPWSTR end, value;
+    UINT length;
+    DWORD size, unused;
+    WORD *language;
+
+    size = ExpandEnvironmentStringsW(command, path, _countof(path));
+    if (size == 0 || size > _countof(path))
+        return description;
+    if (path[0] == L'"')
+    {
+        PathRemoveArgsW(path);
+        PathUnquoteSpacesW(path);
+    }
+    else
+    {
+        for (end = path; (end = wcschr(end, L' ')) != NULL; *end++ = L' ')
+        {
+            *end = UNICODE_NULL;
+            if (PathFileExistsW(path))
+                break;
+        }
+    }
+    /* A host program would not tell what it runs */
+    if (!lstrcmpiW(PathFindFileNameW(path), L"rundll32.exe"))
+        return description;
+    size = GetFileVersionInfoSizeW(path, &unused);
+    if (size == 0)
+        return description;
+    version.resize(size);
+    if (!GetFileVersionInfoW(path, 0, size, version.data()) ||
+        !VerQueryValueW(version.data(), L"\\VarFileInfo\\Translation", (void **)&language, &length) ||
+        length < 2 * sizeof(WORD))
+        return description;
+    wsprintfW(block, L"\\StringFileInfo\\%04x%04x\\FileDescription", language[0], language[1]);
+    if (VerQueryValueW(version.data(), block, (void **)&value, &length) && length != 0)
+        description = value;
+    return description;
+}
+
 static void
 CollectRun(HKEY root, REGSAM view, std::vector<StartupItem> &items)
 {
@@ -584,6 +631,9 @@ CollectRun(HKEY root, REGSAM view, std::vector<StartupItem> &items)
             continue;
         command[min(size / sizeof(WCHAR), (DWORD)_countof(command) - 1)] = UNICODE_NULL;
         item.Name = name;
+        item.Title = ProgramDescription(command);
+        if (item.Title.empty())
+            item.Title = item.Name;
         item.Command = command;
         item.Root = root;
         item.Folder = false;
@@ -611,6 +661,7 @@ CollectFolder(int csidl, HKEY root, std::vector<StartupItem> &items)
         if (data.cFileName[0] == L'.' || (data.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_HIDDEN)))
             continue;
         item.Name = data.cFileName;
+        item.Title = PathFindFileNameW(data.cFileName);
         item.Command = std::wstring(folder) + L"\\" + data.cFileName;
         item.Root = root;
         item.Folder = true;
@@ -635,15 +686,14 @@ BuildStartup(PageBuilder &page)
     CollectFolder(CSIDL_STARTUP, HKEY_CURRENT_USER, items);
     CollectFolder(CSIDL_COMMON_STARTUP, HKEY_LOCAL_MACHINE, items);
     std::sort(items.begin(), items.end(), [](const StartupItem &a, const StartupItem &b)
-              { return lstrcmpiW(a.Name.c_str(), b.Name.c_str()) < 0; });
+              { return lstrcmpiW(a.Title.c_str(), b.Title.c_str()) < 0; });
     page.Group(Str(IDS_PAGE_STARTUP));
     if (items.empty())
         page.Text(Str(IDS_NO_STARTUP));
     for (size_t i = 0; i < items.size(); i++)
     {
         StartupItem item = items[i];
-        SettingRow &row = page.Toggle(item.Folder ? std::wstring(PathFindFileNameW(item.Name.c_str())) : item.Name,
-                                      item.Command, L"rocket_20_regular", item.Enabled,
+        SettingRow &row = page.Toggle(item.Title, item.Command, L"rocket_20_regular", item.Enabled,
                                       [host, item](int on) { SetStartupApproved(host->Window(), item, on != 0); });
         row.Enabled = item.Root == HKEY_CURRENT_USER || IsAdmin();
     }
