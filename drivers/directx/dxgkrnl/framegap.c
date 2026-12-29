@@ -404,7 +404,8 @@ DxgkpFrameWatchThread(
     {
         RtlZeroMemory(&Watch->Context, sizeof(Watch->Context));
         Watch->Context.ContextFlags = CONTEXT_CONTROL;
-        if (PsGetThreadProcess(Thread) == Watch->Process && NT_SUCCESS(PsGetContextThread(Thread, &Watch->Context, KernelMode)))
+        if (PsGetThreadProcess(Thread) == Watch->Process && 
+            NT_SUCCESS(PsGetContextThread(Thread, &Watch->Context, UserMode)) /* past the calls a driver made for it */)
         {
             KeStackAttachProcess((PRKPROCESS)Watch->Process, &Apc);
             _SEH2_TRY

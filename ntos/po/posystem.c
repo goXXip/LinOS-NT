@@ -1425,8 +1425,9 @@ PopReadBattery(
     return Read;
 }
 
+static
 VOID
-PopQueryBatteryState(
+PopReadBatteryState(
     _Inout_ PSYSTEM_BATTERY_STATE State)
 {
     POP_BATTERY_SAMPLE Sample;
@@ -1484,6 +1485,82 @@ PopQueryBatteryState(
                             : BATTERY_UNKNOWN_TIME;
     }
     State->EstimatedTime = EstimatedTime;
+}
+
+/*
+ * The firmware may take a tenth of a second and more to answer for a battery, and programs ask every second, some of them between
+ * two frames. They are given the last answer; an old one is replaced by a worker. The battery watch replaces it on every change.
+ */
+#define POP_BATTERY_KEEP_TIME (10 * 10000000ULL)
+
+static KSPIN_LOCK PopBatteryLastLock;
+static SYSTEM_BATTERY_STATE PopBatteryLast;
+static ULONGLONG PopBatteryLastTime;
+static BOOLEAN PopBatteryLastValid;
+static volatile LONG PopBatteryRefreshing;
+static WORK_QUEUE_ITEM PopBatteryRefreshItem;
+
+/* Asks the batteries themselves */
+VOID
+PopQueryBatteryState(
+    _Inout_ PSYSTEM_BATTERY_STATE State)
+{
+    KIRQL OldIrql;
+
+    PAGED_CODE();
+
+    PopReadBatteryState(State);
+    KeAcquireSpinLock(&PopBatteryLastLock, &OldIrql);
+    PopBatteryLast = *State;
+    PopBatteryLastTime = KeQueryInterruptTime();
+    PopBatteryLastValid = TRUE;
+    KeReleaseSpinLock(&PopBatteryLastLock, OldIrql);
+}
+
+static
+VOID
+NTAPI
+PopRefreshBatteryState(
+    _In_ PVOID Context)
+{
+    SYSTEM_BATTERY_STATE State;
+
+    UNREFERENCED_PARAMETER(Context);
+    PAGED_CODE();
+
+    RtlZeroMemory(&State, sizeof(State));
+    PopQueryBatteryState(&State);
+    InterlockedExchange(&PopBatteryRefreshing, FALSE);
+}
+
+static
+VOID
+PopGetBatteryState(
+    _Out_ PSYSTEM_BATTERY_STATE State)
+{
+    BOOLEAN Valid, Old;
+    KIRQL OldIrql;
+
+    PAGED_CODE();
+
+    KeAcquireSpinLock(&PopBatteryLastLock, &OldIrql);
+    *State = PopBatteryLast;
+    Valid = PopBatteryLastValid;
+    Old = KeQueryInterruptTime() - PopBatteryLastTime >= POP_BATTERY_KEEP_TIME;
+    KeReleaseSpinLock(&PopBatteryLastLock, OldIrql);
+
+    if (!Valid)
+    {
+        RtlZeroMemory(State, sizeof(*State));
+        PopQueryBatteryState(State);
+    }
+    else if (Old && InterlockedCompareExchange(&PopBatteryRefreshing, TRUE, FALSE) == FALSE)
+    {
+        ExInitializeWorkItem(&PopBatteryRefreshItem, PopRefreshBatteryState, NULL);
+        ExQueueWorkItem(&PopBatteryRefreshItem, DelayedWorkQueue);
+    }
+    if (!State->BatteryPresent)
+        State->AcOnLine = (BOOLEAN)(PopPowerSource == PoAc);
 }
 
 NTSTATUS
@@ -1546,9 +1623,7 @@ NtPowerInformation(
                     break;
                 }
 
-                RtlZeroMemory(&BatteryState, sizeof(BatteryState));
-                BatteryState.AcOnLine = (BOOLEAN)(PopPowerSource == PoAc);
-                PopQueryBatteryState(&BatteryState);
+                PopGetBatteryState(&BatteryState);
                 RtlCopyMemory(OutputBuffer, &BatteryState, sizeof(BatteryState));
                 break;
 

@@ -754,6 +754,41 @@ DefaultStatus:
     return STATUS_UNSUCCESSFUL;
 }
 
+/* A method that takes long holds its caller up, which may be a program between two frames: the first ones are written down */
+#define EVAL_SLOW_TIME (50 * 10000ULL)
+#define EVAL_SLOW_LINES 60
+#define EVAL_SLOW_SYSTEM_LINES 12   /* nobody waits for the threads of the system */
+
+static
+ACPI_STATUS
+EvalEvaluateTimed(
+    _In_ ACPI_HANDLE AcpiHandle,
+    _In_ PSTR MethodName,
+    _In_ ACPI_OBJECT_LIST* ParamList,
+    _In_ ACPI_BUFFER* ReturnBuffer)
+{
+    static volatile LONG Lines[2];
+    BOOLEAN System = PsGetCurrentProcess() == PsInitialSystemProcess;
+    LONG Most = System ? EVAL_SLOW_SYSTEM_LINES : EVAL_SLOW_LINES;
+    ULONGLONG Start = KeQueryInterruptTime(), Time;
+    ACPI_STATUS AcpiStatus;
+    ACPI_BUFFER Name;
+    CHAR Path[128];
+
+    AcpiStatus = AcpiEvaluateObject(AcpiHandle, MethodName, ParamList, ReturnBuffer);
+    Time = KeQueryInterruptTime() - Start;
+    if (Time >= EVAL_SLOW_TIME && Lines[System] < Most && InterlockedIncrement(&Lines[System]) <= Most)
+    {
+        Name.Length = sizeof(Path);
+        Name.Pointer = Path;
+        if (ACPI_FAILURE(AcpiGetName(AcpiHandle, ACPI_FULL_PATHNAME, &Name)))
+            strcpy(Path, "?");
+        DPRINT1("Slow ACPI method %s.%s: %I64u ms for process %Iu thread %Iu\n", Path, MethodName, Time / 10000,
+                (ULONG_PTR)PsGetCurrentProcessId(), (ULONG_PTR)PsGetCurrentThreadId());
+    }
+    return AcpiStatus;
+}
+
 /**
  * @brief Evaluates an ACPI namespace object.
  */
@@ -770,7 +805,7 @@ EvalEvaluateObject(
     RtlCopyMemory(MethodName, EvalInputBuffer->MethodName, ACPI_OBJECT_NAME_LENGTH - 1);
     MethodName[ACPI_OBJECT_NAME_LENGTH - 1] = ANSI_NULL;
 
-    return AcpiEvaluateObject(DeviceData->AcpiHandle, MethodName, ParamList, ReturnBuffer);
+    return EvalEvaluateTimed(DeviceData->AcpiHandle, MethodName, ParamList, ReturnBuffer);
 }
 
 /**
@@ -861,7 +896,7 @@ EvalEvaluateObjectWithHandle(
     RtlCopyMemory(MethodName, EvalInputBuffer->MethodName, ACPI_OBJECT_NAME_LENGTH - 1);
     MethodName[ACPI_OBJECT_NAME_LENGTH - 1] = ANSI_NULL;
 
-    return AcpiEvaluateObject(AcpiHandle, MethodName, ParamList, ReturnBuffer);
+    return EvalEvaluateTimed(AcpiHandle, MethodName, ParamList, ReturnBuffer);
 }
 
 static
