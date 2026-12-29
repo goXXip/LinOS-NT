@@ -15,6 +15,8 @@
 #define RTLP_LFH_BLOCK_SIGNATURE 0x4B42434C
 #define RTLP_LFH_RESERVE 0x1A000
 #define RTLP_LFH_USER_BLOCK_BYTES 0x1000
+#define RTLP_LFH_USER_BLOCK_BYTES_LIMIT 0x10000
+#define RTLP_LFH_BLOCKS_PER_DOUBLING 4
 #define RTLP_LFH_MIN_SLOTS 16
 #define RTLP_LFH_USAGE_ALLOC 0x21
 #define RTLP_LFH_USAGE_MASK 0x1F
@@ -514,17 +516,28 @@ RtlpLfhNoteBackendFree(PHEAP Heap, PHEAP_ENTRY HeapEntry)
 
 static
 PRTLP_LFH_USER_BLOCK
-RtlpLfhCreateUserBlock(PHEAP Heap, ULONG Bucket, SIZE_T SlotSize)
+RtlpLfhCreateUserBlock(PHEAP Heap, ULONG Bucket, SIZE_T SlotSize, ULONG BlockCount)
 {
     PRTLP_LFH_USER_BLOCK Block;
-    SIZE_T Header, Bytes, Count;
+    SIZE_T Header, Bytes, Count, Target = RTLP_LFH_USER_BLOCK_BYTES;
     ULONG Index, Busy;
     PHEAP_ENTRY Entry;
 
     Header = ROUND_UP(sizeof(RTLP_LFH_USER_BLOCK), HEAP_ENTRY_SIZE);
-    Count = (RTLP_LFH_USER_BLOCK_BYTES - Header) / SlotSize;
+
+    /* A busy size class gets larger blocks, so its threads meet on the heap lock less often */
+    for (Index = BlockCount / RTLP_LFH_BLOCKS_PER_DOUBLING;
+         Index != 0 && Target < RTLP_LFH_USER_BLOCK_BYTES_LIMIT;
+         --Index)
+    {
+        Target *= 2;
+    }
+
+    Count = (Target - Header) / SlotSize;
     if (Count < RTLP_LFH_MIN_SLOTS)
         Count = RTLP_LFH_MIN_SLOTS;
+    if (Count > RTLP_LFH_MAX_SLOTS)
+        Count = RTLP_LFH_MAX_SLOTS;
     ASSERT(Count <= RTLP_LFH_MAX_SLOTS);
     Bytes = Header + Count * SlotSize + HEAP_ENTRY_SIZE;
 
@@ -685,7 +698,7 @@ RtlpLfhRefill(PHEAP Heap, PRTLP_LFH_BUCKET BucketData, ULONG Bucket, SIZE_T Slot
 
         if (!Block)
         {
-            Block = RtlpLfhCreateUserBlock(Heap, Bucket, SlotSize);
+            Block = RtlpLfhCreateUserBlock(Heap, Bucket, SlotSize, BucketData->BlockCount);
             if (Block)
             {
                 InsertHeadList(&BucketData->UserBlocks, &Block->Link);

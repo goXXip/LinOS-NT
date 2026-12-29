@@ -39,7 +39,8 @@ enum
     TFY_FLYOUT_RADIUS = 8,
     TFY_FLYOUT_GAP = 6,
     TFY_EZ_OPEN_MS = 300,
-    TFY_EZ_OFFSET = 32
+    TFY_EZ_OFFSET = 32,
+    TFY_DOCK_FRAME_RADIUS = 28
 };
 
 /* The popups of a menu bar hang from it instead of standing on the taskbar */
@@ -57,6 +58,15 @@ static int
 TfyFlyoutRadius(VOID)
 {
     return IsThemeActive() ? ShellScaleForDpi(TFY_FLYOUT_RADIUS) : 0;
+}
+
+/* The window is cut to the radius its frame is drawn with, or the backing shows in the corners */
+static int
+TfyFrameRadius(HLNTSTYLE Style)
+{
+    if (Style && IsThemeActive() && StartMenu2_DockDesign())
+        return ShellScaleForDpi(TFY_DOCK_FRAME_RADIUS);
+    return TfyFlyoutRadius();
 }
 
 #define TFY_PANE_WIDTH 346
@@ -180,7 +190,7 @@ public:
         m_AnimStartAlpha = 255;
         SetLayeredWindowAttributes(hWnd, 0, 255, LWA_ALPHA);
         SetPropW(hWnd, DWM_PROP_CORNER_RADIUS,
-                 (HANDLE)(ULONG_PTR)TfyFlyoutRadius());
+                 (HANDLE)(ULONG_PTR)TfyFrameRadius(m_PlasmaStyle));
         if (g_TfyMorphTick && m_AnimT0 - g_TfyMorphTick < TFY_MORPH_HANDOFF_MS)
         {
             rcFrom = g_rcTfyMorphFrom;
@@ -4671,7 +4681,7 @@ public:
         m_yNow = yEdge;
         RefreshFlyoutMaterial(m_hWnd, m_Pal.PanelBg);
         SetLayeredWindowAttributes(m_hWnd, 0, 255, LWA_ALPHA);
-        SetPropW(m_hWnd, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)TfyFlyoutRadius());
+        SetPropW(m_hWnd, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)TfyFrameRadius(m_PlasmaStyle));
         SetWindowPos(hwndAfter, m_ptFinal.x, m_yNow, m_size.cx, m_size.cy, SWP_NOACTIVATE | SWP_SHOWWINDOW);
         InvalidateRect(NULL, FALSE);
         UpdateWindow();
@@ -10946,7 +10956,7 @@ public:
         Reload();
         TfyW11Position(hwndOwner, prcAnchor, m_size, TRUE, &pt);
         BeginFlyoutOpen(m_hWnd, pt.x, pt.y, m_size.cx, m_size.cy, m_Pal.PanelBg);
-        SetPropW(m_hWnd, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)TfyFlyoutRadius());
+        SetPropW(m_hWnd, DWM_PROP_CORNER_RADIUS, (HANDLE)(ULONG_PTR)TfyFrameRadius(m_PlasmaStyle));
         ::InvalidateRect(m_hwndOwner, NULL, TRUE);
     }
 

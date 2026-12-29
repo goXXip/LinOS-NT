@@ -27,10 +27,16 @@
 
 #define HEAP_DECOMMIT_MINIMUM_BLOCK 0x8000
 #define HEAP_DECOMMIT_MINIMUM_TOTAL_FREE 0x10000
-#define HEAP_DECOMMIT_COMMITTED_DIVISOR 16
+#define HEAP_DECOMMIT_COMMITTED_DIVISOR 8
+#define HEAP_DECOMMIT_BLOCK_DIVISOR 64
+#define HEAP_DECOMMIT_BLOCK_LIMIT 0x40000
 #define HEAP_INITIAL_REGION 0x10000
 #define HEAP_INITIAL_COMMIT_ALIGN (0x400 * sizeof(PVOID))
 #define HEAP_MAX_GROW_SIZE 0xFD0000
+#define HEAP_COMMIT_AHEAD_MINIMUM 0x10000
+#define HEAP_COMMIT_AHEAD_MAXIMUM 0x80000
+#define HEAP_COMMIT_AHEAD_DIVISOR 32
+C_ASSERT(HEAP_COMMIT_AHEAD_DIVISOR >= 2 * HEAP_DECOMMIT_COMMITTED_DIVISOR);
 
 C_ASSERT(FIELD_OFFSET(HEAP, FreeHints) + HEAP_FREE_HINT_COUNT * sizeof(PLIST_ENTRY) +
          (ROUND_UP(HEAP_FREE_HINT_COUNT, RTL_BITS_OF(ULONG)) / RTL_BITS_OF(ULONG)) * sizeof(ULONG) +
@@ -1110,6 +1116,16 @@ RtlpShouldDeCommitFreeBlock(PHEAP Heap,
         CommittedPages += Segment->NumberOfPages - Segment->NumberOfUnCommittedPages;
     }
 
+    /*
+     * Giving pages back is a system call under the heap lock, and a busy heap asks
+     * for the same pages again soon. A large heap waits for a larger run.
+     */
+    if (BlockSize < min((CommittedPages << (PAGE_SHIFT - HEAP_ENTRY_SHIFT)) / HEAP_DECOMMIT_BLOCK_DIVISOR,
+                        HEAP_DECOMMIT_BLOCK_LIMIT >> HEAP_ENTRY_SHIFT))
+    {
+        return FALSE;
+    }
+
     return TotalFree >= (CommittedPages << (PAGE_SHIFT - HEAP_ENTRY_SHIFT)) / HEAP_DECOMMIT_COMMITTED_DIVISOR;
 }
 
@@ -1268,6 +1284,37 @@ RtlpCommitInteriorPages(PHEAP Heap,
     return NULL;
 }
 
+/*
+ * Committing is a system call made with the heap lock held, so a large heap that
+ * keeps growing takes more than the request asks for. The share stays below the
+ * one that makes RtlpShouldDeCommitFreeBlock give pages back. A small heap still
+ * grows page by page.
+ */
+static
+SIZE_T
+RtlpCommitAheadSize(PHEAP Heap,
+                    SIZE_T Size)
+{
+    SIZE_T CommittedPages = 0, Ahead;
+    PLIST_ENTRY Link;
+    PHEAP_SEGMENT Segment;
+
+    if (RtlpGetMode() != UserMode || Heap->CommitRoutine)
+        return Size;
+
+    for (Link = Heap->SegmentList.Flink; Link != &Heap->SegmentList; Link = Link->Flink)
+    {
+        Segment = CONTAINING_RECORD(Link, HEAP_SEGMENT, SegmentListEntry);
+        CommittedPages += Segment->NumberOfPages - Segment->NumberOfUnCommittedPages;
+    }
+
+    Ahead = (CommittedPages / HEAP_COMMIT_AHEAD_DIVISOR) * PAGE_SIZE;
+    if (Ahead < HEAP_COMMIT_AHEAD_MINIMUM)
+        return Size;
+
+    return max(Size, min(Ahead, HEAP_COMMIT_AHEAD_MAXIMUM));
+}
+
 static
 PHEAP_FREE_ENTRY
 RtlpExtendHeap(PHEAP Heap,
@@ -1275,7 +1322,7 @@ RtlpExtendHeap(PHEAP Heap,
 {
     ULONG Pages, SegmentCount;
     PLIST_ENTRY Link;
-    SIZE_T FreeSize, CommitSize, ReserveSize;
+    SIZE_T FreeSize, CommitSize, ReserveSize, AheadSize;
     PHEAP_SEGMENT Segment;
     PHEAP_FREE_ENTRY FreeEntry;
     NTSTATUS Status;
@@ -1286,6 +1333,8 @@ RtlpExtendHeap(PHEAP Heap,
     Pages = (ULONG)((Size + PAGE_SIZE - 1) / PAGE_SIZE);
     FreeSize = Pages * PAGE_SIZE;
     DPRINT("Pages %x, FreeSize %x. Going through segments...\n", Pages, FreeSize);
+
+    AheadSize = RtlpCommitAheadSize(Heap, FreeSize);
 
     /* Find an empty segment */
     SegmentCount = 0;
@@ -1301,8 +1350,17 @@ RtlpExtendHeap(PHEAP Heap,
         {
             DPRINT("This segment is suitable\n");
 
-            /* Commit needed amount */
-            FreeEntry = RtlpFindAndCommitPages(Heap, Segment, &FreeSize, NULL);
+            /* Commit needed amount, or more if the heap is growing */
+            CommitSize = AheadSize;
+            FreeEntry = NULL;
+            if (CommitSize > FreeSize && CommitSize / PAGE_SIZE <= Segment->NumberOfUnCommittedPages)
+            {
+                FreeEntry = RtlpFindAndCommitPages(Heap, Segment, &CommitSize, NULL);
+                if (FreeEntry)
+                    FreeSize = CommitSize;
+            }
+            if (!FreeEntry)
+                FreeEntry = RtlpFindAndCommitPages(Heap, Segment, &FreeSize, NULL);
 
             /* Coalesce it with adjacent entries */
             if (FreeEntry)
@@ -1366,6 +1424,8 @@ RtlpExtendHeap(PHEAP Heap,
                 CommitSize = Heap->SegmentCommit;
             else
                 CommitSize = Size + PAGE_SIZE;
+            if (AheadSize > CommitSize && AheadSize <= ReserveSize / 2)
+                CommitSize = AheadSize;
 
             Status = ZwAllocateVirtualMemory(NtCurrentProcess(),
                                              (PVOID)&Segment,
