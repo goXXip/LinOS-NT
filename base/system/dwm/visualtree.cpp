@@ -247,6 +247,16 @@ struct VisualTreeState
 
 VisualTreeState g_Tree;
 
+/* Layers drawn without content since the last completed batch, for the log of the kernel. One byte
+ * for each reason, from the lowest: no resource, no token, unknown surface, no frame yet */
+static ULONG g_EmptyLayers;
+
+static void CountEmptyLayer(ULONG Reason)
+{
+    if (((g_EmptyLayers >> (Reason * 8)) & 0xFFu) != 0xFFu)
+        g_EmptyLayers += 1u << (Reason * 8);
+}
+
 FLOAT BitsToFloat(UINT Bits)
 {
     FLOAT V;
@@ -1304,6 +1314,15 @@ BOOL RenderNode(DCompChannel *Ch, const DCompResource *Visual,
                     return FALSE;
                 }
             }
+            else
+            {
+                /* The layer is a hole in this frame */
+                CountEmptyLayer(Surf == NULL ? 2 : 3);
+            }
+        }
+        else if (SurfRes == NULL || SurfRes->Type == DCOMP_RESOURCE_SURFACE)
+        {
+            CountEmptyLayer(SurfRes == NULL ? 0 : 1);
         }
     }
 
@@ -1697,6 +1716,8 @@ DwmVisualTreeAcknowledge(ULONGLONG BatchSeq)
         Req.StructSize = sizeof(Req);
         Req.Op = DWM_DCOMP_OP_COMPLETE_BATCHES;
         Req.BatchSeq = BatchSeq;
+        Req.Flags = g_EmptyLayers;
+        g_EmptyLayers = 0;
         NtUserCallOneParam((DWORD_PTR)&Req, DWM_ROUTINE_DCOMP);
     }
 

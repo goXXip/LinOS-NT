@@ -9280,8 +9280,13 @@ HRESULT NativeSwapChain::PublishDComp(NativeTexture2D *texture)
     ResetEvent(release);
     if (!device->software_render)
     {
+        EnterCriticalSection(&publish_lock);
+        const bool shown = dcomp_published;
+        LeaveCriticalSection(&publish_lock);
         hr = QueuePublish(NULL, &req, release);
         if (FAILED(hr)) SetEvent(release);
+        /* A commit made after this call shows the visual at once: its first frame has to be there by then */
+        else if (!shown) DrainPublishes();
         return hr;
     }
     NTSTATUS status = static_cast<NTSTATUS>(NtUserCallOneParam(reinterpret_cast<DWORD_PTR>(&req), DWM_ROUTINE_DCOMP));

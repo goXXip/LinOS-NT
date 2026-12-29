@@ -3473,6 +3473,40 @@ DCompOpPullBatches(DWM_DCOMP_EXCHANGE *Request)
     return Status;
 }
 
+/* A layer without content shows as a flash of what is below it */
+static VOID
+DCompReportEmptyLayers(_In_ ULONG Layers)
+{
+    static LONGLONG LastReport;
+    static ULONG Pending[4], Reports;
+    LONGLONG Now = KeQueryInterruptTime();
+    ULONG Total[4] = {0}, Index, Sum = 0;
+
+    DCompLock();
+    for (Index = 0; Index < 4; Index++)
+    {
+        Pending[Index] += (Layers >> (Index * 8)) & 0xFF;
+        Sum += Pending[Index];
+    }
+    if (Sum != 0 && Reports < 200 && Now - LastReport >= 10000000)
+    {
+        RtlCopyMemory(Total, Pending, sizeof(Total));
+        RtlZeroMemory(Pending, sizeof(Pending));
+        LastReport = Now;
+        Reports++;
+    }
+    else
+    {
+        Sum = 0;
+    }
+    DCompUnlock();
+
+    if (Sum != 0)
+        DbgPrintEx(DPFLTR_DEFAULT_ID, DPFLTR_ERROR_LEVEL,
+                   "Composition: layers drawn without content: %lu no resource, %lu no token, %lu unknown surface, %lu before their first frame\n",
+                   Total[0], Total[1], Total[2], Total[3]);
+}
+
 static NTSTATUS
 DCompOpCompleteBatches(DWM_DCOMP_EXCHANGE *Request)
 {
@@ -3520,6 +3554,7 @@ DCompOpCompleteBatches(DWM_DCOMP_EXCHANGE *Request)
     {
         DCompReapReturnedBatches(Connection);
         DCompDereferenceConnection(Connection);
+        DCompReportEmptyLayers(Request->Flags);
     }
     return Status;
 }
