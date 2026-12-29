@@ -7178,6 +7178,168 @@ IntCompositionWriteDxExchange(_Out_ PDWM_DX_SURFACE_EXCHANGE User,
     *User = Output;
 }
 
+/*
+ * What the machine did while a program that presents steadily stopped for a moment: its own processor time, page faults and reads,
+ * and the busiest processor. Tells a program that computes from one that waits, and both from a driver that holds a processor.
+ */
+#define FRAME_GAP_PROGRAMS 4
+#define FRAME_GAP_PROCESSORS 64
+#define FRAME_GAP_STEADY 10       /* frames without a gap before one is written */
+#define FRAME_GAP_LEAST_MS 40
+#define FRAME_GAP_MOST_MS 3000
+#define FRAME_GAP_LINES 40        /* then one line every FRAME_GAP_REST_MS */
+#define FRAME_GAP_REST_MS 5000
+
+typedef struct _FRAME_GAP_COUNTERS
+{
+    LONGLONG Time;
+    KERNEL_USER_TIMES Times;
+    VM_COUNTERS Memory;
+    IO_COUNTERS Io;
+    ULONG Processors;
+    SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION Processor[FRAME_GAP_PROCESSORS];
+} FRAME_GAP_COUNTERS;
+
+typedef struct _FRAME_GAP_PROGRAM
+{
+    HANDLE ProcessId;
+    ULONG Steady;
+    ULONG Lines;
+    LONGLONG LastLine;
+    BOOLEAN Failed;
+    FRAME_GAP_COUNTERS Last;
+} FRAME_GAP_PROGRAM;
+
+static FRAME_GAP_PROGRAM g_FrameGapPrograms[FRAME_GAP_PROGRAMS];
+static FRAME_GAP_COUNTERS g_FrameGapNow;
+static LONGLONG g_FrameGapTaken;
+static ULONG g_FrameGapPublished;
+static ULONG g_FrameGapTakenLines;
+static LONGLONG g_FrameGapTakenLastLine;
+
+static LONGLONG
+IntFrameGapTime(VOID)
+{
+    LARGE_INTEGER Frequency, Counter = KeQueryPerformanceCounter(&Frequency);
+
+    return Counter.QuadPart / Frequency.QuadPart * 1000 + Counter.QuadPart % Frequency.QuadPart * 1000 / Frequency.QuadPart;
+}
+
+static VOID
+IntFrameGapNote(VOID)
+{
+    FRAME_GAP_COUNTERS *Now = &g_FrameGapNow, *Last;
+    FRAME_GAP_PROGRAM *Program = NULL, *Oldest = &g_FrameGapPrograms[0];
+    HANDLE ProcessId = PsGetCurrentProcessId();
+    LONGLONG Gap, Busy, Dpc, Interrupt, MostBusy = 0, MostDpc = 0, MostInterrupt = 0, Idle = 0;
+    ULONG Index, Length = 0;
+
+    ASSERT(UserIsEnteredExclusive());
+
+    g_FrameGapPublished++;
+    Now->Time = IntFrameGapTime();
+    for (Index = 0; Index < FRAME_GAP_PROGRAMS; ++Index)
+    {
+        if (g_FrameGapPrograms[Index].ProcessId == ProcessId)
+            Program = &g_FrameGapPrograms[Index];
+        if (g_FrameGapPrograms[Index].Last.Time < Oldest->Last.Time)
+            Oldest = &g_FrameGapPrograms[Index];
+    }
+    if (Program == NULL)
+    {
+        Program = Oldest;
+        Program->ProcessId = ProcessId;
+        Program->Steady = 0;
+        Program->Lines = 0;
+        Program->Failed = FALSE;
+        Program->Last.Time = Now->Time;
+        return;
+    }
+    if (Program->Failed)
+        return;
+
+    Last = &Program->Last;
+    Gap = Now->Time - Last->Time;
+    if (Gap < FRAME_GAP_LEAST_MS)
+    {
+        /* The counters are only worth reading once a gap would be written */
+        if (++Program->Steady < FRAME_GAP_STEADY)
+        {
+            Last->Time = Now->Time;
+            return;
+        }
+    }
+    else if (Program->Steady <= FRAME_GAP_STEADY)
+    {
+        Program->Steady = 0;
+        Last->Time = Now->Time;
+        return;
+    }
+
+    if (!NT_SUCCESS(ZwQueryInformationProcess(NtCurrentProcess(), ProcessTimes, &Now->Times, sizeof(Now->Times), NULL)) ||
+        !NT_SUCCESS(ZwQueryInformationProcess(NtCurrentProcess(), ProcessVmCounters, &Now->Memory, sizeof(Now->Memory), NULL)) ||
+        !NT_SUCCESS(ZwQueryInformationProcess(NtCurrentProcess(), ProcessIoCounters, &Now->Io, sizeof(Now->Io), NULL)) ||
+        !NT_SUCCESS(ZwQuerySystemInformation(SystemProcessorPerformanceInformation, Now->Processor, sizeof(Now->Processor), &Length)))
+    {
+        Program->Failed = TRUE;
+        return;
+    }
+    Now->Processors = min(Length / sizeof(Now->Processor[0]), FRAME_GAP_PROCESSORS);
+
+    if (Gap >= FRAME_GAP_LEAST_MS && Gap <= FRAME_GAP_MOST_MS &&
+        (Program->Lines < FRAME_GAP_LINES || Now->Time - Program->LastLine >= FRAME_GAP_REST_MS))
+    {
+        for (Index = 0; Index < min(Now->Processors, Last->Processors); ++Index)
+        {
+            SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION *New = &Now->Processor[Index], *Old = &Last->Processor[Index];
+
+            /* The kernel time holds the idle time */
+            Idle += New->IdleTime.QuadPart - Old->IdleTime.QuadPart;
+            Busy = (New->KernelTime.QuadPart - Old->KernelTime.QuadPart) - (New->IdleTime.QuadPart - Old->IdleTime.QuadPart);
+            Dpc = New->DpcTime.QuadPart - Old->DpcTime.QuadPart;
+            Interrupt = New->InterruptTime.QuadPart - Old->InterruptTime.QuadPart;
+            MostBusy = max(MostBusy, Busy);
+            MostDpc = max(MostDpc, Dpc);
+            MostInterrupt = max(MostInterrupt, Interrupt);
+        }
+        Program->Lines++;
+        Program->LastLine = Now->Time;
+        DbgPrintEx(DPFLTR_DEFAULT_ID, DPFLTR_ERROR_LEVEL, "Frame gap of process %Iu: %I64d ms; its user %I64d kernel %I64d ms, faults %lu, reads %I64u (%I64u KB), other I/O %I64u; "
+                "processors idle %I64d of %I64d ms, busiest kernel %I64d DPC %I64d interrupt %I64d ms\n",
+                (ULONG_PTR)ProcessId, Gap,
+                (Now->Times.UserTime.QuadPart - Last->Times.UserTime.QuadPart) / 10000,
+                (Now->Times.KernelTime.QuadPart - Last->Times.KernelTime.QuadPart) / 10000,
+                Now->Memory.PageFaultCount - Last->Memory.PageFaultCount,
+                Now->Io.ReadOperationCount - Last->Io.ReadOperationCount,
+                (Now->Io.ReadTransferCount - Last->Io.ReadTransferCount) / 1024,
+                Now->Io.OtherOperationCount - Last->Io.OtherOperationCount,
+                Idle / 10000, Gap * Now->Processors, MostBusy / 10000, MostDpc / 10000, MostInterrupt / 10000);
+    }
+    /* A hitch every second still leaves a run of frames between two of them */
+    if (Gap >= FRAME_GAP_LEAST_MS)
+        Program->Steady = 0;
+    *Last = *Now;
+}
+
+/* The other side: the programs present, and the compositor takes none of it */
+static VOID
+IntFrameGapNoteTaken(VOID)
+{
+    LONGLONG Now = IntFrameGapTime(), Gap = Now - g_FrameGapTaken;
+
+    ASSERT(UserIsEnteredExclusive());
+
+    if (Gap >= FRAME_GAP_LEAST_MS && Gap <= FRAME_GAP_MOST_MS && g_FrameGapPublished >= 3 &&
+        (g_FrameGapTakenLines < FRAME_GAP_LINES || Now - g_FrameGapTakenLastLine >= FRAME_GAP_REST_MS))
+    {
+        g_FrameGapTakenLines++;
+        g_FrameGapTakenLastLine = Now;
+        DbgPrintEx(DPFLTR_DEFAULT_ID, DPFLTR_ERROR_LEVEL, "The compositor took no frame for %I64d ms while %lu were presented\n", Gap, g_FrameGapPublished);
+    }
+    g_FrameGapTaken = Now;
+    g_FrameGapPublished = 0;
+}
+
 NTSTATUS
 IntCompositionDwmDxSurface(_In_ PVOID pUser)
 {
@@ -7202,6 +7364,11 @@ IntCompositionDwmDxSurface(_In_ PVOID pUser)
 
     if (Request.StructSize != sizeof(Request))
         return STATUS_INFO_LENGTH_MISMATCH;
+
+    if (Request.Action == DWM_DX_SURFACE_PUBLISH || Request.Action == DWM_DX_SURFACE_UPDATE)
+        IntFrameGapNote();
+    else if (Request.Action == DWM_DX_SURFACE_CONSUMED && PsGetCurrentProcess() == g_DwmProcess)
+        IntFrameGapNoteTaken();
 
     if (Request.Action == DWM_DX_SURFACE_CONSUMED ||
         Request.Action == DWM_DX_SURFACE_IDLE ||

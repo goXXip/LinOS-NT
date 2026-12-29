@@ -24,8 +24,9 @@ ACPI_MODULE_NAME		("acpi_ec")
 #define ACPI_EC_BURST_DISABLE	0x83
 #define ACPI_EC_COMMAND_QUERY	0x84
 
-#define ACPI_EC_UDELAY		550
-#define ACPI_EC_SPIN_COUNT	20
+/* The controller mostly answers within some 100 us: look often for half a millisecond, then sleep and leave the processor to others */
+#define ACPI_EC_UDELAY		10
+#define ACPI_EC_SPIN_COUNT	50
 #define ACPI_EC_DELAY_MS	500
 #define ACPI_EC_GLK_TIMEOUT	1000
 #define ACPI_EC_QUERY_RETRY_MS	10
