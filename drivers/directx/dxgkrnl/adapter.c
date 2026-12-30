@@ -358,6 +358,19 @@ DxgkpReleaseAdapterResources(
 
 static volatile LONG DxgkpSessionStarted;
 
+/* A secondary adapter waits for the one that shows the firmware picture, then for the system to settle */
+#define DXGKP_SECONDARY_START_SETTLE_100NS  (6LL * 10000000)
+#define DXGKP_SECONDARY_START_LIMIT_100NS   (20LL * 10000000)
+#define DXGKP_SECONDARY_START_POLL_100NS    (100LL * 10000)
+
+static volatile LONG DxgkpPostAdapterStartEnded;
+static ULONGLONG DxgkpPostAdapterStartEnded100ns;
+static volatile LONG DxgkpSecondaryStartThreadCreated;
+
+static BOOLEAN
+DxgkpIsPostDisplayDevice(
+    _In_ PDXGKRNL_ADAPTER Adapter);
+
 static
 ULONG
 DxgkpReadMiniportServiceValue(
@@ -569,6 +582,11 @@ typedef struct _DXGKP_ADAPTER_START_THREAD
 static KSTART_ROUTINE DxgkpAdapterStartThread;
 
 static
+VOID
+DxgkpNotePostAdapterStart(
+    _In_ PDXGKRNL_ADAPTER Adapter);
+
+static
 NTSTATUS
 DxgkpAdapterStartRequestStatus(
     _In_ PDXGKRNL_ADAPTER Adapter,
@@ -626,6 +644,7 @@ DxgkpAdapterStartThread(
     Start->Status = DxgkAdapterStart(Start->Adapter,
                                      Start->AllocatedResources,
                                      Start->TranslatedResources);
+    DxgkpNotePostAdapterStart(Start->Adapter);
     if (Start->Queued)
         DxgkpFinishQueuedAdapterStart(Start);
     else
@@ -803,6 +822,116 @@ DxgkpStartAdapterOnOwnThread(
 
 static
 BOOLEAN
+DxgkpSecondaryStartsOpen(VOID)
+{
+    ULONGLONG Now = KeQueryInterruptTime();
+
+    if (Now >= DXGKP_SECONDARY_START_LIMIT_100NS)
+        return TRUE;
+    return InterlockedCompareExchange(&DxgkpPostAdapterStartEnded, 0, 0) != 0 &&
+           Now - DxgkpPostAdapterStartEnded100ns >= DXGKP_SECONDARY_START_SETTLE_100NS;
+}
+
+/* The adapter with the firmware picture has started or failed: the others may follow */
+static
+VOID
+DxgkpNotePostAdapterStart(
+    _In_ PDXGKRNL_ADAPTER Adapter)
+{
+    PAGED_CODE();
+
+    if (Adapter->IsBasicDisplayFallback ||
+        InterlockedCompareExchange(&DxgkpPostAdapterStartEnded, 0, 0) != 0 ||
+        !DxgkpIsPostDisplayDevice(Adapter))
+    {
+        return;
+    }
+
+    DxgkpPostAdapterStartEnded100ns = KeQueryInterruptTime();
+    InterlockedExchange(&DxgkpPostAdapterStartEnded, 1);
+}
+
+/*
+ * The NVIDIA driver of a notebook was seen to fail most starts in the first seconds of the boot, while other devices
+ * are still being started, with STATUS_INSUFFICIENT_RESOURCES, and to succeed on every start after that. The reason is
+ * not known. The adapter does not carry the desktop, so it can wait until the boot devices have started.
+ */
+static
+BOOLEAN
+DxgkpWaitsForPostAdapter(
+    _In_ PDXGKRNL_ADAPTER Adapter)
+{
+    ULONG Segment, Bus, Address;
+
+    PAGED_CODE();
+
+    return !Adapter->IsBasicDisplayFallback &&
+           Adapter->MiniportContext != NULL &&
+           !Adapter->MiniportContext->IsBasicRenderAdapter &&
+           !DxgkpSecondaryStartsOpen() &&
+           InbvGetGopPciLocation(&Segment, &Bus, &Address) &&
+           DxgkpReadMiniportServiceValue(Adapter, L"Start", SERVICE_BOOT_START) >= SERVICE_DEMAND_START &&
+           !DxgkpIsPostDisplayDevice(Adapter);
+}
+
+static
+VOID
+DxgkpDropDeferredStart(
+    _In_ PDXGKRNL_ADAPTER Adapter);
+
+static
+VOID
+DxgkpStartDeferredAdapterList(
+    _In_ BOOLEAN Secondary);
+
+static
+VOID
+NTAPI
+DxgkpSecondaryStartThread(
+    _In_ PVOID Context)
+{
+    LARGE_INTEGER Delay;
+
+    PAGED_CODE();
+    UNREFERENCED_PARAMETER(Context);
+
+    Delay.QuadPart = -DXGKP_SECONDARY_START_POLL_100NS;
+    while (!DxgkpSecondaryStartsOpen())
+        KeDelayExecutionThread(KernelMode, FALSE, &Delay);
+
+    /* An adapter deferred while this list runs is picked up by its own thread */
+    InterlockedExchange(&DxgkpSecondaryStartThreadCreated, 0);
+    DxgkpStartDeferredAdapterList(TRUE);
+    PsTerminateSystemThread(STATUS_SUCCESS);
+}
+
+static
+BOOLEAN
+DxgkpEnsureSecondaryStartThread(VOID)
+{
+    OBJECT_ATTRIBUTES Attributes;
+    HANDLE Thread;
+    NTSTATUS Status;
+
+    PAGED_CODE();
+
+    if (InterlockedExchange(&DxgkpSecondaryStartThreadCreated, 1) != 0)
+        return TRUE;
+
+    InitializeObjectAttributes(&Attributes, NULL, OBJ_KERNEL_HANDLE, NULL, NULL);
+    Status = PsCreateSystemThread(&Thread, THREAD_ALL_ACCESS, &Attributes, NULL, NULL, DxgkpSecondaryStartThread, NULL);
+    if (!NT_SUCCESS(Status))
+    {
+        InterlockedExchange(&DxgkpSecondaryStartThreadCreated, 0);
+        DXGKRNL_ERR("DxgkpEnsureSecondaryStartThread: thread not created 0x%08lX\n", Status);
+        return FALSE;
+    }
+    ZwClose(Thread);
+    return TRUE;
+}
+
+static
+BOOLEAN
 DxgkpDeferAdapterStart(
     _In_ PDXGKRNL_ADAPTER Adapter,
     _In_opt_ PCM_RESOURCE_LIST AllocatedResources,
@@ -810,11 +939,14 @@ DxgkpDeferAdapterStart(
 {
     PCM_RESOURCE_LIST Resources, Translated;
     BOOLEAN Deferred = FALSE;
+    BOOLEAN Secondary;
     KIRQL OldIrql;
 
     PAGED_CODE();
 
-    if (!DxgkStartCoreDefersToSession(Adapter->IsBasicDisplayFallback,
+    Secondary = DxgkpWaitsForPostAdapter(Adapter);
+    if (!Secondary &&
+        !DxgkStartCoreDefersToSession(Adapter->IsBasicDisplayFallback,
                                       DxgkpReadMiniportServiceValue(Adapter, L"Start", SERVICE_BOOT_START),
                                       InterlockedCompareExchange(&DxgkpSessionStarted, 0, 0) != 0))
     {
@@ -830,19 +962,31 @@ DxgkpDeferAdapterStart(
     }
 
     KeAcquireSpinLock(&DxgkAdapterGlobalListLock, &OldIrql);
-    if (DxgkpSessionStarted == 0)
+    if (Secondary || DxgkpSessionStarted == 0)
     {
         ASSERT(!Adapter->StartDeferred);
         ASSERT(Adapter->DeferredResources == NULL && Adapter->DeferredTranslatedResources == NULL);
         Adapter->DeferredResources = Resources;
         Adapter->DeferredTranslatedResources = Translated;
         Adapter->StartDeferred = TRUE;
+        Adapter->StartDeferredSecondary = Secondary;
         Deferred = TRUE;
     }
     KeReleaseSpinLock(&DxgkAdapterGlobalListLock, OldIrql);
 
     if (!Deferred)
+    {
         DxgkpFreeDeferredResources(Resources, Translated);
+    }
+    else if (Secondary)
+    {
+        if (!DxgkpEnsureSecondaryStartThread())
+        {
+            DxgkpDropDeferredStart(Adapter);
+            return FALSE;
+        }
+        DXGKRNL_INFO("DxgkpDeferAdapterStart: adapter %p starts after the adapter with the firmware picture\n", Adapter);
+    }
     else
         DXGKRNL_INFO("DxgkpDeferAdapterStart: adapter %p starts when the first session is created\n", Adapter);
     return Deferred;
@@ -867,8 +1011,10 @@ DxgkpDropDeferredStart(
     DxgkpFreeDeferredResources(Resources, Translated);
 }
 
+static
 VOID
-DxgkStartDeferredAdapters(VOID)
+DxgkpStartDeferredAdapterList(
+    _In_ BOOLEAN Secondary)
 {
     PCM_RESOURCE_LIST Resources, Translated;
     PDEVICE_OBJECT DeviceObject;
@@ -879,7 +1025,6 @@ DxgkStartDeferredAdapters(VOID)
 
     PAGED_CODE();
 
-    DxgkpWaitForQueuedStarts();
     for (;;)
     {
         Adapter = NULL;
@@ -887,12 +1032,14 @@ DxgkStartDeferredAdapters(VOID)
         DeviceObject = NULL;
 
         KeAcquireSpinLock(&DxgkAdapterGlobalListLock, &OldIrql);
-        InterlockedExchange(&DxgkpSessionStarted, 1);
+        if (!Secondary)
+            InterlockedExchange(&DxgkpSessionStarted, 1);
         for (Entry = DxgkAdapterGlobalListHead.Flink; Entry != &DxgkAdapterGlobalListHead; Entry = Entry->Flink)
         {
             PDXGKRNL_ADAPTER Candidate = CONTAINING_RECORD(Entry, DXGKRNL_ADAPTER, GlobalAdapterListEntry);
 
-            if (Candidate->StartDeferred && Candidate->FunctionalDeviceObject != NULL)
+            if (Candidate->StartDeferred && Candidate->StartDeferredSecondary == Secondary &&
+                Candidate->FunctionalDeviceObject != NULL)
             {
                 Adapter = Candidate;
                 DeviceObject = Candidate->FunctionalDeviceObject;
@@ -919,7 +1066,7 @@ DxgkStartDeferredAdapters(VOID)
                 IoInvalidateDeviceRelations(Adapter->PhysicalDeviceObject, BusRelations);
             if (!NT_SUCCESS(Status))
             {
-                DXGKRNL_ERR("DxgkStartDeferredAdapters: adapter %p did not start (0x%08lX)\n", Adapter, Status);
+                DXGKRNL_ERR("DxgkpStartDeferredAdapterList: adapter %p did not start (0x%08lX)\n", Adapter, Status);
                 if (InterlockedCompareExchange(&Adapter->MiniportStartFailed, 0, 0) != 0)
                     IoInvalidateDeviceState(Adapter->PhysicalDeviceObject);
             }
@@ -929,6 +1076,15 @@ DxgkStartDeferredAdapters(VOID)
         DxgkpFreeDeferredResources(Resources, Translated);
         ObDereferenceObject(DeviceObject);
     }
+}
+
+VOID
+DxgkStartDeferredAdapters(VOID)
+{
+    PAGED_CODE();
+
+    DxgkpWaitForQueuedStarts();
+    DxgkpStartDeferredAdapterList(FALSE);
 }
 
 static NTSTATUS

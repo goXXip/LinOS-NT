@@ -898,6 +898,7 @@ struct _DXGKRNL_ADAPTER
     volatile LONG               MiniportStartFailed;
     volatile LONG               DeviceFailed;
     BOOLEAN                     StartDeferred;
+    BOOLEAN                     StartDeferredSecondary;
     PCM_RESOURCE_LIST           DeferredResources;
     PCM_RESOURCE_LIST           DeferredTranslatedResources;
 

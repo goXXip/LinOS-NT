@@ -5832,9 +5832,9 @@ InbvGetGopPciLocation(
 
 /*
  * The firmware leaves the second display adapter of a notebook in D0, so the first start runs no platform power
- * transition and the driver finds the adapter the way the firmware used it. NVIDIA drivers were seen to fail this
- * first start and to succeed on every start that follows a D3 to D0 transition. Put the adapter into D3 once here;
- * PciPdoEnsureD0ForStart brings it back. The adapter that shows the firmware picture is never touched.
+ * transition and the driver finds the adapter the way the firmware used it. Put the adapter into D3 once here, so
+ * that the first start finds the same state as a later one; PciPdoEnsureD0ForStart brings it back. This alone does not
+ * make the NVIDIA driver start, see DxgkpWaitsForPostAdapter. The adapter with the firmware picture is never touched.
  */
 static
 VOID
