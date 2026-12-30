@@ -900,6 +900,8 @@ typedef struct _DWM_DX_SURFACE_EXCHANGE
 #define DWM_DCOMP_SURFACE_CLEAR          0x00000010u
 /* GlobalShare holds the producer's NT handle to an NT-shared resource. */
 #define DWM_DCOMP_SURFACE_NT_HANDLE      0x00000020u
+/* PUBLISH: the frame is shown together with the next commit of the caller's channel ChannelId. */
+#define DWM_DCOMP_SURFACE_WITH_COMMIT    0x00000040u
 
 typedef struct _DWM_DCOMP_EXCHANGE
 {

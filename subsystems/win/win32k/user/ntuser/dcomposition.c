@@ -154,6 +154,10 @@ typedef struct _DCOMP_SURFACE
     BOOLEAN Destroyed;
     BOOLEAN InProcessList;
     LIST_ENTRY Publications;
+    /* The frame that the next commit of HeldChannel shows, if HeldPub is set */
+    DCOMP_SURFACE_PUB *HeldPub;
+    UINT HeldChannel;
+    DWM_DCOMP_SURFACE_UPDATE_RECORD HeldFrame;
 } DCOMP_SURFACE;
 
 typedef struct _DCOMP_CONNECTION
@@ -736,7 +740,7 @@ DCompFreeSurfaces(PLIST_ENTRY Freed)
     while (!IsListEmpty(Freed))
     {
         DCOMP_SURFACE *Surface = CONTAINING_RECORD(RemoveHeadList(Freed), DCOMP_SURFACE, GlobalEntry);
-        ASSERT(IsListEmpty(&Surface->Publications));
+        ASSERT(IsListEmpty(&Surface->Publications) && Surface->HeldPub == NULL);
         if (Surface->OwnerProcess != NULL)
             ObDereferenceObject(Surface->OwnerProcess);
         ExFreePoolWithTag(Surface, DCOMP_TAG);
@@ -1639,6 +1643,70 @@ DCompWriteExtendedResource(DCOMP_BATCH_WRITER *Writer, DCOMP_RESOURCE *Resource)
     }
 }
 
+/* A frame that no commit has shown goes back to its producer. */
+static VOID
+DCompDropHeldFrameLocked(DCOMP_SURFACE *Surface, PLIST_ENTRY RetiredPubs)
+{
+    ASSERT(KeAreApcsDisabled());
+    if (Surface->HeldPub == NULL)
+        return;
+    InsertTailList(RetiredPubs, &Surface->HeldPub->Entry);
+    Surface->HeldPub = NULL;
+}
+
+/* Makes Frame the content of the surface. Pub goes to the compositor, or to RetiredPubs if there is none. */
+static VOID
+DCompShowFrameLocked(DCOMP_SURFACE *Surface, const DWM_DCOMP_SURFACE_UPDATE_RECORD *Frame,
+                     DCOMP_SURFACE_PUB *Pub, PLIST_ENTRY RetiredPubs)
+{
+    DCOMP_CONNECTION *Connection = DCompFindConnectionLocked(Surface->SessionId);
+    PLIST_ENTRY Entry = Surface->Publications.Flink;
+
+    ASSERT(KeAreApcsDisabled() && !Surface->Destroyed);
+    if (Surface->GlobalShare != Frame->GlobalShare ||
+        Surface->Width != Frame->Width ||
+        Surface->Height != Frame->Height ||
+        Surface->Format != Frame->Format)
+    {
+        ++Surface->Generation;
+        if (Surface->Generation == 0)
+            ++Surface->Generation;
+    }
+    Surface->AdapterLuid = Frame->AdapterLuid;
+    Surface->GlobalShare = Frame->GlobalShare;
+    Surface->Width = Frame->Width;
+    Surface->Height = Frame->Height;
+    Surface->Format = Frame->Format;
+    Surface->SourceWidth = Frame->SourceWidth;
+    Surface->SourceHeight = Frame->SourceHeight;
+    Surface->Flags = Frame->Flags;
+    Surface->PublishedUpdateId = ++g_NextSurfaceUpdateId;
+
+    while (Entry != &Surface->Publications)
+    {
+        PLIST_ENTRY Next = Entry->Flink;
+        DCOMP_SURFACE_PUB *Old = CONTAINING_RECORD(Entry, DCOMP_SURFACE_PUB, Entry);
+        if (!Old->Delivered)
+        {
+            RemoveEntryList(Entry);
+            InsertTailList(RetiredPubs, Entry);
+        }
+        Entry = Next;
+    }
+
+    if (Connection == NULL || Connection->Owner == NULL)
+    {
+        InsertTailList(RetiredPubs, &Pub->Entry);
+        return;
+    }
+    Pub->Generation = Surface->Generation;
+    Pub->UpdateId = Surface->PublishedUpdateId;
+    InsertTailList(&Surface->Publications, &Pub->Entry);
+    Surface->PendingUpdate = TRUE;
+    if (Connection->Event != NULL)
+        KeSetEvent(Connection->Event, IO_NO_INCREMENT, FALSE);
+}
+
 static VOID
 DCompWriteChannel(DCOMP_CHANNEL *Channel, DCOMP_BATCH_WRITER *Writer)
 {
@@ -1694,6 +1762,8 @@ DCompCommitChannel(DCOMP_CHANNEL *Channel, ULONG Flags)
 {
     DCOMP_BATCH_WRITER Writer = {NULL, 0, 0, STATUS_SUCCESS};
     DCOMP_BATCH *Batch;
+    PLIST_ENTRY Entry;
+    LIST_ENTRY RetiredPubs;
     UINT CommitId = ++Channel->CommitSequence;
 
     DCompReapReturnedBatches(Channel->Connection);
@@ -1731,8 +1801,22 @@ DCompCommitChannel(DCOMP_CHANNEL *Channel, ULONG Flags)
     InsertTailList(&Channel->Connection->Batches, &Batch->ConnectionEntry);
     Batch->Producer = Channel;
     InsertTailList(&Channel->Batches, &Batch->ChannelEntry);
+    /* The compositor takes the new tree and the frames that belong to it at once: with only one of
+     * them, content that moves between two layers is missing for a frame. */
+    InitializeListHead(&RetiredPubs);
+    for (Entry = g_DCompSurfaces.Flink; Entry != &g_DCompSurfaces; Entry = Entry->Flink)
+    {
+        DCOMP_SURFACE *Surface = CONTAINING_RECORD(Entry, DCOMP_SURFACE, GlobalEntry);
+        DCOMP_SURFACE_PUB *Pub = Surface->HeldPub;
+
+        if (Pub == NULL || Surface->OwnerProcess != Channel->Process || Surface->HeldChannel != Channel->Identifier)
+            continue;
+        Surface->HeldPub = NULL;
+        DCompShowFrameLocked(Surface, &Surface->HeldFrame, Pub, &RetiredPubs);
+    }
     KeSetEvent(Channel->Connection->Event, IO_NO_INCREMENT, FALSE);
     DCompUnlock();
+    DCompCompleteSurfacePubs(&RetiredPubs);
     Channel->PublishedCommitId = CommitId;
     Channel->DescriptionDirty = FALSE;
     while (!IsListEmpty(&Channel->ChangedResources))
@@ -2459,6 +2543,7 @@ IntDCompositionCleanupProcess(PPROCESSINFO ProcessInfo)
         Surface->InProcessList = FALSE;
         Surface->Destroyed = TRUE;
         Surface->Flags |= DWM_DCOMP_SURFACE_DESTROYED;
+        DCompDropHeldFrameLocked(Surface, &RetiredPubs);
         while (PubEntry != &Surface->Publications)
         {
             PLIST_ENTRY Next = PubEntry->Flink;
@@ -2916,6 +3001,7 @@ DCompOpSurfaceDestroy(DWM_DCOMP_EXCHANGE *Request)
         }
         Surface->Destroyed = TRUE;
         Surface->Flags |= DWM_DCOMP_SURFACE_DESTROYED;
+        DCompDropHeldFrameLocked(Surface, &RetiredPubs);
         while (Entry != &Surface->Publications)
         {
             PLIST_ENTRY Next = Entry->Flink;
@@ -2977,6 +3063,7 @@ DCompOpSurfacePublish(DWM_DCOMP_EXCHANGE *Request)
             Connection = DCompFindConnectionLocked(SessionId);
             Surface->GlobalShare = 0;
             Surface->Flags = DWM_DCOMP_SURFACE_CLEAR;
+            DCompDropHeldFrameLocked(Surface, &RetiredPubs);
             Surface->PublishedUpdateId = ++g_NextSurfaceUpdateId;
             while (Entry != &Surface->Publications)
             {
@@ -3055,54 +3142,32 @@ DCompOpSurfacePublish(DWM_DCOMP_EXCHANGE *Request)
     }
     else
     {
-        PLIST_ENTRY Entry = Surface->Publications.Flink;
-        Connection = DCompFindConnectionLocked(SessionId);
+        DWM_DCOMP_SURFACE_UPDATE_RECORD Frame;
 
-        if (Surface->GlobalShare != GlobalShare ||
-            Surface->Width != Request->Info.Width ||
-            Surface->Height != Request->Info.Height ||
-            Surface->Format != Request->Info.Format)
+        RtlZeroMemory(&Frame, sizeof(Frame));
+        Frame.AdapterLuid = Request->AdapterLuid;
+        Frame.GlobalShare = GlobalShare;
+        Frame.Width = Request->Info.Width;
+        Frame.Height = Request->Info.Height;
+        Frame.Format = Request->Info.Format;
+        Frame.SourceWidth = Request->SourceWidth ? Request->SourceWidth : Request->Info.Width;
+        Frame.SourceHeight = Request->SourceHeight ? Request->SourceHeight : Request->Info.Height;
+        Frame.Flags = Request->Flags & (DWM_DCOMP_SURFACE_PREMULTIPLIED | DWM_DCOMP_SURFACE_RETAINED |
+                                        DWM_DCOMP_SURFACE_STRAIGHT_ALPHA);
+        DCompDropHeldFrameLocked(Surface, &RetiredPubs);
+        if (Request->Flags & DWM_DCOMP_SURFACE_WITH_COMMIT)
         {
-            ++Surface->Generation;
-            if (Surface->Generation == 0)
-                ++Surface->Generation;
+            Surface->HeldFrame = Frame;
+            Surface->HeldChannel = Request->ChannelId;
+            Surface->HeldPub = Pub;
         }
-        Surface->AdapterLuid = Request->AdapterLuid;
-        Surface->GlobalShare = GlobalShare;
-        Surface->Width = Request->Info.Width;
-        Surface->Height = Request->Info.Height;
-        Surface->Format = Request->Info.Format;
-        Surface->SourceWidth = Request->SourceWidth ? Request->SourceWidth : Request->Info.Width;
-        Surface->SourceHeight = Request->SourceHeight ? Request->SourceHeight : Request->Info.Height;
-        Surface->Flags = Request->Flags & (DWM_DCOMP_SURFACE_PREMULTIPLIED | DWM_DCOMP_SURFACE_RETAINED |
-                                           DWM_DCOMP_SURFACE_STRAIGHT_ALPHA);
-        Surface->PublishedUpdateId = ++g_NextSurfaceUpdateId;
-
-        Request->Generation = Surface->Generation;
-        Request->UpdateId = Surface->PublishedUpdateId;
-
-        while (Entry != &Surface->Publications)
+        else
         {
-            PLIST_ENTRY Next = Entry->Flink;
-            DCOMP_SURFACE_PUB *Old = CONTAINING_RECORD(Entry, DCOMP_SURFACE_PUB, Entry);
-            if (!Old->Delivered)
-            {
-                RemoveEntryList(Entry);
-                InsertTailList(&RetiredPubs, Entry);
-            }
-            Entry = Next;
+            DCompShowFrameLocked(Surface, &Frame, Pub, &RetiredPubs);
+            Request->Generation = Surface->Generation;
+            Request->UpdateId = Surface->PublishedUpdateId;
         }
-
-        if (Connection != NULL && Connection->Owner != NULL)
-        {
-            Pub->Generation = Surface->Generation;
-            Pub->UpdateId = Surface->PublishedUpdateId;
-            InsertTailList(&Surface->Publications, &Pub->Entry);
-            Pub = NULL;
-            Surface->PendingUpdate = TRUE;
-            if (Connection->Event != NULL)
-                KeSetEvent(Connection->Event, IO_NO_INCREMENT, FALSE);
-        }
+        Pub = NULL;
         Status = STATUS_SUCCESS;
     }
     DCompUnlock();

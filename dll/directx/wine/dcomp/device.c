@@ -147,7 +147,17 @@ struct dcomp_device
     HANDLE commit_event;
     struct list targets;
     struct list surfaces;
+    /* Surfaces without a reference that the compositor may still show, until a commit takes them away */
+    struct list released_surfaces;
+    /* References to other contents that visuals had, held for the same reason */
+    struct list released_contents;
     struct list anim_bindings;
+};
+
+struct dcomp_released_content
+{
+    struct list entry;
+    IUnknown *content;
 };
 
 struct dcomp_anim_binding
@@ -255,6 +265,7 @@ struct dcomp_surface
     HANDLE release_events[2];
     UINT back_index;
     BOOL has_published;
+    BOOL destroyed;
     BOOL dirty;
     ID2D1Device *d2d_device;
     ID2D1DeviceContext *d2d_context;
@@ -1397,6 +1408,11 @@ static HRESULT dcomp_surface_publish(struct dcomp_surface *surface)
     req.Info.Height = surface->height;
     req.Info.Format = surface->format;
     req.Flags = DWM_DCOMP_SURFACE_RETAINED;
+    if (surface->device->channel_id)
+    {
+        req.Flags |= DWM_DCOMP_SURFACE_WITH_COMMIT;
+        req.ChannelId = surface->device->channel_id;
+    }
     if (surface->alpha_mode == DXGI_ALPHA_MODE_PREMULTIPLIED)
         req.Flags |= DWM_DCOMP_SURFACE_PREMULTIPLIED;
     else if (surface->alpha_mode == DXGI_ALPHA_MODE_STRAIGHT)
@@ -1433,6 +1449,89 @@ static void dcomp_surface_free_retired(struct dcomp_surface *surface, DWORD time
     }
 }
 
+static void dcomp_surface_destroy_token(struct dcomp_surface *surface)
+{
+    DWM_DCOMP_EXCHANGE req;
+
+    if (surface->destroyed)
+        return;
+    memset(&req, 0, sizeof(req));
+    req.StructSize = sizeof(req);
+    req.Op = DWM_DCOMP_OP_SURFACE_DESTROY;
+    req.SurfaceToken = surface->surface_token;
+    NtUserCallOneParam((DWORD_PTR)&req, DWM_ROUTINE_DCOMP);
+    surface->destroyed = TRUE;
+}
+
+/* Waits up to timeout for each buffer the compositor still reads. FALSE if one is in use. */
+static BOOL dcomp_surface_buffers_free(struct dcomp_surface *surface, DWORD timeout)
+{
+    struct dcomp_retired_buffer *buffer;
+    BOOL ret = TRUE;
+    UINT i;
+
+    for (i = 0; i < 2; ++i)
+        if (surface->release_events[i] && WaitForSingleObject(surface->release_events[i], timeout) != WAIT_OBJECT_0)
+            ret = FALSE;
+    LIST_FOR_EACH_ENTRY(buffer, &surface->retired, struct dcomp_retired_buffer, entry)
+        if (WaitForSingleObject(buffer->release_event, timeout) != WAIT_OBJECT_0)
+            ret = FALSE;
+    return ret;
+}
+
+static void dcomp_surface_free(struct dcomp_surface *surface)
+{
+    UINT i;
+
+    for (i = 0; i < 2; ++i)
+    {
+        if (surface->textures[i])
+            ID3D11Texture2D_Release(surface->textures[i]);
+        if (surface->release_events[i])
+            CloseHandle(surface->release_events[i]);
+    }
+    dcomp_surface_free_retired(surface, 2000);
+    if (surface->d3d_context)
+        ID3D11DeviceContext_Release(surface->d3d_context);
+    if (surface->d3d_device)
+        ID3D11Device_Release(surface->d3d_device);
+    free(surface);
+}
+
+/* The compositor no longer shows what was released before the commit. A surface is freed once its
+ * buffers are, at this commit, at a later one or with the device. */
+static void dcomp_device_free_released(struct dcomp_device *device, DWORD timeout)
+{
+    struct list surfaces = LIST_INIT(surfaces), contents = LIST_INIT(contents), busy = LIST_INIT(busy);
+    struct dcomp_released_content *content, *next_content;
+    struct dcomp_surface *surface, *next;
+
+    EnterCriticalSection(&device->lock);
+    list_move_tail(&surfaces, &device->released_surfaces);
+    list_move_tail(&contents, &device->released_contents);
+    LeaveCriticalSection(&device->lock);
+
+    LIST_FOR_EACH_ENTRY_SAFE(content, next_content, &contents, struct dcomp_released_content, entry)
+    {
+        list_remove(&content->entry);
+        IUnknown_Release(content->content);
+        free(content);
+    }
+    LIST_FOR_EACH_ENTRY_SAFE(surface, next, &surfaces, struct dcomp_surface, entry)
+    {
+        list_remove(&surface->entry);
+        dcomp_surface_destroy_token(surface);
+        if (!dcomp_surface_buffers_free(surface, timeout) && !timeout)
+            list_add_tail(&busy, &surface->entry);
+        else
+            dcomp_surface_free(surface);
+    }
+
+    EnterCriticalSection(&device->lock);
+    list_move_tail(&device->released_surfaces, &busy);
+    LeaveCriticalSection(&device->lock);
+}
+
 static HRESULT STDMETHODCALLTYPE dcomp_surface_QueryInterface(IDCompositionSurface *iface,
         REFIID iid, void **out)
 {
@@ -1467,25 +1566,13 @@ static ULONG STDMETHODCALLTYPE dcomp_surface_Release(IDCompositionSurface *iface
 
     if (!refcount)
     {
-        UINT i;
+        struct dcomp_device *device = surface->device;
 
-        EnterCriticalSection(&surface->device->lock);
+        EnterCriticalSection(&device->lock);
         list_remove(&surface->entry);
-        LeaveCriticalSection(&surface->device->lock);
+        LeaveCriticalSection(&device->lock);
 
-        if (surface->surface_token)
-        {
-            DWM_DCOMP_EXCHANGE req;
-            memset(&req, 0, sizeof(req));
-            req.StructSize = sizeof(req);
-            req.Op = DWM_DCOMP_OP_SURFACE_DESTROY;
-            req.SurfaceToken = surface->surface_token;
-            NtUserCallOneParam((DWORD_PTR)&req, DWM_ROUTINE_DCOMP);
-            for (i = 0; i < 2; ++i)
-                if (surface->release_events[i])
-                    WaitForSingleObject(surface->release_events[i], 2000);
-        }
-        dcomp_channel_release_resource(surface->device, surface->res_id);
+        dcomp_channel_release_resource(device, surface->res_id);
         if (surface->d2d_context)
         {
             if (surface->d2d_drawing)
@@ -1498,20 +1585,18 @@ static ULONG STDMETHODCALLTYPE dcomp_surface_Release(IDCompositionSurface *iface
         }
         if (surface->d2d_device)
             ID2D1Device_Release(surface->d2d_device);
-        for (i = 0; i < 2; ++i)
+        if (surface->surface_token)
         {
-            if (surface->textures[i])
-                ID3D11Texture2D_Release(surface->textures[i]);
-            if (surface->release_events[i])
-                CloseHandle(surface->release_events[i]);
+            /* The tree on screen shows it until the next commit */
+            EnterCriticalSection(&device->lock);
+            list_add_tail(&device->released_surfaces, &surface->entry);
+            LeaveCriticalSection(&device->lock);
         }
-        dcomp_surface_free_retired(surface, 2000);
-        if (surface->d3d_context)
-            ID3D11DeviceContext_Release(surface->d3d_context);
-        if (surface->d3d_device)
-            ID3D11Device_Release(surface->d3d_device);
-        dcomp_device_release(surface->device);
-        free(surface);
+        else
+        {
+            dcomp_surface_free(surface);
+        }
+        dcomp_device_release(device);
     }
     return refcount;
 }
@@ -2028,6 +2113,32 @@ static ULONG STDMETHODCALLTYPE dcomp_visual_AddRef(IDCompositionVisual *iface)
     return InterlockedIncrement(&visual->refcount);
 }
 
+/* A visual shows its old content until the next commit */
+static void dcomp_visual_release_content(struct dcomp_visual *visual)
+{
+    struct dcomp_released_content *released;
+    IUnknown *content = visual->content;
+    IDCompositionSurface *surface;
+
+    visual->content = NULL;
+    if (!content)
+        return;
+    /* A surface of this device sees to it itself. Its reference to the device must not end up in a list of it. */
+    if (SUCCEEDED(IUnknown_QueryInterface(content, &IID_IDCompositionSurface_local, (void **)&surface)))
+    {
+        surface->lpVtbl->Release(surface);
+    }
+    else if ((released = malloc(sizeof(*released))))
+    {
+        released->content = content;
+        EnterCriticalSection(&visual->device->lock);
+        list_add_tail(&visual->device->released_contents, &released->entry);
+        LeaveCriticalSection(&visual->device->lock);
+        return;
+    }
+    IUnknown_Release(content);
+}
+
 static ULONG STDMETHODCALLTYPE dcomp_visual_Release(IDCompositionVisual *iface)
 {
     struct dcomp_visual *visual = impl_from_IDCompositionVisual(iface);
@@ -2042,8 +2153,7 @@ static ULONG STDMETHODCALLTYPE dcomp_visual_Release(IDCompositionVisual *iface)
             child->parent = NULL;
             dcomp_visual_Release(&child->IDCompositionVisual_iface);
         }
-        if (visual->content)
-            IUnknown_Release(visual->content);
+        dcomp_visual_release_content(visual);
         dcomp_channel_release_resource(visual->device, visual->content_surface_res_id);
         dcomp_visual_set_clip_obj(visual, NULL);
         dcomp_visual_set_transform_obj(visual, NULL);
@@ -2280,8 +2390,7 @@ static HRESULT STDMETHODCALLTYPE dcomp_visual_SetContent(IDCompositionVisual *if
         IUnknown_AddRef(content);
     }
 
-    if (visual->content)
-        IUnknown_Release(visual->content);
+    dcomp_visual_release_content(visual);
     visual->content = content;
     return dcomp_channel_set_ref(visual->device, visual->res_id, DCOMP_REF_VISUAL_CONTENT, surf_res_id);
 }
@@ -2791,6 +2900,8 @@ static ULONG dcomp_device_release(struct dcomp_device *device)
     if (!refcount)
     {
         struct dcomp_anim_binding *cur, *next;
+
+        dcomp_device_free_released(device, 2000);
         LIST_FOR_EACH_ENTRY_SAFE(cur, next, &device->anim_bindings, struct dcomp_anim_binding, entry)
         {
             list_remove(&cur->entry);
@@ -2929,7 +3040,10 @@ static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
         }
     }
     LeaveCriticalSection(&device->lock);
-    return status >= 0 ? S_OK : HRESULT_FROM_NT(status);
+    if (status < 0)
+        return HRESULT_FROM_NT(status);
+    dcomp_device_free_released(device, 0);
+    return S_OK;
 }
 
 static HRESULT STDMETHODCALLTYPE dcomp_device_WaitForCommitCompletion(IDCompositionDevice *iface)
@@ -3983,6 +4097,8 @@ static HRESULT dcomp_create_device(IUnknown *rendering_device, REFIID iid, void 
     InitializeCriticalSection(&device->lock);
     list_init(&device->targets);
     list_init(&device->surfaces);
+    list_init(&device->released_surfaces);
+    list_init(&device->released_contents);
     list_init(&device->anim_bindings);
     if (rendering_device)
     {
