@@ -607,6 +607,7 @@ NtPlugPlayControl(
                 break;
             }
 
+            DPRINT1("PnP: removal of %wZ requested from user mode by process %p\n", &Data->DeviceInstance, PsGetCurrentProcessId());
             RtlZeroMemory(&RemoveData, sizeof(RemoveData));
 
             Status = PiPerformSyncDeviceActionEx(DeviceObject,

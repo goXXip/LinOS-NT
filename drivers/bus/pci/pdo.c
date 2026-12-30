@@ -5820,6 +5820,73 @@ PciPdoProgramBridgeWindows(
     return STATUS_SUCCESS;
 }
 
+#define PCI_VENDOR_NVIDIA 0x10DE
+
+/* Exported by the kernel for the display drivers: the PCI function that owns the firmware frame buffer */
+BOOLEAN
+NTAPI
+InbvGetGopPciLocation(
+    _Out_ PULONG Segment,
+    _Out_ PULONG Bus,
+    _Out_ PULONG Address);
+
+/*
+ * The firmware leaves the second display adapter of a notebook in D0, so the first start runs no platform power
+ * transition and the driver finds the adapter the way the firmware used it. NVIDIA drivers were seen to fail this
+ * first start and to succeed on every start that follows a D3 to D0 transition. Put the adapter into D3 once here;
+ * PciPdoEnsureD0ForStart brings it back. The adapter that shows the firmware picture is never touched.
+ */
+static
+VOID
+PdoClearFirmwareDisplayState(
+    _Inout_ PPDO_DEVICE_EXTENSION DeviceExtension)
+{
+    PPCI_DEVICE Device = DeviceExtension->PciDevice;
+    ULONG Segment = PciPdoGetSegment(DeviceExtension);
+    ULONG Function = Device->SlotNumber.u.bits.FunctionNumber;
+    ULONG Slot = Device->SlotNumber.u.bits.DeviceNumber;
+    ULONG GopSegment, GopBus, GopAddress;
+    LARGE_INTEGER Delay;
+    NTSTATUS Status;
+
+    PAGED_CODE();
+
+    if (DeviceExtension->FirmwareStateChecked)
+        return;
+    DeviceExtension->FirmwareStateChecked = TRUE;
+
+    if (DeviceExtension->Common.DevicePowerState == PowerDeviceD3 ||
+        Device->IsDebuggingDevice ||
+        Device->PmCapability == 0 ||
+        PCI_CONFIGURATION_TYPE(&Device->PciConfig) != PCI_DEVICE_TYPE ||
+        Device->PciConfig.BaseClass != PCI_CLASS_DISPLAY_CTLR ||
+        Device->PciConfig.VendorID != PCI_VENDOR_NVIDIA ||
+        PciGetPowerLevel(Device) != PowerDeviceD0)
+    {
+        return;
+    }
+
+    if (!InbvGetGopPciLocation(&GopSegment, &GopBus, &GopAddress) ||
+        (GopSegment == Segment && GopBus == Device->BusNumber && (GopAddress >> 16) == Slot))
+    {
+        return;
+    }
+
+    /* Only an adapter with platform power control; this request changes nothing for one that is in D0 */
+    if (!NT_SUCCESS(PciAcpiSetPower(Segment, Device->BusNumber, Slot, Function, 0, 0, NULL)))
+        return;
+
+    PciSetPowerLevel(Device, PowerDeviceD3);
+    Status = PciAcpiSetPower(Segment, Device->BusNumber, Slot, Function, PowerDeviceD3 - PowerDeviceD0, 0, NULL);
+    Delay.QuadPart = -100 * 1000 * 10; /* 100 ms */
+    KeDelayExecutionThread(KernelMode, FALSE, &Delay);
+    if (PciGetPowerLevel(Device) != PowerDeviceD0)
+        DeviceExtension->Common.DevicePowerState = PowerDeviceD3;
+    DPRINT1("PCI PDO: %lu:%02lx:%02lx.%lu power cycled before its first start (0x%08lx, D3 %s)\n",
+            Segment, Device->BusNumber, Slot, Function, Status,
+            DeviceExtension->Common.DevicePowerState == PowerDeviceD3 ? "reached" : "not reached");
+}
+
 static NTSTATUS
 PdoStartDevice(
     IN PDEVICE_OBJECT DeviceObject,
@@ -5890,6 +5957,7 @@ PdoStartDevice(
     }
 
     PciPdoCacheMsiInfo(DeviceExtension);
+    PdoClearFirmwareDisplayState(DeviceExtension);
     Status = PciPdoEnsureD0ForStart(DeviceExtension->PciDevice,
                                     DeviceExtension->Common.DevicePowerState,
                                     &Woke);

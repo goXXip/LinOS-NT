@@ -157,6 +157,7 @@ typedef struct _PDO_DEVICE_EXTENSION
     D3COLD_LAST_TRANSITION_STATUS D3ColdLastTransition;
     PIO_WORKITEM D3ColdWorkItem;
     BOOLEAN Started;
+    BOOLEAN FirmwareStateChecked;
 } PDO_DEVICE_EXTENSION, *PPDO_DEVICE_EXTENSION;
 
 typedef struct _PCI_ROOT_BUS_INTERFACE

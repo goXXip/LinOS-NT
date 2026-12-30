@@ -792,6 +792,11 @@ void UXTHEME_ClearNonClientLiquidProperties(HWND hwnd)
 
 static BOOL UXTHEME_WindowExtendsFrame(HWND hwnd)
 {
+    LONG style = GetWindowLongW(hwnd, GWL_STYLE);
+
+    /* A popup without a frame extends the glass only to get per-pixel alpha: its margin holds a shadow */
+    if ((style & WS_CAPTION) != WS_CAPTION && !(style & WS_THICKFRAME))
+        return FALSE;
     /* TODO: a DWMWA_SYSTEMBACKDROP_TYPE mica request should opt into the frame glass as well */
     return GetPropW(hwnd, DWM_PROP_BACKDROP_NC_EXTEND) || GetPropW(hwnd, DWM_PROP_BACKDROP_NC_EXTEND_LEFT) ||
            GetPropW(hwnd, DWM_PROP_BACKDROP_NC_EXTEND_RIGHT) || GetPropW(hwnd, DWM_PROP_BACKDROP_NC_EXTEND_BOTTOM) ||

@@ -1500,24 +1500,27 @@ static void dcomp_surface_free(struct dcomp_surface *surface)
 
 /* The compositor no longer shows what was released before the commit. A surface is freed once its
  * buffers are, at this commit, at a later one or with the device. */
-static void dcomp_device_free_released(struct dcomp_device *device, DWORD timeout)
+/* The caller holds the device lock: what is released after the commit belongs to the next one */
+static void dcomp_device_take_released(struct dcomp_device *device, struct list *surfaces, struct list *contents)
 {
-    struct list surfaces = LIST_INIT(surfaces), contents = LIST_INIT(contents), busy = LIST_INIT(busy);
+    list_move_tail(surfaces, &device->released_surfaces);
+    list_move_tail(contents, &device->released_contents);
+}
+
+static void dcomp_device_free_released(struct dcomp_device *device, struct list *surfaces, struct list *contents,
+        DWORD timeout)
+{
+    struct list busy = LIST_INIT(busy);
     struct dcomp_released_content *content, *next_content;
     struct dcomp_surface *surface, *next;
 
-    EnterCriticalSection(&device->lock);
-    list_move_tail(&surfaces, &device->released_surfaces);
-    list_move_tail(&contents, &device->released_contents);
-    LeaveCriticalSection(&device->lock);
-
-    LIST_FOR_EACH_ENTRY_SAFE(content, next_content, &contents, struct dcomp_released_content, entry)
+    LIST_FOR_EACH_ENTRY_SAFE(content, next_content, contents, struct dcomp_released_content, entry)
     {
         list_remove(&content->entry);
         IUnknown_Release(content->content);
         free(content);
     }
-    LIST_FOR_EACH_ENTRY_SAFE(surface, next, &surfaces, struct dcomp_surface, entry)
+    LIST_FOR_EACH_ENTRY_SAFE(surface, next, surfaces, struct dcomp_surface, entry)
     {
         list_remove(&surface->entry);
         dcomp_surface_destroy_token(surface);
@@ -2899,9 +2902,13 @@ static ULONG dcomp_device_release(struct dcomp_device *device)
 
     if (!refcount)
     {
+        struct list surfaces = LIST_INIT(surfaces), contents = LIST_INIT(contents);
         struct dcomp_anim_binding *cur, *next;
 
-        dcomp_device_free_released(device, 2000);
+        EnterCriticalSection(&device->lock);
+        dcomp_device_take_released(device, &surfaces, &contents);
+        LeaveCriticalSection(&device->lock);
+        dcomp_device_free_released(device, &surfaces, &contents, 2000);
         LIST_FOR_EACH_ENTRY_SAFE(cur, next, &device->anim_bindings, struct dcomp_anim_binding, entry)
         {
             list_remove(&cur->entry);
@@ -2982,6 +2989,7 @@ static void CALLBACK dcomp_device_commit_done(PTP_CALLBACK_INSTANCE instance, vo
 static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
 {
     struct dcomp_device *device = impl_from_IDCompositionDevice(iface);
+    struct list surfaces = LIST_INIT(surfaces), contents = LIST_INIT(contents);
     struct dcomp_surface *surface;
     ID3D11Device *finished = NULL;
     UINT commit_id = 0;
@@ -3014,7 +3022,9 @@ static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
 
     if (!device->channel_id)
     {
+        dcomp_device_take_released(device, &surfaces, &contents);
         LeaveCriticalSection(&device->lock);
+        dcomp_device_free_released(device, &surfaces, &contents, 0);
         return S_OK;
     }
 
@@ -3029,6 +3039,7 @@ static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
     if (status >= 0)
     {
         device->last_commit_id = commit_id;
+        dcomp_device_take_released(device, &surfaces, &contents);
         if (device->commit_event)
         {
             dcomp_device_addref(device);
@@ -3042,7 +3053,7 @@ static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
     LeaveCriticalSection(&device->lock);
     if (status < 0)
         return HRESULT_FROM_NT(status);
-    dcomp_device_free_released(device, 0);
+    dcomp_device_free_released(device, &surfaces, &contents, 0);
     return S_OK;
 }
 

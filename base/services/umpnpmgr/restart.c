@@ -6,6 +6,7 @@
  */
 
 #include "precomp.h"
+#include <dpfilter.h>
 
 #define NDEBUG
 #include <debug.h>
@@ -71,8 +72,9 @@ RestartDisplayAdapter(
     RtlInitUnicodeString(&ControlData.DeviceInstance, DeviceId);
     Status = NtPlugPlayControl(PlugPlayControlStartDevice, &ControlData, sizeof(ControlData));
     GetDeviceStatus(DeviceId, &DeviceStatus, &Problem);
-    DPRINT1("Display adapter %S failed at startup, started again: 0x%08lx, status 0x%08lx, problem %lu\n",
-            DeviceId, Status, DeviceStatus, Problem);
+    DbgPrintEx(DPFLTR_DEFAULT_ID, DPFLTR_ERROR_LEVEL,
+               "Display adapter %S failed at startup, started again: 0x%08lx, status 0x%08lx, problem %lu\n",
+               DeviceId, Status, DeviceStatus, Problem);
 }
 
 DWORD

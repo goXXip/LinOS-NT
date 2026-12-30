@@ -2415,6 +2415,23 @@ CM_Detect_Resource_Conflict_Ex(
 }
 
 
+/* Names the program behind a device removal in the system log: the kernel only sees the Plug and Play service */
+static VOID
+LogDeviceRequest(
+    _In_ PCSTR Request,
+    _In_ LPCWSTR DeviceId)
+{
+    WCHAR Path[MAX_PATH];
+    LPCWSTR Name;
+
+    if (GetModuleFileNameW(NULL, Path, ARRAYSIZE(Path)) == 0)
+        Path[0] = UNICODE_NULL;
+    Name = wcsrchr(Path, L'\\');
+    /* DPFLTR_DEFAULT_ID at DPFLTR_ERROR_LEVEL: dpfilter.h does not go together with the Wine headers */
+    DbgPrintEx(101, 0, "cfgmgr32: %s of %S requested by %S (process %lu)\n",
+               Request, DeviceId, Name ? Name + 1 : Path, GetCurrentProcessId());
+}
+
 /***********************************************************************
  * CM_Disable_DevNode [SETUPAPI.@]
  */
@@ -2472,6 +2489,8 @@ CM_Disable_DevNode_Ex(
     lpDevInst = CmpIdFromDevInst(dnDevInst);
     if (lpDevInst == NULL)
         return CR_INVALID_DEVNODE;
+
+    LogDeviceRequest("disable", lpDevInst);
 
     RpcTryExcept
     {
@@ -2644,6 +2663,8 @@ CM_Enable_DevNode_Ex(
     lpDevInst = CmpIdFromDevInst(dnDevInst);
     if (lpDevInst == NULL)
         return CR_INVALID_DEVNODE;
+
+    LogDeviceRequest("enable", lpDevInst);
 
     RpcTryExcept
     {
@@ -5802,6 +5823,8 @@ CM_Query_And_Remove_SubTree_ExW(
         *pVetoType = PNP_VetoTypeUnknown;
     if (pszVetoName && ulNameLength)
         pszVetoName[0] = UNICODE_NULL;
+
+    LogDeviceRequest("removal", lpDevInst);
 
     RpcTryExcept
     {
