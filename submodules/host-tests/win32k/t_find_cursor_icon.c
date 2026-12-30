@@ -65,6 +65,7 @@ int main(void)
     Cached.cx = 32;
     Cached.cy = 32;
     Cached.bpp = 32;
+    Cached.cx = Cached.cy = 32;
     Process.pCursorCache = &Cached;
     Found = NtUserFindExistingCursorIcon(&Module, &Resource, &Good);
     HOST_CHECK_MSG(Found == (HICON)0x1234, "a cached icon was not found");

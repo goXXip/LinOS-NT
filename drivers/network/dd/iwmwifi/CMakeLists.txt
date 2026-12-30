@@ -20,13 +20,13 @@ list(APPEND SOURCE
     iwm_hw.c
     tkip.c)
 
-include_directories(${REACTOS_SOURCE_DIR}/sdk/lib/drivers/rsna_supplicant)
+include_directories(${LIBERNT_SOURCE_DIR}/sdk/lib/drivers/rsna_supplicant)
 
 add_library(iwmwifi MODULE ${SOURCE} iwmwifi.rc)
 set_module_type(iwmwifi kernelmodedriver)
 target_link_libraries(iwmwifi rsna_supplicant)
 add_importlibs(iwmwifi ndis ntoskrnl hal)
-add_cd_file(TARGET iwmwifi DESTINATION reactos/system32/drivers NO_CAB FOR all)
+add_cd_file(TARGET iwmwifi DESTINATION libernt/system32/drivers NO_CAB FOR all)
 add_driver_inf(iwmwifi netiwmwifi.inf)
 
 foreach(_firmware
@@ -40,6 +40,6 @@ foreach(_firmware
         9000-pu-b0-jf-b0-46
         9260-th-b0-jf-b0-46
         )
-    add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/iwlwifi-${_firmware}.ucode DESTINATION reactos/system32/drivers/iwlwifi NO_CAB FOR all)
+    add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/iwlwifi-${_firmware}.ucode DESTINATION libernt/system32/drivers/iwlwifi NO_CAB FOR all)
 endforeach()
-add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/LICENCE.iwlwifi_firmware.txt DESTINATION reactos/3rdParty NO_CAB FOR all)
+add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/LICENCE.iwlwifi_firmware.txt DESTINATION libernt/3rdParty NO_CAB FOR all)

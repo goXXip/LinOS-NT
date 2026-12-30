@@ -1,0 +1,123 @@
+/*
+ * PROJECT:     LiberNT Sudoku
+ * LICENSE:     GPL-3.0-only (https://spdx.org/licenses/GPL-3.0-only)
+ * PURPOSE:     Turkish resources
+ * COPYRIGHT:   Copyright 2026 LiberNT
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_TURKISH_TURKEY
+
+IDM_MAIN MENU
+BEGIN
+    POPUP "&Oyun"
+    BEGIN
+        MENUITEM "&Yeni oyun\tF2", CMD_NEW
+        POPUP "Y&eni düzey"
+        BEGIN
+            MENUITEM "&Kolay", CMD_NEW_FIRST
+            MENUITEM "&Orta", CMD_NEW_FIRST + 1
+            MENUITEM "&Zor", CMD_NEW_FIRST + 2
+            MENUITEM "&Uzman", CMD_NEW_FIRST + 3
+        END
+        MENUITEM "&Günün bulmacası\tCtrl+D", CMD_DAILY
+        MENUITEM SEPARATOR
+        MENUITEM "&Bu bulmacaya baştan başla", CMD_RESTART
+        MENUITEM "&Duraklat\tP", CMD_PAUSE
+        MENUITEM SEPARATOR
+        MENUITEM "&Çıkış\tAlt+F4", CMD_EXIT
+    END
+    POPUP "&Düzen"
+    BEGIN
+        MENUITEM "&Geri al\tCtrl+Z", CMD_UNDO
+        MENUITEM "&Yinele\tCtrl+Y", CMD_REDO
+        MENUITEM SEPARATOR
+        MENUITEM "&Sil\tDel", CMD_ERASE
+        MENUITEM "&Notlar\tN", CMD_NOTES
+        MENUITEM "&Tüm notları doldur", CMD_FILL_NOTES
+        MENUITEM SEPARATOR
+        MENUITEM "&İpucu\tH", CMD_HINT
+    END
+    POPUP "&Görünüm"
+    BEGIN
+        MENUITEM "&2B tahta", CMD_FLAT
+        MENUITEM "&3B tahta", CMD_SOLID
+        MENUITEM "2&B ile 3B arasında geç\tV", CMD_SWITCH_VIEW
+        MENUITEM "3B &görünümü sıfırla\tHome", CMD_RESET_VIEW
+        MENUITEM SEPARATOR
+        MENUITEM "&Satırı, sütunu ve kutuyu vurgula", CMD_RELATED
+        MENUITEM "&Yanlış sayıları göster", CMD_MISTAKES
+    END
+    POPUP "&Yardım"
+    BEGIN
+        MENUITEM "&Nasıl oynanır\tF1", CMD_HOW
+        MENUITEM "&Sudoku hakkında", CMD_ABOUT
+    END
+END
+
+IDM_LEVEL MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "&Kolay", CMD_NEW_FIRST
+        MENUITEM "&Orta", CMD_NEW_FIRST + 1
+        MENUITEM "&Zor", CMD_NEW_FIRST + 2
+        MENUITEM "&Uzman", CMD_NEW_FIRST + 3
+        MENUITEM SEPARATOR
+        MENUITEM "&Günün bulmacası", CMD_DAILY
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_TITLE "Sudoku"
+    IDS_LEVEL_FIRST "Kolay"
+    IDS_LEVEL_FIRST + 1 "Orta"
+    IDS_LEVEL_FIRST + 2 "Zor"
+    IDS_LEVEL_FIRST + 3 "Uzman"
+    IDS_DAILY "Günün bulmacası, %1"
+    IDS_TOOL_FIRST "Geri al"
+    IDS_TOOL_FIRST + 1 "Yinele"
+    IDS_TOOL_FIRST + 2 "Sil"
+    IDS_TOOL_FIRST + 3 "Notlar"
+    IDS_TOOL_FIRST + 4 "İpucu"
+    IDS_KEY_FIRST "Ctrl+Z"
+    IDS_KEY_FIRST + 1 "Ctrl+Y"
+    IDS_KEY_FIRST + 2 "Del"
+    IDS_KEY_FIRST + 3 "N"
+    IDS_KEY_FIRST + 4 "H"
+    IDS_FLAT "2B"
+    IDS_SOLID "3B"
+    IDS_DAILY_TITLE "Günün bulmacaları"
+    IDS_BEST "En iyi süre"
+    IDS_AVERAGE "Ortalama"
+    IDS_SOLVED "Çözülen"
+    IDS_FILLED "81 hücreden %1 tanesi dolu"
+    IDS_PAUSED "Duraklatıldı"
+    IDS_CONTINUE "Sürdürmek için buraya tıklayın ya da P tuşuna basın."
+    IDS_DONE "%1 sürede çözüldü"
+    IDS_DONE_BEST "%1 düzeyinde şimdiye kadarki en iyi süreniz."
+    IDS_DONE_HELPED "İpucu kullanıldı, en iyi süre sayılmaz."
+    IDS_DONE_PLAIN "%1 düzeyinde en iyi süreniz %2."
+    IDS_NEW_GAME "Yeni oyun"
+    IDS_DAY_OPEN "%1: %2 bulmaca"
+    IDS_DAY_SOLVED "%1: %2 bulmaca, çözüldü"
+    IDS_HINT_WRONG "Bu sayı yanlış."
+    IDS_HINT_BLOCK "Buraya bu kutunun yalnızca bir sayısı gelebilir. Doldurmak için yeniden H tuşuna basın."
+    IDS_HINT_ROW "Buraya bu satırın yalnızca bir sayısı gelebilir. Doldurmak için yeniden H tuşuna basın."
+    IDS_HINT_COLUMN "Buraya bu sütunun yalnızca bir sayısı gelebilir. Doldurmak için yeniden H tuşuna basın."
+    IDS_HINT_CELL "Satır, sütun ve kutu bu hücreye tek sayı bırakıyor. Doldurmak için yeniden H tuşuna basın."
+    IDS_HINT_DEDUCED "Önce bu hücrenin çevresindeki çiftleri ve çizgileri eleyin. Doldurmak için yeniden H tuşuna basın."
+    IDS_HINT_NONE "Bunun için daha uzun düşünmek gerekiyor. Doldurmak için yeniden H tuşuna basın."
+    IDS_LEAVE "Bu bulmacadan çıkılsın mı?"
+    IDS_LEAVE_TEXT "Doldurduğunuz sayılar kaybolur."
+    IDS_HOW "Nasıl oynanır"
+    IDS_HOW_TEXT "Her satırda, her sütunda ve her kutuda 1 ile 9 arasındaki sayılar birer kez bulunacak biçimde tabloyu doldurun.\n\nOk tuşları\tgezin\n1 - 9\t\tsayı yaz\nShift+1 - 9\tnot yaz\nDel\t\tsil\nN\t\tnotları aç ya da kapat\nH\t\tipucu göster, doldurmak için yeniden bas\nV\t\t2B ile 3B arasında geç\nP\t\tduraklat\n\n3B görünümde döndürmek için tahtayı sürükleyin, yakınlaştırmak için tekerleği kullanın."
+    IDS_ABOUT "İstediğiniz zaman yeni bir bulmaca."
+    IDS_DAY_FIRST "Pazartesi"
+    IDS_DAY_FIRST + 1 "Salı"
+    IDS_DAY_FIRST + 2 "Çarşamba"
+    IDS_DAY_FIRST + 3 "Perşembe"
+    IDS_DAY_FIRST + 4 "Cuma"
+    IDS_DAY_FIRST + 5 "Cumartesi"
+    IDS_DAY_FIRST + 6 "Pazar"
+END

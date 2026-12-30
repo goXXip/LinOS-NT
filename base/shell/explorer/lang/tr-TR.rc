@@ -113,6 +113,7 @@ BEGIN
     IDS_SM2_UNPIN "Başlat'tan kaldır"
     IDS_SM2_MOVELEFT "Sola taşı"
     IDS_SM2_MOVERIGHT "Sağa taşı"
+    IDS_SM2_UNINSTALL "Kaldır"
     IDS_SM2_SEARCH "Program ve dosya ara"
     IDS_SM2_APPS "Uygulamalar"
     IDS_SM2_RECENTFILES "Son dosyalar"

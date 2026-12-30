@@ -24,12 +24,12 @@ set(COMMIT_HASH "unknown-hash")
 set(REVISION "unknown-revision")
 set(RELEASE_NUMBER 0)
 
-if((EXISTS "${REACTOS_SOURCE_DIR}/.git") AND (NOT NO_REACTOS_BUILDNO))
+if((EXISTS "${LIBERNT_SOURCE_DIR}/.git") AND (NOT NO_REACTOS_BUILDNO))
     find_package(Git)
     if(GIT_FOUND)
         execute_process(
             COMMAND "${GIT_EXECUTABLE}" rev-parse HEAD
-            WORKING_DIRECTORY ${REACTOS_SOURCE_DIR}
+            WORKING_DIRECTORY ${LIBERNT_SOURCE_DIR}
             OUTPUT_VARIABLE GIT_COMMIT_HASH
             RESULT_VARIABLE GIT_CALL_RESULT
             OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -40,7 +40,7 @@ if((EXISTS "${REACTOS_SOURCE_DIR}/.git") AND (NOT NO_REACTOS_BUILDNO))
 
         execute_process(
             COMMAND "${GIT_EXECUTABLE}" describe --abbrev=7 --long --always
-            WORKING_DIRECTORY ${REACTOS_SOURCE_DIR}
+            WORKING_DIRECTORY ${LIBERNT_SOURCE_DIR}
             OUTPUT_VARIABLE GIT_DESCRIBE_REVISION
             RESULT_VARIABLE GIT_CALL_RESULT
             OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -51,7 +51,7 @@ if((EXISTS "${REACTOS_SOURCE_DIR}/.git") AND (NOT NO_REACTOS_BUILDNO))
 
         execute_process(
             COMMAND "${GIT_EXECUTABLE}" tag --list "release-*" --sort=-v:refname
-            WORKING_DIRECTORY ${REACTOS_SOURCE_DIR}
+            WORKING_DIRECTORY ${LIBERNT_SOURCE_DIR}
             OUTPUT_VARIABLE GIT_RELEASE_TAGS
             ERROR_QUIET
         )
@@ -60,7 +60,7 @@ if((EXISTS "${REACTOS_SOURCE_DIR}/.git") AND (NOT NO_REACTOS_BUILDNO))
             execute_process(
                 COMMAND "${CMAKE_COMMAND}" -E env GIT_TERMINAL_PROMPT=0
                         "${GIT_EXECUTABLE}" ls-remote --tags --refs --sort=-v:refname origin "refs/tags/release-*"
-                WORKING_DIRECTORY ${REACTOS_SOURCE_DIR}
+                WORKING_DIRECTORY ${LIBERNT_SOURCE_DIR}
                 OUTPUT_VARIABLE GIT_RELEASE_TAGS
                 ERROR_QUIET
                 TIMEOUT 30
@@ -77,10 +77,10 @@ if(NOT KERNEL_VERSION_BUILD_TYPE STREQUAL "")
     set(KERNEL_VERSION "${KERNEL_VERSION}-${KERNEL_VERSION_BUILD_TYPE}")
 endif()
 
-configure_file(sdk/include/libernt/version.h.cmake ${REACTOS_BINARY_DIR}/sdk/include/libernt/version.h)
+configure_file(sdk/include/libernt/version.h.cmake ${LIBERNT_BINARY_DIR}/sdk/include/libernt/version.h)
 # The LinOS release number comes from the update number: 205 is 0.2.5.
 # It has its own header so that a new number rebuilds only what shows it.
 math(EXPR LINOS_VERSION_MINOR "${LIBERNT_BUILD_NUMBER} / 100")
 math(EXPR LINOS_VERSION_PATCH "${LIBERNT_BUILD_NUMBER} % 100")
-configure_file(sdk/include/libernt/linosrel.h.cmake ${REACTOS_BINARY_DIR}/sdk/include/libernt/linosrel.h)
-configure_file(sdk/include/libernt/buildno.h.cmake ${REACTOS_BINARY_DIR}/sdk/include/libernt/buildno.h)
+configure_file(sdk/include/libernt/linosrel.h.cmake ${LIBERNT_BINARY_DIR}/sdk/include/libernt/linosrel.h)
+configure_file(sdk/include/libernt/buildno.h.cmake ${LIBERNT_BINARY_DIR}/sdk/include/libernt/buildno.h)

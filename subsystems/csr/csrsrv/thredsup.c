@@ -311,6 +311,9 @@ CsrInsertThread(IN PCSR_PROCESS Process,
     if (!NT_SUCCESS(Status)) return Status;
     if (ThreadInfo) return STATUS_THREAD_IS_TERMINATING;
 
+    /* CsrDestroyProcess has already been through the list, so nothing would remove the thread again */
+    if (Process->Flags & CsrProcessTerminating) return STATUS_PROCESS_IS_TERMINATING;
+
     /* Insert it into the Regular List */
     InsertTailList(&Process->ThreadList, &Thread->Link);
 
@@ -652,6 +655,36 @@ CsrCreateRemoteThread(IN HANDLE hThread,
     return STATUS_SUCCESS;
 }
 
+/* A thread that was ended before it ever ran has no termination port, so no message tells of its end.
+ * A few threads are looked at for each new one, and the living ones go to the end of the list. */
+static VOID
+CsrpForgetEndedThreads(
+    _Inout_ PCSR_PROCESS Process,
+    _In_ PCSR_THREAD NewThread)
+{
+    PCSR_THREAD Thread;
+    ULONG Checks, Terminated;
+
+    ASSERT(ProcessStructureListLocked());
+
+    for (Checks = 0; Checks < 4; ++Checks)
+    {
+        Thread = CONTAINING_RECORD(Process->ThreadList.Flink, CSR_THREAD, Link);
+        if (Thread == NewThread) break;
+        ASSERT(Thread->Process == Process);
+
+        RemoveEntryList(&Thread->Link);
+        InsertTailList(&Process->ThreadList, &Thread->Link);
+        if (!(Thread->Flags & CsrThreadTerminated) &&
+            NT_SUCCESS(NtQueryInformationThread(Thread->ThreadHandle, ThreadIsTerminated, &Terminated,
+                                                sizeof(Terminated), NULL)) &&
+            Terminated)
+        {
+            CsrDestroyThread(&Thread->ClientId);
+        }
+    }
+}
+
 /*++
  * @name CsrCreateThread
  * @implemented NT4
@@ -751,6 +784,8 @@ CsrCreateThread(IN PCSR_PROCESS CsrProcess,
         CsrDeallocateThread(CsrThread);
         return Status;
     }
+
+    if (CsrProcess != CsrRootProcess) CsrpForgetEndedThreads(CsrProcess, CsrThread);
 
     /* Release the lock and return */
     CsrReleaseProcessLock();

@@ -7,6 +7,7 @@
  */
 
 #include "ntfspch.h"
+#include "include/openindex.h"
 
 /* GLOBALS *****************************************************************/
 
@@ -312,8 +313,10 @@ NtfsFsdDeviceControl(_In_ PDEVICE_OBJECT VolumeDeviceObject,
 
         KeEnterCriticalRegion();
         NtfsAcquireMetadata(DeviceExt);
-        NtfsDiskFlushVolumeKm(DeviceExt->StorageDevice);
-        if (IoForwardIrpSynchronously(DeviceExt->StorageDevice, Irp))
+        Status = NtfsDiskFlushVolumeKm(DeviceExt->StorageDevice);
+        if (!NT_SUCCESS(Status))
+            Irp->IoStatus.Information = 0;
+        else if (IoForwardIrpSynchronously(DeviceExt->StorageDevice, Irp))
             Status = Irp->IoStatus.Status;
         else
             Status = STATUS_UNSUCCESSFUL;
@@ -346,23 +349,40 @@ NtfsShutdownVolume(_In_ PDEVICE_OBJECT Device)
 
     VolCB = Device->DeviceExtension;
     ASSERT(VolCB != NULL);
+    KeEnterCriticalRegion();
     if (ReadBooleanAcquire(&VolCB->Dismounted) ||
         !ExAcquireRundownProtection(&VolCB->ShutdownFlushes))
+    {
+        KeLeaveCriticalRegion();
         return STATUS_SUCCESS;
+    }
     if (!ExAcquireRundownProtection(&VolCB->FileWrites))
     {
-        ExReleaseRundownProtection(&VolCB->ShutdownFlushes);
-        return STATUS_DEVICE_BUSY;
+        Status = STATUS_DEVICE_BUSY;
+        goto ReleaseShutdown;
     }
 
     ASSERT(VolCB->StorageDevice != NULL);
     Status = NtfsFlushVolume(VolCB, FALSE);
-    if (!NT_SUCCESS(Status))
-        NtfsDiskFlushVolumeKm(VolCB->StorageDevice);
-    MediaStatus = NtfsDiskFlushMediaKm(VolCB->StorageDevice);
+    if (Status != STATUS_VOLUME_DISMOUNTED && !ReadBooleanAcquire(&VolCB->DeviceRemoved))
+    {
+        if (!NT_SUCCESS(Status))
+            NtfsDiskFlushVolumeKm(VolCB->StorageDevice);
+        if (!ReadBooleanAcquire(&VolCB->DeviceRemoved))
+        {
+            MediaStatus = NtfsDiskFlushMediaKm(VolCB->StorageDevice);
+            if (NT_SUCCESS(Status))
+                Status = MediaStatus;
+        }
+    }
+    if (NT_SUCCESS(Status) && ReadBooleanAcquire(&VolCB->DeviceRemoved))
+        Status = STATUS_VOLUME_DISMOUNTED;
     ExReleaseRundownProtection(&VolCB->FileWrites);
+
+ReleaseShutdown:
     ExReleaseRundownProtection(&VolCB->ShutdownFlushes);
-    return NT_SUCCESS(Status) ? MediaStatus : Status;
+    KeLeaveCriticalRegion();
+    return Status;
 }
 
 static
@@ -371,6 +391,8 @@ NtfsShutdownVolumes(VOID)
 {
     PDEVICE_OBJECT *Devices = NULL;
     ULONG Count, Index, Bytes = 0;
+    enum { MaxEnumerationRetries = 6 };
+    ULONG Retries = 0;
     NTSTATUS Status;
 
     for (;;)
@@ -379,7 +401,18 @@ NtfsShutdownVolumes(VOID)
         if (NT_SUCCESS(Status))
             break;
         if (Devices)
+        {
+            if (Status == STATUS_BUFFER_TOO_SMALL)
+            {
+                ASSERT(Count > Bytes / sizeof(*Devices));
+                for (Index = 0; Index < Bytes / sizeof(*Devices); Index++)
+                    ObDereferenceObject(Devices[Index]);
+            }
             ExFreePoolWithTag((PVOID)Devices, TAG_NTFS);
+            if (Retries == MaxEnumerationRetries)
+                goto Failed;
+            Retries++;
+        }
         if (Status != STATUS_BUFFER_TOO_SMALL || Count > MAXULONG / sizeof(*Devices))
             goto Failed;
         Bytes = Count * sizeof(*Devices);
@@ -527,6 +560,7 @@ NtfsDetachDeletedLink(_In_ PNTFS_NATIVE_LCB Lcb)
 {
     PNTFS_LCB_ENTRY LinkEntry = CONTAINING_RECORD(Lcb, NTFS_LCB_ENTRY, Lcb);
 
+    NtfsSetOpenParent(Lcb, NULL);
     RemoveEntryList(&Lcb->ParentEntry);
     InitializeListHead(&Lcb->ParentEntry);
     RemoveEntryList(&LinkEntry->HashEntry);
@@ -1035,8 +1069,7 @@ NtfsCleanupFailedCreate(_In_ PVolumeContextBlock VolCB,
     }
     if (FileCB->NativeCcb.Lcb)
     {
-        ASSERT(FileCB->NativeCcb.Lcb->CleanupCount != 0);
-        FileCB->NativeCcb.Lcb->CleanupCount--;
+        NtfsCleanupOpenLink(VolCB, FileCB->NativeCcb.Lcb);
         DeleteLink = FileCB->DeletePending && FileCB->NativeCcb.Lcb->CleanupCount == 0;
     }
     DeleteRequested = DeleteLink ||
@@ -1285,8 +1318,7 @@ NtfsFsdCleanup(_In_ PDEVICE_OBJECT VolumeDeviceObject,
             }
             if (FileCB->NativeCcb.Lcb)
             {
-                ASSERT(FileCB->NativeCcb.Lcb->CleanupCount != 0);
-                FileCB->NativeCcb.Lcb->CleanupCount--;
+                NtfsCleanupOpenLink(VolCB, FileCB->NativeCcb.Lcb);
                 DeleteLink = FileCB->DeletePending &&
                              !NtfsIsLinkDetached(FileCB->NativeCcb.Lcb) &&
                              (FileCB->NativeCcb.Lcb->CleanupCount == 0 || FileCB->PosixDelete);

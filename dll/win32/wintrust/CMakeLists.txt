@@ -1,7 +1,7 @@
 
 spec2def(wintrust.dll wintrust.spec ADD_IMPORTLIB)
 
-include_directories(${REACTOS_SOURCE_DIR}/sdk/include/libernt/libs/zlib)
+include_directories(${LIBERNT_SOURCE_DIR}/sdk/include/libernt/libs/zlib)
 
 list(APPEND SOURCE
     asn.c
@@ -31,5 +31,5 @@ target_link_libraries(wintrust wine zlib oldnames ${PSEH_LIB})
 add_delay_importlibs(wintrust cryptui)
 add_importlibs(wintrust imagehlp crypt32 user32 advapi32 rpcrt4 msvcrt kernel32 ntdll)
 add_pch(wintrust precomp.h SOURCE)
-add_cd_file(TARGET wintrust DESTINATION reactos/system32 FOR all)
+add_cd_file(TARGET wintrust DESTINATION libernt/system32 FOR all)
 set_wine_module_FIXME(wintrust) # CORE-5743: No ARRAY_SIZE macro

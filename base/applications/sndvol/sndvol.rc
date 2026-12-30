@@ -33,6 +33,9 @@ IDI_MUTED_LIGHT ICON "../../../dll/shellext/stobject/resources/tray/speaker_mute
 #ifdef LANGUAGE_TR_TR
     #include "lang/tr-TR.rc"
 #endif
+#ifdef LANGUAGE_FR_FR
+    #include "lang/fr-FR.rc"
+#endif
 #ifdef LANGUAGE_UK_UA
     #include "lang/uk-UA.rc"
 #endif

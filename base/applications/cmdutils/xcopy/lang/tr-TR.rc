@@ -28,7 +28,7 @@ STRINGTABLE
 \n\
 Yazım:\n\
 XCOPY kaynak [hedef] [/I] [/S] [/Q] [/F] [/L] [/W] [/T] [/N] [/U]\n\
-\t     [/R] [/H] [/C] [/P] [/A] [/M] [/E] [/D] [/Y] [/-Y] [/K]\n\
+\t     [/R] [/H] [/C] [/P] [/A] [/M] [/E] [/D] [/Y] [/-Y] [/K] [/Z]\n\
 \n\
 Nereye:\n\
 \n\
@@ -41,6 +41,7 @@ Nereye:\n\
 [/L]  Kopyalanacak adları göstererek işlem taklidini eder.\n\
 [/W]  Kopyalama işlemine başlamadan önce sorar.\n\
 [/T]  Boş dizin yapısını oluşturur ama dosyaları kopyalamaz.\n\
+[/Z]  Ağ paylaşımıyla yarıda kalan kopyalamayı sürdürür.\n\
 [/Y]  Dosyaların üzerine yazarken sormaz.\n\
 [/-Y] Dosyaların üzerine yazarken sormayı etkinleştirir.\n\
 [/P]  Çoğlatmadan önce tüm kaynak dosyalar için sorar.\n\

@@ -1,6 +1,6 @@
 include_directories(
-    ${REACTOS_SOURCE_DIR}/sdk/include/libernt/libs/zlib
-    ${REACTOS_SOURCE_DIR}/sdk/lib/3rdparty/zlib/contrib)
+    ${LIBERNT_SOURCE_DIR}/sdk/include/libernt/libs/zlib
+    ${LIBERNT_SOURCE_DIR}/sdk/lib/3rdparty/zlib/contrib)
 
 list(APPEND SOURCE
     main.cpp
@@ -19,4 +19,4 @@ if(MSVC)
 endif()
 target_link_libraries(lntmsix cppstl cpprt uuid minizip zlib)
 add_importlibs(lntmsix advapi32 bcrypt comctl32 crypt32 gdi32 gdiplus ole32 shell32 shlwapi user32 wintrust xmllite msvcrt kernel32 ntdll)
-add_cd_file(TARGET lntmsix DESTINATION reactos/system32 FOR all)
+add_cd_file(TARGET lntmsix DESTINATION libernt/system32 FOR all)

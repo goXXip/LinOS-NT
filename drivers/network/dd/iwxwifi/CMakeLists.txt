@@ -25,13 +25,13 @@ list(APPEND SOURCE
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}
     ../iwmwifi
-    ${REACTOS_SOURCE_DIR}/sdk/lib/drivers/rsna_supplicant)
+    ${LIBERNT_SOURCE_DIR}/sdk/lib/drivers/rsna_supplicant)
 
 add_library(iwxwifi MODULE ${SOURCE} iwxwifi.rc)
 set_module_type(iwxwifi kernelmodedriver)
 target_link_libraries(iwxwifi rsna_supplicant)
 add_importlibs(iwxwifi ndis ntoskrnl hal)
-add_cd_file(TARGET iwxwifi DESTINATION reactos/system32/drivers NO_CAB FOR all)
+add_cd_file(TARGET iwxwifi DESTINATION libernt/system32/drivers NO_CAB FOR all)
 add_driver_inf(iwxwifi netiwxwifi.inf)
 
 foreach(_firmware
@@ -54,5 +54,5 @@ foreach(_firmware
         iwlwifi-ty-a0-gf-a0-77.ucode
         iwlwifi-ty-a0-gf-a0.pnvm
         )
-    add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/${_firmware} DESTINATION reactos/system32/drivers/iwlwifi NO_CAB FOR all)
+    add_cd_file(FILE ${CMAKE_CURRENT_SOURCE_DIR}/fw/${_firmware} DESTINATION libernt/system32/drivers/iwlwifi NO_CAB FOR all)
 endforeach()

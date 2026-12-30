@@ -1,279 +1,775 @@
 /*
- * PROJECT:     PAINT for ReactOS
- * LICENSE:     LGPL-2.0-or-later (https://spdx.org/licenses/LGPL-2.0-or-later)
- * PURPOSE:     Turkish resource file
- * TRANSLATORS: Copyright 2013-2016, 2019 Erdem Ersoy (eersoy93) <erdemersoy@erdemersoy.net>
- *              Copyright 2021-2022 Süleyman Poyraz <zaryob.dev@gmail.com>
- *              Copyright 2024 Mahir Gül <mahirgul@gmail.com>
+ * PROJECT:     LiberNT Paint
+ * LICENSE:     GPL-3.0-only (https://spdx.org/licenses/GPL-3.0-only)
+ * PURPOSE:     Turkish resources
+ * COPYRIGHT:   Copyright 2026 LiberNT
  */
 
-LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+LANGUAGE LANG_TURKISH, SUBLANG_TURKISH_TURKEY
 
-//IDB_FONTSTOOLBAR BITMAP "img/fontstoolbar-tr-TR.bmp"
-
-ID_MENU MENU
+IDM_MAIN MENU
 BEGIN
     POPUP "&Dosya"
     BEGIN
-        MENUITEM "&Yeni\tCtrl+N", IDM_FILENEW
-        MENUITEM "&Aç...\tCtrl+O", IDM_FILEOPEN
-        MENUITEM "&Kaydet\tCtrl+S", IDM_FILESAVE
-        MENUITEM "&Farklı Kaydet...", IDM_FILESAVEAS
+        MENUITEM "&Yeni\tCtrl+N", CMD_NEW
+        MENUITEM "&Aç...\tCtrl+O", CMD_OPEN
         MENUITEM SEPARATOR
-        MENUITEM "Tarayıcıdan ya da Kameradan...", IDM_FILEFROMSCANNERORCAMERA
+        MENUITEM "&Kaydet\tCtrl+S", CMD_SAVE
+        MENUITEM "&Farklı kaydet...\tCtrl+Shift+S", CMD_SAVE_AS
+        MENUITEM "&Dışa aktar...\tCtrl+Shift+E", CMD_EXPORT
         MENUITEM SEPARATOR
-        MENUITEM "Sayfa Görünümü", IDM_FILEPAGEVIEW
-        MENUITEM "Sayfa Ayarla...", IDM_FILEPAGESETUP
-        MENUITEM "Ya&zdır...\tCtrl+P", IDM_FILEPRINT
+        MENUITEM "Ya&zdır...\tCtrl+P", CMD_PRINT
+        MENUITEM "&Masaüstü arka planı yap", CMD_WALLPAPER
         MENUITEM SEPARATOR
-        MENUITEM "Gönder...", IDM_FILESEND
-        MENUITEM SEPARATOR
-        MENUITEM "&Duvar Kağıdı Yap (Döşeli)", IDM_FILEASWALLPAPERPLANE
-        MENUITEM "D&uvar Kağıdı Yap (Ortalanmış)", IDM_FILEASWALLPAPERCENTERED
-        MENUITEM "Du&var Kağıdı Yap (Uzatılmış)", IDM_FILEASWALLPAPERSTRETCHED
-        MENUITEM SEPARATOR
-        MENUITEM "En Son Kullanılan Dosya", IDM_FILEMOSTRECENTLYUSEDFILE, GRAYED
-        MENUITEM SEPARATOR
-        MENUITEM "Ç&ıkış\tAlt+F4", IDM_FILEEXIT
+        MENUITEM "&Resmi kapat\tCtrl+W", CMD_CLOSE
+        MENUITEM "&Çıkış\tAlt+F4", CMD_EXIT
     END
     POPUP "D&üzen"
     BEGIN
-        MENUITEM "&Geri Al\tCtrl+Z", IDM_EDITUNDO
-        MENUITEM "&Yeniden Yap\tCtrl+Y", IDM_EDITREDO
+        MENUITEM "&Geri al\tCtrl+Z", CMD_UNDO
+        MENUITEM "&Yinele\tCtrl+Y", CMD_REDO
         MENUITEM SEPARATOR
-        MENUITEM "&Kes\tCtrl+X", IDM_EDITCUT
-        MENUITEM "K&opyala\tCtrl+C", IDM_EDITCOPY
-        MENUITEM "Y&apıştır\tCtrl+V", IDM_EDITPASTE
+        MENUITEM "&Kes\tCtrl+X", CMD_CUT
+        MENUITEM "K&opyala\tCtrl+C", CMD_COPY
+        MENUITEM "&Birleşik kopyala\tCtrl+Shift+C", CMD_COPY_MERGED
+        MENUITEM "Y&apıştır\tCtrl+V", CMD_PASTE
+        MENUITEM "&Temizle\tDel", CMD_CLEAR
         MENUITEM SEPARATOR
-        MENUITEM "Crop &selection", IDM_CROPSELECTION
-        MENUITEM "&Seçimi Sil\tDel", IDM_EDITDELETESELECTION
-        MENUITEM "S&eçimi Evir", IDM_EDITINVERTSELECTION
-        MENUITEM "&Tümünü Seç\tCtrl+A", IDM_EDITSELECTALL
+        MENUITEM "&Çizim rengiyle doldur\tCtrl+Backspace", CMD_FILL
+        MENUITEM "&İkinci renkle doldur\tCtrl+Shift+Backspace", CMD_FILL_SECOND
+        MENUITEM "&Desenle doldur", CMD_PATTERN_FILL
+        MENUITEM "&Seçimi desen yap", CMD_PATTERN_SET
+        MENUITEM "S&eçimi fırça ucu yap", CMD_TIP_SET
+        MENUITEM "D&ış çizgi...", CMD_EFFECT_FIRST + 32
         MENUITEM SEPARATOR
-        MENUITEM "Ş&uraya Kopyala...", IDM_EDITCOPYTO
-        MENUITEM "Şu&radan Yapıştır...", IDM_EDITPASTEFROM
-    END
-    POPUP "&Görünüm"
-    BEGIN
-        MENUITEM "&Araç Çubuğu\tCtrl+T", IDM_VIEWTOOLBOX, CHECKED
-        MENUITEM "&Renk Paleti\tCtrl+L", IDM_VIEWCOLORPALETTE, CHECKED
-        MENUITEM "&Durum Çubuğu", IDM_VIEWSTATUSBAR, CHECKED
-        MENUITEM "&Metin Çubuğu", IDM_FORMATICONBAR, CHECKED, GRAYED
+        MENUITEM "Se&rbest dönüştür\tCtrl+T", CMD_TRANSFORM
         MENUITEM SEPARATOR
-        POPUP "&Yakınlaştırma"
-        BEGIN
-            POPUP "&Kullanıcı Tanımlı"
-            BEGIN
-                MENUITEM "%12,5", IDM_VIEWZOOM125
-                MENUITEM "%25", IDM_VIEWZOOM25
-                MENUITEM "%50", IDM_VIEWZOOM50
-                MENUITEM "%100", IDM_VIEWZOOM100
-                MENUITEM "%200", IDM_VIEWZOOM200
-                MENUITEM "%400", IDM_VIEWZOOM400
-                MENUITEM "%800", IDM_VIEWZOOM800
-            END
-            MENUITEM SEPARATOR
-            MENUITEM "K&ılavuzu Göster\tCtrl+G", IDM_VIEWSHOWGRID
-            MENUITEM "K&üçük Resim Göster", IDM_VIEWSHOWMINIATURE
-        END
-        MENUITEM "&Tam Ekran\tCtrl+F", IDM_VIEWFULLSCREEN
+        MENUITEM "Re&nkleri değiş tokuş et\tX", CMD_SWAP
+        MENUITEM "S&iyah ve beyaz renkler\tD", CMD_DEFAULT_COLORS
     END
     POPUP "&Resim"
     BEGIN
-        MENUITEM "&Döndür ya da Yansıt...\tCtrl+R", IDM_IMAGEROTATEMIRROR
-        MENUITEM "&Yeniden Boyutlandır veya Eğ...\tCtrl+W", IDM_IMAGESTRETCHSKEW
-        MENUITEM "&Kırp", IDM_IMAGECROP
-        MENUITEM "&Renkleri Tersine Çevir\tCtrl+I", IDM_IMAGEINVERTCOLORS
-        MENUITEM "&Öznitelikler...\tCtrl+E", IDM_IMAGEATTRIBUTES
-        MENUITEM "R&esmi Sil\tCtrl+Shift+N", IDM_IMAGEDELETEIMAGE
-        MENUITEM "D&onuk Çiz", IDM_IMAGEDRAWOPAQUE
+        MENUITEM "&Yeniden boyutlandır...\tCtrl+R", CMD_RESIZE
+        MENUITEM "&Tuval boyutu...\tCtrl+Shift+R", CMD_CANVAS_SIZE
+        MENUITEM "&Seçime göre kırp", CMD_CROP
+        MENUITEM "&Boş kenarları kırp", CMD_TRIM
+        MENUITEM SEPARATOR
+        MENUITEM "S&ağa döndür", CMD_TURN_RIGHT
+        MENUITEM "S&ola döndür", CMD_TURN_LEFT
+        MENUITEM "&180° döndür", CMD_TURN_HALF
+        MENUITEM "A&çıyla döndür...", CMD_EFFECT_FIRST + 34
+        MENUITEM "Yatay ç&evir", CMD_FLIP_H
+        MENUITEM "&Dikey çevir", CMD_FLIP_V
+        MENUITEM SEPARATOR
+        POPUP "&Renkleri ayarla"
+        BEGIN
+            MENUITEM "&Parlaklık ve karşıtlık...", CMD_EFFECT_FIRST + 1
+            MENUITEM "&Düzeyler...\tCtrl+L", CMD_EFFECT_FIRST + 2
+            MENUITEM "&Eğriler...\tCtrl+M", CMD_EFFECT_FIRST + 3
+            MENUITEM "P&ozlama...", CMD_EFFECT_FIRST + 4
+            MENUITEM SEPARATOR
+            MENUITEM "&Canlılık...", CMD_EFFECT_FIRST + 5
+            MENUITEM "&Ton ve doygunluk...\tCtrl+U", CMD_EFFECT_FIRST + 6
+            MENUITEM "&Renk dengesi...\tCtrl+B", CMD_EFFECT_FIRST + 7
+            MENUITEM "&Siyah beyaz...", CMD_EFFECT_FIRST + 8
+            MENUITEM "&Fotoğraf filtresi...", CMD_EFFECT_FIRST + 9
+            MENUITEM "Re&nk geçişi eşlemi...", CMD_EFFECT_FIRST + 10
+            MENUITEM "&Kanal karıştırıcı...", CMD_EFFECT_FIRST + 35
+            MENUITEM "Se&çmeli renk...", CMD_EFFECT_FIRST + 36
+            MENUITEM SEPARATOR
+            MENUITEM "&Gölgeler ve parlak alanlar...", CMD_EFFECT_FIRST + 37
+            MENUITEM "Net&lik...", CMD_EFFECT_FIRST + 38
+            MENUITEM SEPARATOR
+            MENUITEM "Posterle&ştir...", CMD_EFFECT_FIRST + 11
+            MENUITEM "Eş&ik...", CMD_EFFECT_FIRST + 12
+            MENUITEM SEPARATOR
+            MENUITEM "Oto&matik ton\tCtrl+Shift+L", CMD_AUTO_TONE
+            MENUITEM "Otomatik karşıtlık", CMD_AUTO_CONTRAST
+            MENUITEM "Ters çe&vir\tCtrl+I", CMD_INVERT
+            MENUITEM "Renkleri k&aldır\tCtrl+Shift+U", CMD_GRAY
+        END
+        POPUP "&Filtre"
+        BEGIN
+            MENUITEM "&Son filtreyi yinele\tCtrl+Alt+F", CMD_REPEAT_FILTER
+            MENUITEM SEPARATOR
+            MENUITEM "&Gauss bulanıklığı...", CMD_EFFECT_FIRST + 14
+            MENUITEM "&Hareket bulanıklığı...", CMD_EFFECT_FIRST + 15
+            MENUITEM "&Yakınlaştırma bulanıklığı...", CMD_EFFECT_FIRST + 16
+            MENUITEM "&Mercek bulanıklığı...", CMD_EFFECT_FIRST + 40
+            MENUITEM "Y&üzey bulanıklığı...", CMD_EFFECT_FIRST + 39
+            MENUITEM SEPARATOR
+            MENUITEM "&Keskinleştir...", CMD_EFFECT_FIRST + 17
+            MENUITEM "Yüks&ek geçiren...", CMD_EFFECT_FIRST + 18
+            MENUITEM SEPARATOR
+            MENUITEM "Gü&rültü ekle...", CMD_EFFECT_FIRST + 19
+            MENUITEM "&Film greni...", CMD_EFFECT_FIRST + 44
+            MENUITEM "&Ortanca...", CMD_EFFECT_FIRST + 20
+            MENUITEM SEPARATOR
+            MENUITEM "&Pikselleştir...", CMD_EFFECT_FIRST + 21
+            MENUITEM "K&abartma...", CMD_EFFECT_FIRST + 22
+            MENUITEM "Ke&narları bul...", CMD_EFFECT_FIRST + 23
+            MENUITEM "Kenar karar&tma...", CMD_EFFECT_FIRST + 24
+            MENUITEM "&Işıma...", CMD_EFFECT_FIRST + 43
+            MENUITEM "Ya&ğlı boya...", CMD_EFFECT_FIRST + 41
+            MENUITEM "Yar&ım ton...", CMD_EFFECT_FIRST + 42
+            MENUITEM "&Bulutlar...", CMD_EFFECT_FIRST + 25
+        END
     END
-    POPUP "R&enkler"
+    POPUP "&Katman"
     BEGIN
-        MENUITEM "&Renk Paletini Düzenle...", IDM_COLORSEDITPALETTE
+        MENUITEM "&Yeni katman\tCtrl+Shift+N", CMD_LAYER_NEW
+        MENUITEM "&Katmanı çoğalt\tCtrl+J", CMD_LAYER_COPY
+        MENUITEM "K&esilenden katman\tCtrl+Shift+J", CMD_LAYER_CUT
+        MENUITEM "&Görünenden katman\tCtrl+Shift+Alt+E", CMD_LAYER_STAMP
+        MENUITEM "K&atmanı sil", CMD_LAYER_DELETE
+        MENUITEM "Ye&niden adlandır...\tF2", CMD_LAYER_RENAME
         MENUITEM SEPARATOR
-        MENUITEM "&Çağdaş Renk Paleti", IDM_COLORSMODERNPALETTE
-        MENUITEM "&Eski Renk Paleti", IDM_COLORSOLDPALETTE
-        MENUITEM "Grayscale palette", IDM_COLORSGRAYSCALE
-        MENUITEM "Monochrome palette", IDM_COLORSMONOCHROME
+        POPUP "Yen&i ayar katmanı"
+        BEGIN
+            MENUITEM "&Parlaklık ve karşıtlık...", CMD_ADJUST_FIRST + 1
+            MENUITEM "&Düzeyler...", CMD_ADJUST_FIRST + 2
+            MENUITEM "&Eğriler...", CMD_ADJUST_FIRST + 3
+            MENUITEM "P&ozlama...", CMD_ADJUST_FIRST + 4
+            MENUITEM SEPARATOR
+            MENUITEM "&Canlılık...", CMD_ADJUST_FIRST + 5
+            MENUITEM "&Ton ve doygunluk...", CMD_ADJUST_FIRST + 6
+            MENUITEM "&Renk dengesi...", CMD_ADJUST_FIRST + 7
+            MENUITEM "&Siyah beyaz...", CMD_ADJUST_FIRST + 8
+            MENUITEM "&Fotoğraf filtresi...", CMD_ADJUST_FIRST + 9
+            MENUITEM "Re&nk geçişi eşlemi...", CMD_ADJUST_FIRST + 10
+            MENUITEM "&Kanal karıştırıcı...", CMD_ADJUST_FIRST + 35
+            MENUITEM "Se&çmeli renk...", CMD_ADJUST_FIRST + 36
+            MENUITEM SEPARATOR
+            MENUITEM "Poster&leştir...", CMD_ADJUST_FIRST + 11
+            MENUITEM "E&şik...", CMD_ADJUST_FIRST + 12
+            MENUITEM "Ters çe&vir", CMD_ADJUST_FIRST + 13
+        END
+        MENUITEM "Aya&rı düzenle...", CMD_ADJUST_EDIT
+        POPUP "&Maske"
+        BEGIN
+            MENUITEM "&Ekle, tümünü ya da seçimi göster", CMD_MASK_SHOW
+            MENUITEM "E&kle, tümünü ya da seçimi gizle", CMD_MASK_HIDE
+            MENUITEM SEPARATOR
+            MENUITEM "&Maskeyi boya", CMD_MASK_EDIT
+            MENUITEM "K&apat", CMD_MASK_OFF
+            MENUITEM "&Ters çevir", CMD_MASK_INVERT
+            MENUITEM SEPARATOR
+            MENUITEM "&Uygula", CMD_MASK_APPLY
+            MENUITEM "&Sil", CMD_MASK_DELETE
+        END
+        MENUITEM "Gr&upla\tCtrl+G", CMD_LAYER_GROUP
+        MENUITEM "Gru&bu çöz\tCtrl+Shift+G", CMD_LAYER_UNGROUP
+        MENUITEM "A&lttaki katmana kırp\tCtrl+Alt+G", CMD_LAYER_CLIP
+        MENUITEM "&Saydam pikselleri kilitle", CMD_LAYER_LOCK
+        POPUP "Ka&tman efektleri"
+        BEGIN
+            MENUITEM "&Gölge...", CMD_EFFECT_FIRST + 33
+            MENUITEM "&İç gölge...", CMD_EFFECT_FIRST + 45
+            MENUITEM "&Dış ışıma...", CMD_EFFECT_FIRST + 46
+            MENUITEM "&Renk kaplama...", CMD_EFFECT_FIRST + 47
+        END
+        MENUITEM SEPARATOR
+        POPUP "Kar&ışım kipi"
+        BEGIN
+            MENUITEM "İçinden geçir", CMD_BLEND_FIRST + 26
+            MENUITEM "Normal", CMD_BLEND_FIRST
+            MENUITEM "Çoğalt", CMD_BLEND_FIRST + 1
+            MENUITEM "Ekran", CMD_BLEND_FIRST + 2
+            MENUITEM "Kaplama", CMD_BLEND_FIRST + 3
+            MENUITEM "Yumuşak ışık", CMD_BLEND_FIRST + 4
+            MENUITEM "Sert ışık", CMD_BLEND_FIRST + 5
+            MENUITEM "Koyulaştır", CMD_BLEND_FIRST + 6
+            MENUITEM "Açıklaştır", CMD_BLEND_FIRST + 7
+            MENUITEM "Renk soldurma", CMD_BLEND_FIRST + 8
+            MENUITEM "Renk yakma", CMD_BLEND_FIRST + 9
+            MENUITEM "Fark", CMD_BLEND_FIRST + 10
+            MENUITEM "Ekle", CMD_BLEND_FIRST + 11
+            MENUITEM SEPARATOR
+            MENUITEM "Doğrusal yakma", CMD_BLEND_FIRST + 12
+            MENUITEM "Canlı ışık", CMD_BLEND_FIRST + 13
+            MENUITEM "Doğrusal ışık", CMD_BLEND_FIRST + 14
+            MENUITEM "İğne ışık", CMD_BLEND_FIRST + 15
+            MENUITEM "Sert karışım", CMD_BLEND_FIRST + 16
+            MENUITEM "Daha koyu renk", CMD_BLEND_FIRST + 17
+            MENUITEM "Daha açık renk", CMD_BLEND_FIRST + 18
+            MENUITEM "Dışlama", CMD_BLEND_FIRST + 19
+            MENUITEM "Çıkar", CMD_BLEND_FIRST + 20
+            MENUITEM "Böl", CMD_BLEND_FIRST + 21
+            MENUITEM "Ton", CMD_BLEND_FIRST + 22
+            MENUITEM "Doygunluk", CMD_BLEND_FIRST + 23
+            MENUITEM "Renk", CMD_BLEND_FIRST + 24
+            MENUITEM "Işıklılık", CMD_BLEND_FIRST + 25
+        END
+        POPUP "&Opaklık"
+        BEGIN
+            MENUITEM "100%", CMD_LAYER_OPACITY_FIRST + 9
+            MENUITEM "90%", CMD_LAYER_OPACITY_FIRST + 8
+            MENUITEM "80%", CMD_LAYER_OPACITY_FIRST + 7
+            MENUITEM "70%", CMD_LAYER_OPACITY_FIRST + 6
+            MENUITEM "60%", CMD_LAYER_OPACITY_FIRST + 5
+            MENUITEM "50%", CMD_LAYER_OPACITY_FIRST + 4
+            MENUITEM "40%", CMD_LAYER_OPACITY_FIRST + 3
+            MENUITEM "30%", CMD_LAYER_OPACITY_FIRST + 2
+            MENUITEM "20%", CMD_LAYER_OPACITY_FIRST + 1
+            MENUITEM "10%", CMD_LAYER_OPACITY_FIRST
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Yukarı ta&şı", CMD_LAYER_UP
+        MENUITEM "Aşa&ğı taşı", CMD_LAYER_DOWN
+        MENUITEM "Yatay &çevir", CMD_LAYER_FLIP_H
+        MENUITEM "&Dikey çevir", CMD_LAYER_FLIP_V
+        MENUITEM SEPARATOR
+        MENUITEM "Alttakiyle birleştir\tCtrl+E", CMD_LAYER_MERGE
+        MENUITEM "Resmi tek katman ya&p", CMD_LAYER_FLATTEN
     END
-    POPUP "&Yardım"
+    POPUP "&Seçim"
     BEGIN
-        MENUITEM "&Yardım Konuları", IDM_HELPHELPTOPICS
+        MENUITEM "&Tümünü seç\tCtrl+A", CMD_SELECT_ALL
+        MENUITEM "&Seçimi kaldır\tCtrl+D", CMD_SELECT_NONE
+        MENUITEM "&Yeniden seç\tCtrl+Shift+D", CMD_RESELECT
+        MENUITEM "S&eçimi ters çevir\tCtrl+Shift+I", CMD_SELECT_INVERT
+        MENUITEM "&Hızlı maske\tQ", CMD_QUICK_MASK
         MENUITEM SEPARATOR
-        MENUITEM "&Hakkında...", IDM_HELPINFO
+        MENUITEM "&Renk aralığı...", CMD_EFFECT_FIRST + 31
+        MENUITEM "&Katman pikselleri", CMD_SELECT_LAYER
+        MENUITEM "K&atman maskesi", CMD_SELECT_MASK
+        MENUITEM SEPARATOR
+        MENUITEM "Y&umuşat...\tShift+F6", CMD_EFFECT_FIRST + 26
+        MENUITEM "&Genişlet...", CMD_EFFECT_FIRST + 27
+        MENUITEM "&Daralt...", CMD_EFFECT_FIRST + 28
+        MENUITEM "Ke&narlık...", CMD_EFFECT_FIRST + 29
+        MENUITEM "D&üzleştir...", CMD_EFFECT_FIRST + 30
     END
-END
-
-ID_POPUPMENU MENU
-BEGIN
-    POPUP "Popup #0"
+    POPUP "&Görünüm"
     BEGIN
-        MENUITEM "&Kes\tCtrl+X", IDM_EDITCUT
-        MENUITEM "K&opyala\tCtrl+C", IDM_EDITCOPY
-        MENUITEM "Y&apıştır\tCtrl+V", IDM_EDITPASTE
+        MENUITEM "&Yakınlaştır\tCtrl++", CMD_ZOOM_IN
+        MENUITEM "&Uzaklaştır\tCtrl+-", CMD_ZOOM_OUT
+        MENUITEM "&Gerçek boyut\tCtrl+1", CMD_ZOOM_FULL
+        MENUITEM "&Pencereye sığdır\tCtrl+0", CMD_ZOOM_FIT
         MENUITEM SEPARATOR
-        MENUITEM "Crop &selection", IDM_CROPSELECTION
-        MENUITEM "&Seçimi Sil\tDel", IDM_EDITDELETESELECTION
-        MENUITEM "&Tümünü Seç\tCtrl+A", IDM_EDITSELECTALL
+        MENUITEM "G&örünümü sola döndür", CMD_ROTATE_LEFT
+        MENUITEM "Gö&rünümü sağa döndür", CMD_ROTATE_RIGHT
+        MENUITEM "&Döndürmeyi sıfırla", CMD_ROTATE_RESET
         MENUITEM SEPARATOR
-        MENUITEM "Ş&uraya Kopyala...", IDM_EDITCOPYTO
-        MENUITEM "Şu&radan Yapıştır...", IDM_EDITPASTEFROM
+        MENUITEM "P&iksel ızgarası", CMD_PIXEL_GRID
+        POPUP "&Kılavuzlar ve ızgara"
+        BEGIN
+            MENUITEM "&Dikey kılavuz", CMD_GUIDE_FIRST
+            MENUITEM "&Yatay kılavuz", CMD_GUIDE_FIRST + 1
+            MENUITEM "&Seçimin çevresine kılavuz", CMD_GUIDE_SELECTION
+            MENUITEM "&Kılavuzları temizle", CMD_GUIDE_CLEAR
+            MENUITEM SEPARATOR
+            MENUITEM "&Izgarayı göster", CMD_GRID
+            MENUITEM "Y&apış", CMD_SNAP
+        END
+        POPUP "&Aynalı boyama"
+        BEGIN
+            MENUITEM "&Kapalı", CMD_MIRROR_FIRST
+            MENUITEM "&Sol ve sağ", CMD_MIRROR_FIRST + 1
+            MENUITEM "&Üst ve alt", CMD_MIRROR_FIRST + 2
+            MENUITEM "&Her ikisi", CMD_MIRROR_FIRST + 3
+        END
         MENUITEM SEPARATOR
-        MENUITEM "&Döndür ya da Yansıt...\tCtrl+R", IDM_IMAGEROTATEMIRROR
-        MENUITEM "&Yeniden Boyutlandır veya Eğ...\tCtrl+W", IDM_IMAGESTRETCHSKEW
-        MENUITEM "Re&nkleri Tersine Çevir\tCtrl+I", IDM_IMAGEINVERTCOLORS
+        MENUITEM "Pai&nt hakkında", CMD_ABOUT
     END
 END
 
-ID_ACCELERATORS ACCELERATORS
+IDM_BLEND MENU
 BEGIN
-    "^N", IDM_FILENEW
-    "^O", IDM_FILEOPEN
-    "^S", IDM_FILESAVE
-    "^Z", IDM_EDITUNDO
-    "^Y", IDM_EDITREDO
-    "^X", IDM_EDITCUT
-    "^C", IDM_EDITCOPY
-    "^V", IDM_EDITPASTE
-    VK_DELETE, IDM_EDITDELETESELECTION, VIRTKEY
-    "^A", IDM_EDITSELECTALL
-    "^T", IDM_VIEWTOOLBOX
-    "^L", IDM_VIEWCOLORPALETTE
-    "^G", IDM_VIEWSHOWGRID
-    "^F", IDM_VIEWFULLSCREEN
-    "^R", IDM_IMAGEROTATEMIRROR
-    "^W", IDM_IMAGESTRETCHSKEW
-    "^I", IDM_IMAGEINVERTCOLORS
-    "^E", IDM_IMAGEATTRIBUTES
-    "N", IDM_IMAGEDELETEIMAGE, CONTROL, SHIFT, VIRTKEY
-    VK_ADD, IDM_CTRL_PLUS, CONTROL, VIRTKEY
-    VK_SUBTRACT, IDM_CTRL_MINUS, CONTROL, VIRTKEY
-    VK_OEM_PLUS, IDM_CTRL_PLUS, CONTROL, VIRTKEY
-    VK_OEM_MINUS, IDM_CTRL_MINUS, CONTROL, VIRTKEY
+    POPUP ""
+    BEGIN
+        MENUITEM "İçinden geçir", CMD_BLEND_FIRST + 26
+        MENUITEM "Normal", CMD_BLEND_FIRST
+        MENUITEM "Çoğalt", CMD_BLEND_FIRST + 1
+        MENUITEM "Ekran", CMD_BLEND_FIRST + 2
+        MENUITEM "Kaplama", CMD_BLEND_FIRST + 3
+        MENUITEM "Yumuşak ışık", CMD_BLEND_FIRST + 4
+        MENUITEM "Sert ışık", CMD_BLEND_FIRST + 5
+        MENUITEM "Koyulaştır", CMD_BLEND_FIRST + 6
+        MENUITEM "Açıklaştır", CMD_BLEND_FIRST + 7
+        MENUITEM "Renk soldurma", CMD_BLEND_FIRST + 8
+        MENUITEM "Renk yakma", CMD_BLEND_FIRST + 9
+        MENUITEM "Fark", CMD_BLEND_FIRST + 10
+        MENUITEM "Ekle", CMD_BLEND_FIRST + 11
+        MENUITEM SEPARATOR
+        MENUITEM "Doğrusal yakma", CMD_BLEND_FIRST + 12
+        MENUITEM "Canlı ışık", CMD_BLEND_FIRST + 13
+        MENUITEM "Doğrusal ışık", CMD_BLEND_FIRST + 14
+        MENUITEM "İğne ışık", CMD_BLEND_FIRST + 15
+        MENUITEM "Sert karışım", CMD_BLEND_FIRST + 16
+        MENUITEM "Daha koyu renk", CMD_BLEND_FIRST + 17
+        MENUITEM "Daha açık renk", CMD_BLEND_FIRST + 18
+        MENUITEM "Dışlama", CMD_BLEND_FIRST + 19
+        MENUITEM "Çıkar", CMD_BLEND_FIRST + 20
+        MENUITEM "Böl", CMD_BLEND_FIRST + 21
+        MENUITEM "Ton", CMD_BLEND_FIRST + 22
+        MENUITEM "Doygunluk", CMD_BLEND_FIRST + 23
+        MENUITEM "Renk", CMD_BLEND_FIRST + 24
+        MENUITEM "Işıklılık", CMD_BLEND_FIRST + 25
+        MENUITEM SEPARATOR
+        POPUP "&Opaklık"
+        BEGIN
+            MENUITEM "100%", CMD_LAYER_OPACITY_FIRST + 9
+            MENUITEM "90%", CMD_LAYER_OPACITY_FIRST + 8
+            MENUITEM "80%", CMD_LAYER_OPACITY_FIRST + 7
+            MENUITEM "70%", CMD_LAYER_OPACITY_FIRST + 6
+            MENUITEM "60%", CMD_LAYER_OPACITY_FIRST + 5
+            MENUITEM "50%", CMD_LAYER_OPACITY_FIRST + 4
+            MENUITEM "40%", CMD_LAYER_OPACITY_FIRST + 3
+            MENUITEM "30%", CMD_LAYER_OPACITY_FIRST + 2
+            MENUITEM "20%", CMD_LAYER_OPACITY_FIRST + 1
+            MENUITEM "10%", CMD_LAYER_OPACITY_FIRST
+        END
+    END
 END
 
-IDD_MIRRORROTATE DIALOGEX 100, 100, 180, 100
+IDM_SHAPE MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Çizgi", CMD_SHAPE_FIRST
+        MENUITEM "Ok", CMD_SHAPE_FIRST + 1
+        MENUITEM "Dikdörtgen", CMD_SHAPE_FIRST + 2
+        MENUITEM "Yuvarlatılmış dikdörtgen", CMD_SHAPE_FIRST + 3
+        MENUITEM "Elips", CMD_SHAPE_FIRST + 4
+        MENUITEM "Üçgen", CMD_SHAPE_FIRST + 5
+        MENUITEM "Baklava", CMD_SHAPE_FIRST + 6
+        MENUITEM "Altıgen", CMD_SHAPE_FIRST + 7
+        MENUITEM "Yıldız", CMD_SHAPE_FIRST + 8
+        MENUITEM SEPARATOR
+        MENUITEM "Dış çizgi", CMD_SHAPE_MODE_FIRST
+        MENUITEM "Dolu", CMD_SHAPE_MODE_FIRST + 1
+        MENUITEM "Dış çizgili dolu", CMD_SHAPE_MODE_FIRST + 2
+    END
+END
+
+IDM_SIZE MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "1 px", CMD_SIZE_FIRST
+        MENUITEM "2 px", CMD_SIZE_FIRST + 1
+        MENUITEM "3 px", CMD_SIZE_FIRST + 2
+        MENUITEM "5 px", CMD_SIZE_FIRST + 3
+        MENUITEM "8 px", CMD_SIZE_FIRST + 4
+        MENUITEM "12 px", CMD_SIZE_FIRST + 5
+        MENUITEM "20 px", CMD_SIZE_FIRST + 6
+        MENUITEM "32 px", CMD_SIZE_FIRST + 7
+        MENUITEM "48 px", CMD_SIZE_FIRST + 8
+        MENUITEM "80 px", CMD_SIZE_FIRST + 9
+        MENUITEM "120 px", CMD_SIZE_FIRST + 10
+        MENUITEM "200 px", CMD_SIZE_FIRST + 11
+        MENUITEM "300 px", CMD_SIZE_FIRST + 12
+        MENUITEM "500 px", CMD_SIZE_FIRST + 13
+    END
+END
+
+IDM_OPACITY MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "100%", CMD_OPACITY_FIRST + 9
+        MENUITEM "90%", CMD_OPACITY_FIRST + 8
+        MENUITEM "80%", CMD_OPACITY_FIRST + 7
+        MENUITEM "70%", CMD_OPACITY_FIRST + 6
+        MENUITEM "60%", CMD_OPACITY_FIRST + 5
+        MENUITEM "50%", CMD_OPACITY_FIRST + 4
+        MENUITEM "40%", CMD_OPACITY_FIRST + 3
+        MENUITEM "30%", CMD_OPACITY_FIRST + 2
+        MENUITEM "20%", CMD_OPACITY_FIRST + 1
+        MENUITEM "10%", CMD_OPACITY_FIRST
+    END
+END
+
+IDM_TOLERANCE MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "0", CMD_TOLERANCE_FIRST
+        MENUITEM "8", CMD_TOLERANCE_FIRST + 1
+        MENUITEM "16", CMD_TOLERANCE_FIRST + 2
+        MENUITEM "32", CMD_TOLERANCE_FIRST + 3
+        MENUITEM "64", CMD_TOLERANCE_FIRST + 4
+        MENUITEM "128", CMD_TOLERANCE_FIRST + 5
+    END
+END
+
+IDM_HARDNESS MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "100%", CMD_HARDNESS_FIRST + 4
+        MENUITEM "75%", CMD_HARDNESS_FIRST + 3
+        MENUITEM "50%", CMD_HARDNESS_FIRST + 2
+        MENUITEM "25%", CMD_HARDNESS_FIRST + 1
+        MENUITEM "0%", CMD_HARDNESS_FIRST + 0
+    END
+END
+
+IDM_SMOOTHING MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "0%", CMD_SMOOTHING_FIRST + 0
+        MENUITEM "25%", CMD_SMOOTHING_FIRST + 1
+        MENUITEM "50%", CMD_SMOOTHING_FIRST + 2
+        MENUITEM "75%", CMD_SMOOTHING_FIRST + 3
+        MENUITEM "100%", CMD_SMOOTHING_FIRST + 4
+    END
+END
+
+IDM_GRADIENT MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Doğrusal", CMD_GRADIENT_FIRST + 0
+        MENUITEM "Dairesel", CMD_GRADIENT_FIRST + 1
+        MENUITEM "Açı", CMD_GRADIENT_FIRST + 2
+        MENUITEM "Yansımalı", CMD_GRADIENT_FIRST + 3
+        MENUITEM "Baklava", CMD_GRADIENT_FIRST + 4
+        MENUITEM SEPARATOR
+        MENUITEM "Renkten saydama", CMD_GRADIENT_FADE
+    END
+END
+
+IDM_GROUP_SELECT MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Dikdörtgen seçim\tM", CMD_TOOL_FIRST + 1
+        MENUITEM "Elips seçim\tM", CMD_TOOL_FIRST + 16
+    END
+END
+
+IDM_GROUP_LASSO MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Serbest seçim\tL", CMD_TOOL_FIRST + 2
+        MENUITEM "Çokgen seçim\tL", CMD_TOOL_FIRST + 17
+    END
+END
+
+IDM_GROUP_BRUSH MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Fırça\tB", CMD_TOOL_FIRST + 5
+        MENUITEM "Kopya fırçası\tB", CMD_TOOL_FIRST + 18
+        MENUITEM "Onarma\tB", CMD_TOOL_FIRST + 25
+    END
+END
+
+IDM_GROUP_FILL MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Doldur\tG", CMD_TOOL_FIRST + 8
+        MENUITEM "Renk geçişi\tG", CMD_TOOL_FIRST + 19
+    END
+END
+
+IDM_GROUP_BLUR MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "Bulanıklaştır\tU", CMD_TOOL_FIRST + 10
+        MENUITEM "Keskinleştir\tU", CMD_TOOL_FIRST + 20
+        MENUITEM "Leke\tU", CMD_TOOL_FIRST + 21
+        MENUITEM "Açıklaştır\tU", CMD_TOOL_FIRST + 22
+        MENUITEM "Koyulaştır\tU", CMD_TOOL_FIRST + 23
+        MENUITEM "Renkleri soldur\tU", CMD_TOOL_FIRST + 24
+    END
+END
+
+IDD_EFFECT DIALOGEX 0, 0, 236, 60
 STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-FONT 8, "MS Shell Dlg"
-CAPTION "Döndür ya da Yansıt"
+FONT 9, "Segoe UI"
 BEGIN
-    GROUPBOX "Döndür ya da Yansıt", IDD_MIRRORROTATEGROUP, 6, 6, 112, 86
-    AUTORADIOBUTTON "&Yatay Yansıt", IDD_MIRRORROTATERB1, 12, 18, 100, 10, WS_GROUP
-    AUTORADIOBUTTON "&Dikey Yansıt", IDD_MIRRORROTATERB2, 12, 30, 100, 10
-    AUTORADIOBUTTON "&Bir Açıyla Döndür", IDD_MIRRORROTATERB3, 12, 42, 100, 10
-    AUTORADIOBUTTON "&90°", IDD_MIRRORROTATERB4, 42, 54, 50, 10, WS_GROUP | WS_DISABLED
-    AUTORADIOBUTTON "&180°", IDD_MIRRORROTATERB5, 42, 66, 50, 10, WS_DISABLED
-    AUTORADIOBUTTON "&270°", IDD_MIRRORROTATERB6, 42, 78, 50, 10, WS_DISABLED
-    DEFPUSHBUTTON "Tamam", IDOK, 125, 8, 48, 14
-    PUSHBUTTON "İptal", IDCANCEL, 125, 24, 48, 14
+    AUTOCHECKBOX "&Önizleme", IDC_PREVIEW, 10, 40, 60, 12
+    PUSHBUTTON "&Sıfırla", IDC_RESET, 70, 38, 50, 15
+    DEFPUSHBUTTON "Tamam", IDOK, 124, 38, 50, 15
+    PUSHBUTTON "İptal", IDCANCEL, 178, 38, 50, 15
 END
 
-IDD_ATTRIBUTES DIALOGEX 100, 100, 225, 120
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-FONT 8, "MS Shell Dlg"
-CAPTION "Öznitelikler"
+IDD_SIZE DIALOGEX 0, 0, 200, 118
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 9, "Segoe UI"
 BEGIN
-    LTEXT "&En:", IDD_ATTRIBUTESTEXT1, 10, 42, 35, 10
-    EDITTEXT IDD_ATTRIBUTESEDIT1, 48, 40, 35, 12
-    LTEXT "&Boy:", IDD_ATTRIBUTESTEXT2, 90, 42, 35, 10
-    EDITTEXT IDD_ATTRIBUTESEDIT2, 128, 40, 35, 12
-    LTEXT "Dosya Tarihi:", IDD_ATTRIBUTESTEXT3, 10, 5, 60, 10
-    LTEXT "Dosya Boyutu:", IDD_ATTRIBUTESTEXT4, 10, 15, 60, 10
-    LTEXT "Çözünürlük:", IDD_ATTRIBUTESTEXT5, 10, 25, 60, 10
-    LTEXT "Yok", IDD_ATTRIBUTESTEXT6, 60, 5, 90, 10
-    LTEXT "Yok", IDD_ATTRIBUTESTEXT7, 60, 15, 90, 10
-    LTEXT "ppcm", IDD_ATTRIBUTESTEXT8, 60, 25, 90, 10 /* This unit must match IDS_PRINTRES */
-    GROUPBOX "Birim", IDD_ATTRIBUTESGROUP1, 6, 57, 158, 27
-    AUTORADIOBUTTON "&İnç", IDD_ATTRIBUTESRB1, 12, 69, 45, 10, WS_GROUP
-    AUTORADIOBUTTON "&cm", IDD_ATTRIBUTESRB2, 62, 69, 45, 10
-    AUTORADIOBUTTON "&Piksel", IDD_ATTRIBUTESRB3, 112, 69, 45, 10
-    GROUPBOX "Renk", IDD_ATTRIBUTESGROUP2, 6, 88, 158, 27
-    AUTORADIOBUTTON "&Siyah ve Beyaz", IDD_ATTRIBUTESRB4, 12, 100, 70, 10, WS_GROUP
-    AUTORADIOBUTTON "&Renkli", IDD_ATTRIBUTESRB5, 92, 100, 42, 10
-    DEFPUSHBUTTON "Tamam", IDOK, 170, 8, 48, 14
-    PUSHBUTTON "İptal", IDCANCEL, 170, 24, 48, 14
-    PUSHBUTTON "&Varsayılan", IDD_ATTRIBUTESSTANDARD, 170, 40, 48, 14
-END
-
-IDD_STRETCHSKEW DIALOGEX 100, 100, 225, 150
-STYLE DS_SHELLFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-FONT 8, "MS Shell Dlg"
-CAPTION "Yeniden Boyutlandır veya Eğ"
-BEGIN
-    GROUPBOX "Yeniden Boyutlandır", IDD_STRETCHSKEWGROUPSTRETCH, 6, 6, 158, 66
-    ICON IDI_HORZSTRETCH, IDD_STRETCHSKEWICONHSTRETCH, 12, 18, 32, 32
-    LTEXT "Yatay:", IDD_STRETCHSKEWTEXTHSTRETCH, 45, 24, 40, 10
-    EDITTEXT IDD_STRETCHSKEWEDITHSTRETCH, 90, 23, 32, 12
-    LTEXT "%", IDD_STRETCHSKEWTEXTHPERCENT, 125, 24, 15, 10
-    ICON IDI_VERTSTRETCH, IDD_STRETCHSKEWICONVSTRETCH, 12, 43, 32, 32
-    LTEXT "Dikey:", IDD_STRETCHSKEWTEXTVSTRETCH, 45, 49, 40, 10
-    EDITTEXT IDD_STRETCHSKEWEDITVSTRETCH, 90, 48, 32, 12
-    LTEXT "%", IDD_STRETCHSKEWTEXTVPERCENT, 125, 49, 15, 10
-    GROUPBOX "Eğ", IDD_STRETCHSKEWGROUPSKEW, 6, 76, 158, 66
-    ICON IDI_HORZSKEW, IDD_STRETCHSKEWICONHSKEW, 12, 88, 32, 32
-    LTEXT "Yatay:", IDD_STRETCHSKEWTEXTHSKEW, 45, 94, 40, 10
-    EDITTEXT IDD_STRETCHSKEWEDITHSKEW, 90, 93, 32, 12
-    LTEXT "Derece", IDD_STRETCHSKEWTEXTHDEG, 125, 94, 30, 10
-    ICON IDI_VERTSKEW, IDD_STRETCHSKEWICONVSKEW, 12, 113, 32, 32
-    LTEXT "Dikey:", IDD_STRETCHSKEWTEXTVSKEW, 45, 119, 40, 10
-    EDITTEXT IDD_STRETCHSKEWEDITVSKEW, 90, 118, 32, 12
-    LTEXT "Derece", IDD_STRETCHSKEWTEXTVDEG, 125, 119, 30, 10
-    DEFPUSHBUTTON "Tamam", IDOK, 170, 8, 48, 14
-    PUSHBUTTON "İptal", IDCANCEL, 170, 24, 48, 14
-END
-
-IDD_FONTS DIALOG 0, 0, 225, 25
-CAPTION "Fonts"
-STYLE DS_CENTER | DS_MODALFRAME | WS_POPUPWINDOW | WS_CAPTION
-EXSTYLE WS_EX_TOOLWINDOW
-FONT 8, "MS Shell Dlg"
-BEGIN
-    COMBOBOX IDD_FONTSNAMES, 5, 5, 110, 200, CBS_HASSTRINGS | CBS_DROPDOWN | CBS_AUTOHSCROLL | CBS_SORT | CBS_OWNERDRAWFIXED | WS_VSCROLL | WS_TABSTOP
-    COMBOBOX IDD_FONTSSIZES, 120, 5, 35, 250, CBS_HASSTRINGS | CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP
-    CONTROL "", IDD_FONTSTOOLBAR, "ToolbarWindow32", TBSTYLE_TOOLTIPS | CCS_NODIVIDER | CCS_NOPARENTALIGN | CCS_NOMOVEY, 160, 5, 60, 20
+    LTEXT "&Genişlik:", IDC_STATIC, 10, 14, 50, 10
+    EDITTEXT IDC_WIDTH, 64, 11, 60, 14, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT "piksel", IDC_STATIC, 130, 14, 60, 10
+    LTEXT "&Yükseklik:", IDC_STATIC, 10, 34, 50, 10
+    EDITTEXT IDC_HEIGHT, 64, 31, 60, 14, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT "piksel", IDC_STATIC, 130, 34, 60, 10
+    AUTOCHECKBOX "&Oranları koru", IDC_KEEP_RATIO, 10, 53, 180, 12
+    AUTOCHECKBOX "&Resmi ortada tut", IDC_CENTER, 10, 53, 180, 12
+    LTEXT "Y&öntem:", IDC_METHOD_LABEL, 10, 74, 50, 10
+    COMBOBOX IDC_METHOD, 64, 71, 126, 60, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    DEFPUSHBUTTON "Tamam", IDOK, 86, 96, 50, 15
+    PUSHBUTTON "İptal", IDCANCEL, 142, 96, 50, 15
 END
 
 STRINGTABLE
 BEGIN
-    IDS_PROGRAMNAME "Paint"
-    IDS_WINDOWTITLE "%s - Paint"
-    IDS_INFOTITLE "LinOS için Paint"
-    IDS_INFOTEXT "GNU Kısıtlı Genel Kamu Lisansı (LGPL, bakınız: www.gnu.org) altındadır."
-    IDS_SAVEPROMPTTEXT "%s için yapılan değişiklikleri kaydetmek ister misiniz?"
-    IDS_DEFAULTFILENAME "Adsız"
-    IDS_MINIATURETITLE "Küçük Resim"
-    IDS_TOOLTIP1 "Serbest seçim"
-    IDS_TOOLTIP2 "Seçim"
-    IDS_TOOLTIP3 "Silgi"
-    IDS_TOOLTIP4 "Renkle doldur"
-    IDS_TOOLTIP5 "Renk Seç"
-    IDS_TOOLTIP6 "Büyüteç"
-    IDS_TOOLTIP7 "Kalem"
-    IDS_TOOLTIP8 "Fırça"
-    IDS_TOOLTIP9 "Püskürteç"
-    IDS_TOOLTIP10 "Metin"
-    IDS_TOOLTIP11 "Çizgi"
-    IDS_TOOLTIP12 "Bezier eğrisi"
-    IDS_TOOLTIP13 "Dikdörtgen"
-    IDS_TOOLTIP14 "Çokgen"
-    IDS_TOOLTIP15 "Elips"
-    IDS_TOOLTIP16 "Yuvarlatılmış Dikdörtgen"
-    IDS_ALLFILES "Tüm Dosyalar"
-    IDS_ALLPICTUREFILES "Tüm Resim Dosyaları"
-    IDS_FILESIZE "%d bayt"
-    IDS_INTNUMBERS "Lütfen yalnızca tamsayı giriniz!"
-    IDS_PERCENTAGE "Yüzde 1 ile 500 arasında olmalıdır."
-    IDS_ANGLE "Açı -89 ile 89 arasında olmalıdır."
-    IDS_LOADERRORTEXT "%s dosyası yüklenemedi."
-	IDS_ENLARGEPROMPTTEXT "Panodaki resim bit eşleminden daha büyük.\nBit eşlemin genişletilmişini ister misiniz?"
-    IDS_BOLD "Kalın"
-    IDS_ITALIC "İtalik"
-    IDS_UNDERLINE "Altı Çizgili"
-    IDS_VERTICAL "Düşey"
-    IDS_PRINTRES "%d x %d pixel/cm"
-    IDS_CANTPASTE "Panodan yapıştırma işlemi başarısız oldu. Veri biçimi ya yanlış ya da desteklenmiyor."
-    IDS_SAVEERROR "Bit eşlemi dosyaya kaydedilemedi:\n\n%s"
-    IDS_CANTSENDMAIL "Posta gönderilemedi."
-    IDS_LOSECOLOR "Bu işlem sırasında renk bilgisi kaybolacaktır. Devam edeceğinizden emin misiniz?"
+    IDS_APP "Paint"
+    IDS_TOOL_MOVE "Taşı (V)"
+    IDS_TOOL_SELECT "Dikdörtgen seçim (M)"
+    IDS_TOOL_LASSO "Serbest seçim (L)"
+    IDS_TOOL_CROP "Kırp (C)"
+    IDS_TOOL_PICK "Renk al (I)"
+    IDS_TOOL_BRUSH "Fırça (B)"
+    IDS_TOOL_PENCIL "Kurşun kalem (P)"
+    IDS_TOOL_NIB "Mürekkepli kalem (K)"
+    IDS_TOOL_FILL "Doldur (G)"
+    IDS_TOOL_ERASER "Silgi (E)"
+    IDS_TOOL_BLUR "Bulanıklaştır (U)"
+    IDS_TOOL_WAND "Sihirli seçim (W)"
+    IDS_TOOL_SHAPES "Şekiller (S)"
+    IDS_TOOL_TEXT "Metin (T)"
+    IDS_TOOL_RULER "Cetvel (R)"
+    IDS_TOOL_ZOOM "Yakınlaştır (Z)"
+    IDS_BRUSH_FLAT "Yağlı boya, düz"
+    IDS_BRUSH_INK "Mürekkep"
+    IDS_BRUSH_CHALK "Kuru tebeşir"
+    IDS_BRUSH_AIR "Yumuşak püskürtme"
+    IDS_BLEND_NORMAL "Normal"
+    IDS_BLEND_MULTIPLY "Çoğalt"
+    IDS_BLEND_SCREEN "Ekran"
+    IDS_BLEND_OVERLAY "Kaplama"
+    IDS_BLEND_SOFTLIGHT "Yumuşak ışık"
+    IDS_BLEND_HARDLIGHT "Sert ışık"
+    IDS_BLEND_DARKEN "Koyulaştır"
+    IDS_BLEND_LIGHTEN "Açıklaştır"
+    IDS_BLEND_DODGE "Renk soldurma"
+    IDS_BLEND_BURN "Renk yakma"
+    IDS_BLEND_DIFFERENCE "Fark"
+    IDS_BLEND_ADD "Ekle"
+    IDS_SHAPE_LINE "Çizgi"
+    IDS_SHAPE_ARROW "Ok"
+    IDS_SHAPE_RECT "Dikdörtgen"
+    IDS_SHAPE_ROUND "Yuvarlatılmış dikdörtgen"
+    IDS_SHAPE_ELLIPSE "Elips"
+    IDS_SHAPE_TRIANGLE "Üçgen"
+    IDS_SHAPE_DIAMOND "Baklava"
+    IDS_SHAPE_HEXAGON "Altıgen"
+    IDS_SHAPE_STAR "Yıldız"
+    IDS_SHAPE_OUTLINE "Dış çizgi"
+    IDS_SHAPE_FILLED "Dolu"
+    IDS_SHAPE_BOTH "Dış çizgili dolu"
+    IDS_SIZE "Boyut"
+    IDS_OPACITY "Opaklık"
+    IDS_SIZE_VALUE "Boyut %d"
+    IDS_OPACITY_VALUE "Opaklık %d%%"
+    IDS_TOLERANCE_VALUE "Hoşgörü %d"
+    IDS_PIXELS "%d px"
+    IDS_PERCENT "%d%%"
+    IDS_PRESSURE_ON "Basınç açık"
+    IDS_PRESSURE_OFF "Basınç kapalı"
+    IDS_VIEW_VALUE "Döndürme %d°, %d%%"
+    IDS_CROP_HINT "Enter kırpar, Esc iptal eder"
+    IDS_RULER_VALUE "%d px, %d°"
+    IDS_SELECTION_VALUE "%d x %d px"
+    IDS_LAYERS "Katmanlar"
+    IDS_HIDDEN "Gizli"
+    IDS_LAYER_INFO "%s, %d%%"
+    IDS_UNDO "Geri al (Ctrl+Z)"
+    IDS_REDO "Yinele (Ctrl+Y)"
+    IDS_ADD_LAYER "Katman ekle"
+    IDS_DELETE_LAYER "Katmanı sil"
+    IDS_SHOW_LAYER "Katmanı göster ya da gizle"
+    IDS_FOREGROUND "Çizim rengi"
+    IDS_BACKGROUND "İkinci renk (X değiştirir)"
+    IDS_WHEEL "Renk"
+    IDS_HEX "Renk kodu"
+    IDS_BACKGROUND_LAYER "Arka plan"
+    IDS_LAYER_NAME "Katman %d"
+    IDS_COPY_NAME "%s kopyası"
+    IDS_PASTED_LAYER "Yapıştırılan"
+    IDS_UNTITLED "Adsız %d"
+    IDS_CONTIGUOUS "Bağlı alan"
+    IDS_EVERYWHERE "Resmin tamamı"
+    IDS_LAYER_HIDDEN "Bu katman gizli. Boyamak için görünür yapın."
+    IDS_NO_MEMORY "Bunun için yeterli bellek yok."
+    IDS_OPEN_FAILED "Paint ""%s"" dosyasını açamıyor."
+    IDS_SAVE_FAILED "Paint ""%s"" dosyasını kaydedemiyor."
+    IDS_SAVE_CHANGES """%s"" dosyasındaki değişiklikler kaydedilsin mi?"
+    IDS_PRINT_FAILED "Resim yazdırılamadı."
+    IDS_PASTE_FAILED "Panoda resim yok."
+    IDS_TOO_LARGE "Bir resmin her kenarı en çok 16384 piksel, tamamı en çok 100 milyon piksel olabilir."
+    IDS_LAYERS_LOST "Bu dosya türü tek katmanlı resim saklar. Katmanları korumak için bir kopyasını Paint dosyası olarak kaydedin."
+    IDS_FILTER_OPEN "Resimler|*.lpaint;*.psd;*.png;*.jpg;*.jpeg;*.jpe;*.jfif;*.bmp;*.dib;*.gif;*.tif;*.tiff;*.ico;*.emf;*.wmf|Tüm dosyalar|*.*|"
+    IDS_FILTER_SAVE "Katmanlı Paint dosyası (*.lpaint)|*.lpaint|PNG (*.png)|*.png|JPEG (*.jpg)|*.jpg|BMP (*.bmp)|*.bmp|GIF (*.gif)|*.gif|TIFF (*.tif)|*.tif|Photoshop (*.psd)|*.psd|"
+    IDS_FILTER_EXPORT "PNG (*.png)|*.png|JPEG (*.jpg)|*.jpg|BMP (*.bmp)|*.bmp|GIF (*.gif)|*.gif|TIFF (*.tif)|*.tif|Photoshop (*.psd)|*.psd|"
+    IDS_ABOUT "LinOS için Paint"
+    IDS_REPLACE """%s"" zaten var. Üzerine yazılsın mı?"
+    IDS_TOOL_ELLIPSE "Elips seçim (M)"
+    IDS_TOOL_POLYGON "Çokgen seçim (L)"
+    IDS_TOOL_CLONE "Kopya fırçası (B)"
+    IDS_TOOL_GRADIENT "Renk geçişi (G)"
+    IDS_TOOL_SHARPEN "Keskinleştir (U)"
+    IDS_TOOL_SMUDGE "Leke (U)"
+    IDS_TOOL_DODGE "Açıklaştır (U)"
+    IDS_TOOL_BURN "Koyulaştır (U)"
+    IDS_TOOL_SPONGE "Renkleri soldur (U)"
+    IDS_BLEND_LINEAR_BURN "Doğrusal yakma"
+    IDS_BLEND_VIVID "Canlı ışık"
+    IDS_BLEND_LINEAR_LIGHT "Doğrusal ışık"
+    IDS_BLEND_PIN "İğne ışık"
+    IDS_BLEND_HARD_MIX "Sert karışım"
+    IDS_BLEND_DARKER "Daha koyu renk"
+    IDS_BLEND_LIGHTER "Daha açık renk"
+    IDS_BLEND_EXCLUSION "Dışlama"
+    IDS_BLEND_SUBTRACT "Çıkar"
+    IDS_BLEND_DIVIDE "Böl"
+    IDS_BLEND_HUE "Ton"
+    IDS_BLEND_SATURATION "Doygunluk"
+    IDS_BLEND_COLOR "Renk"
+    IDS_BLEND_LUMINOSITY "Işıklılık"
+    IDS_EFFECT_FIRST "Parlaklık ve karşıtlık"
+    IDS_EFFECT_LEVELS "Düzeyler"
+    IDS_EFFECT_CURVES "Eğriler"
+    IDS_EFFECT_EXPOSURE "Pozlama"
+    IDS_EFFECT_VIBRANCE "Canlılık"
+    IDS_EFFECT_HUE "Ton ve doygunluk"
+    IDS_EFFECT_BALANCE "Renk dengesi"
+    IDS_EFFECT_BLACK_WHITE "Siyah beyaz"
+    IDS_EFFECT_PHOTO "Fotoğraf filtresi"
+    IDS_EFFECT_GRADIENT_MAP "Renk geçişi eşlemi"
+    IDS_EFFECT_POSTERIZE "Posterleştir"
+    IDS_EFFECT_THRESHOLD "Eşik"
+    IDS_EFFECT_INVERT "Ters çevir"
+    IDS_EFFECT_GAUSSIAN "Gauss bulanıklığı"
+    IDS_EFFECT_MOTION "Hareket bulanıklığı"
+    IDS_EFFECT_ZOOM "Yakınlaştırma bulanıklığı"
+    IDS_EFFECT_SHARPEN "Keskinleştir"
+    IDS_EFFECT_HIGH_PASS "Yüksek geçiren"
+    IDS_EFFECT_NOISE "Gürültü ekle"
+    IDS_EFFECT_MEDIAN "Ortanca"
+    IDS_EFFECT_PIXELATE "Pikselleştir"
+    IDS_EFFECT_EMBOSS "Kabartma"
+    IDS_EFFECT_EDGES "Kenarları bul"
+    IDS_EFFECT_VIGNETTE "Kenar karartma"
+    IDS_EFFECT_CLOUDS "Bulutlar"
+    IDS_EFFECT_FEATHER "Yumuşat"
+    IDS_EFFECT_EXPAND "Genişlet"
+    IDS_EFFECT_CONTRACT "Daralt"
+    IDS_EFFECT_BORDER "Kenarlık"
+    IDS_EFFECT_SMOOTH "Düzleştir"
+    IDS_EFFECT_COLOR_RANGE "Renk aralığı"
+    IDS_EFFECT_OUTLINE "Dış çizgi"
+    IDS_EFFECT_SHADOW "Gölge"
+    IDS_EFFECT_ROTATE "Açıyla döndür"
+    IDS_GRADIENT_LINEAR "Doğrusal"
+    IDS_GRADIENT_RADIAL "Dairesel"
+    IDS_GRADIENT_ANGLE "Açı"
+    IDS_GRADIENT_REFLECTED "Yansımalı"
+    IDS_GRADIENT_DIAMOND "Baklava"
+    IDS_GRADIENT_COLORS "İki renk"
+    IDS_GRADIENT_FADE "Renkten saydama"
+    IDS_BRIGHTNESS "Parlaklık"
+    IDS_CONTRAST "Karşıtlık"
+    IDS_INPUT_BLACK "Giriş siyahı"
+    IDS_GAMMA "Gama"
+    IDS_INPUT_WHITE "Giriş beyazı"
+    IDS_OUTPUT_BLACK "Çıkış siyahı"
+    IDS_OUTPUT_WHITE "Çıkış beyazı"
+    IDS_BLACKS "Siyahlar"
+    IDS_SHADOWS "Gölgeler"
+    IDS_MIDTONES "Orta tonlar"
+    IDS_HIGHLIGHTS "Parlak alanlar"
+    IDS_WHITES "Beyazlar"
+    IDS_EXPOSURE "Pozlama"
+    IDS_OFFSET "Kaydırma"
+    IDS_VIBRANCE "Canlılık"
+    IDS_SATURATION "Doygunluk"
+    IDS_HUE "Ton"
+    IDS_LIGHTNESS "Açıklık"
+    IDS_COLORIZE "Renklendir"
+    IDS_SHADOWS_RED "Gölgeler kırmızı"
+    IDS_SHADOWS_GREEN "Gölgeler yeşil"
+    IDS_SHADOWS_BLUE "Gölgeler mavi"
+    IDS_MIDTONES_RED "Orta tonlar kırmızı"
+    IDS_MIDTONES_GREEN "Orta tonlar yeşil"
+    IDS_MIDTONES_BLUE "Orta tonlar mavi"
+    IDS_HIGHLIGHTS_RED "Parlak alanlar kırmızı"
+    IDS_HIGHLIGHTS_GREEN "Parlak alanlar yeşil"
+    IDS_HIGHLIGHTS_BLUE "Parlak alanlar mavi"
+    IDS_REDS "Kırmızılar"
+    IDS_YELLOWS "Sarılar"
+    IDS_GREENS "Yeşiller"
+    IDS_CYANS "Camgöbekleri"
+    IDS_BLUES "Maviler"
+    IDS_MAGENTAS "Macentalar"
+    IDS_DENSITY "Yoğunluk"
+    IDS_REVERSE "Ters"
+    IDS_STEPS "Basamak"
+    IDS_LEVEL "Düzey"
+    IDS_RADIUS "Yarıçap"
+    IDS_ANGLE "Açı"
+    IDS_DISTANCE "Uzaklık"
+    IDS_AMOUNT "Miktar"
+    IDS_THRESHOLD "Eşik"
+    IDS_ONE_COLOR "Tek renk"
+    IDS_CELL "Hücre boyutu"
+    IDS_HEIGHT "Yükseklik"
+    IDS_MIDPOINT "Orta nokta"
+    IDS_SCALE "Ölçek"
+    IDS_PIXEL_COUNT "Piksel"
+    IDS_FUZZINESS "Hoşgörü"
+    IDS_WIDTH "Genişlik"
+    IDS_PLACE "İçten dışa"
+    IDS_HARDNESS_VALUE "Sertlik %d%%"
+    IDS_SMOOTHING_VALUE "Düzgünleştirme %d%%"
+    IDS_TRANSFORM "Serbest dönüştür"
+    IDS_TRANSFORM_HINT "%s, %d°. Enter uygular, Esc iptal eder"
+    IDS_POLYGON_HINT "Enter ya da çift tıklama şekli kapatır"
+    IDS_CLONE_HINT "Kopyalanacak yere Alt tuşuyla tıklayın."
+    IDS_ADJUST_ONLY "Bu ayar katmanında piksel yok. Boyamak için maske ekleyin."
+    IDS_LAYER_EMPTY "Bu katman boş."
+    IDS_LOCKED_INFO "%s, kilitli"
+    IDS_MORE_TOOLS "%s. Diğer araçlar için sağ tıklayın"
+    IDS_MASK_HINT "Katman maskesi. Boyamak için tıklayın, Shift+tıklama kapatır"
+    IDS_SHARP "Keskin (fotoğraf için en iyisi)"
+    IDS_SMOOTH "Düzleştir"
+    IDS_HARD "Sert kenarlı (piksel çizim)"
+    IDS_PSD_LOST "Photoshop dosyaları bu ayar katmanlarının bir kısmını saklayamaz. Bunlar yalnızca tek katmanlı resimde görünür. Yine de kaydedilsin mi?"
+    IDS_RECOVERED "%s (kurtarıldı)"
+    IDS_EFFECT_MORE "Kanal karıştırıcı"
+    IDS_EFFECT_SELECTIVE "Seçmeli renk"
+    IDS_EFFECT_SHADOWS "Gölgeler ve parlak alanlar"
+    IDS_EFFECT_CLARITY "Netlik"
+    IDS_EFFECT_SURFACE "Yüzey bulanıklığı"
+    IDS_EFFECT_LENS "Mercek bulanıklığı"
+    IDS_EFFECT_OIL "Yağlı boya"
+    IDS_EFFECT_HALFTONE "Yarım ton"
+    IDS_EFFECT_GLOW "Işıma"
+    IDS_EFFECT_GRAIN "Film greni"
+    IDS_EFFECT_INNER_SHADOW "İç gölge"
+    IDS_EFFECT_OUTER_GLOW "Dış ışıma"
+    IDS_EFFECT_OVERLAY "Renk kaplama"
+    IDS_ALL_CHANNELS "Tüm renkler"
+    IDS_RED "Kırmızı"
+    IDS_GREEN "Yeşil"
+    IDS_BLUE "Mavi"
+    IDS_CONSTANT "Sabit"
+    IDS_CYAN "Camgöbeği"
+    IDS_MAGENTA "Macenta"
+    IDS_YELLOW "Sarı"
+    IDS_BLACK "Siyah"
+    IDS_NEUTRALS "Nötrler"
+    IDS_TOOL_HEAL "Onarma (B)"
+    IDS_FIND_SOURCE "Kusurun üzerini boyayın ya da kaynağı seçmek için Alt tuşuyla tıklayın"
+    IDS_HISTORY "Geçmiş"
+    IDS_STEP_START "Başlangıç"
+    IDS_STEP_EDIT "Düzen"
+    IDS_STEP_ORDER "Katman sırası"
+    IDS_STEP_RENAME "Katmanı yeniden adlandır"
+    IDS_BRUSH_OWN "Kendi ucum"
+    IDS_TIP_EMPTY "Burada fırça ucu yapılacak koyu bir şey yok."
+    IDS_QUICK_HINT "Hızlı maske: siyah gizler, beyaz seçer, Q bitirir"
+    IDS_BLEND_THROUGH "İçinden geçir"
+    IDS_GROUP_NAME "Grupla"
+    IDS_GROUP_ONLY "Bu bir grup. Boyamak için içinden bir katman seçin."
+    IDS_FOLD_GROUP "Grubu aç ya da kapat"
 END

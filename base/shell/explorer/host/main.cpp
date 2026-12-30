@@ -347,9 +347,9 @@ RunShell(VOID)
         return 1;
     }
     Tray->AddRef();
+    RegisterShellWindows();
     Desktop = DesktopCreateWindow(Tray);
     ShellDDEInit(TRUE);
-    RegisterShellWindows();
     SignalShellReady();
     Autostart_Begin();
     CloseHandle(CreateThread(NULL, 0, ConfirmDisplayThread, NULL, 0, NULL));

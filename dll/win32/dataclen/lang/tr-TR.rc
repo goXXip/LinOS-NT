@@ -1,0 +1,17 @@
+LANGUAGE LANG_TURKISH, SUBLANG_TURKISH_TURKEY
+
+STRINGTABLE
+BEGIN
+    IDS_TEMPORARY       "Geçici dosyalar"
+    IDS_TEMPORARY_TEXT  "Programlar çalışırken geçici klasörlerde dosya tutar ve bazen bunları geride bırakır. Bir haftadır kullanılmayan dosyalar silinebilir."
+    IDS_SETUP_LOGS      "Kurulum günlükleri"
+    IDS_SETUP_LOGS_TEXT "Sistem kurulurken Kurulum'un yazdığı günlükler."
+    IDS_CHKDSK          "Eski Chkdsk dosyaları"
+    IDS_CHKDSK_TEXT     "Chkdsk'nin diski onarırken sakladığı kayıp dosya parçaları. İçlerinden veri kurtarmak istemiyorsanız silebilirsiniz."
+    IDS_DUMPS           "Sistem hatası bellek dökümleri"
+    IDS_DUMPS_TEXT      "Sistem bir hatayla durduğunda kaydedilen bellek kopyaları."
+    IDS_MINIDUMPS       "Sistem hatası küçük dökümleri"
+    IDS_MINIDUMPS_TEXT  "Sistem bir hatayla durduğunda kaydedilen küçük dökümler."
+    IDS_REPORTS         "Hata raporları"
+    IDS_REPORTS_TEXT    "Çalışmayı durduran programlarla ilgili raporlar."
+END
