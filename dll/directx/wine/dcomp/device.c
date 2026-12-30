@@ -18,7 +18,7 @@
 #include "windef.h"
 #include "winbase.h"
 #include "objidl.h"
-#include "dxgi.h"
+#include "dxgi1_2.h"
 #include "wine/debug.h"
 
 WINE_DEFAULT_DEBUG_CHANNEL(dcomp);
@@ -1336,6 +1336,44 @@ static const IDCompositionEffectGroupVtbl dcomp_effect_group_vtbl =
 
 /* ==================== IDCompositionSurface ==================== */
 
+/* DWM reads a published buffer at once, so what was drawn into it has to be complete by then */
+static void dcomp_surface_finish_rendering(struct dcomp_surface *surface)
+{
+    D3D11_QUERY_DESC query_desc = {D3D11_QUERY_EVENT, 0};
+    IDXGIDevice2 *dxgi_device;
+    ID3D11Query *query;
+    HANDLE event;
+    DWORD start;
+    HRESULT hr;
+
+    if (SUCCEEDED(ID3D11Device_QueryInterface(surface->d3d_device, &IID_IDXGIDevice2, (void **)&dxgi_device)))
+    {
+        hr = E_OUTOFMEMORY;
+        if ((event = CreateEventW(NULL, TRUE, FALSE, NULL)))
+        {
+            if (SUCCEEDED(hr = IDXGIDevice2_EnqueueSetEvent(dxgi_device, event)) &&
+                WaitForSingleObject(event, 5000) != WAIT_OBJECT_0)
+                WARN("The rendering of surface %p does not end.\n", surface);
+            CloseHandle(event);
+        }
+        IDXGIDevice2_Release(dxgi_device);
+        if (SUCCEEDED(hr))
+            return;
+    }
+
+    if (FAILED(ID3D11Device_CreateQuery(surface->d3d_device, &query_desc, &query)))
+    {
+        ID3D11DeviceContext_Flush(surface->d3d_context);
+        return;
+    }
+    ID3D11DeviceContext_End(surface->d3d_context, (ID3D11Asynchronous *)query);
+    start = GetTickCount();
+    while (ID3D11DeviceContext_GetData(surface->d3d_context, (ID3D11Asynchronous *)query, NULL, 0, 0) == S_FALSE &&
+           GetTickCount() - start < 5000)
+        Sleep(0);
+    ID3D11Query_Release(query);
+}
+
 static HRESULT dcomp_surface_publish(struct dcomp_surface *surface)
 {
     DWM_DCOMP_EXCHANGE req;
@@ -1346,7 +1384,6 @@ static HRESULT dcomp_surface_publish(struct dcomp_surface *surface)
         return S_OK;
 
     idx = surface->back_index;
-    ID3D11DeviceContext_Flush(surface->d3d_context);
 
     memset(&req, 0, sizeof(req));
     req.StructSize = sizeof(req);
@@ -2835,12 +2872,22 @@ static HRESULT STDMETHODCALLTYPE dcomp_device_Commit(IDCompositionDevice *iface)
 {
     struct dcomp_device *device = impl_from_IDCompositionDevice(iface);
     struct dcomp_surface *surface;
+    ID3D11Device *finished = NULL;
     UINT commit_id = 0;
     BOOLEAN state = FALSE;
     LONG status;
     HRESULT hr;
 
     EnterCriticalSection(&device->lock);
+    /* One wait covers all surfaces of a Direct3D device */
+    LIST_FOR_EACH_ENTRY(surface, &device->surfaces, struct dcomp_surface, entry)
+    {
+        if (surface->dirty && !surface->drawing && surface->surface_token && surface->d3d_device != finished)
+        {
+            dcomp_surface_finish_rendering(surface);
+            finished = surface->d3d_device;
+        }
+    }
     LIST_FOR_EACH_ENTRY(surface, &device->surfaces, struct dcomp_surface, entry)
     {
         if (surface->dirty && !surface->drawing)
