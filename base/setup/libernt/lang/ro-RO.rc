@@ -531,6 +531,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "LinOS could not finish setting up %s. It tries again the next time an administrator signs in."
     IDS_UPDATE_COMPLETE_NOSPACE "%s could not be installed because the system drive does not have enough free space. LinOS keeps the version you had and offers the update again."
     IDS_UPDATE_COMPLETE_DAMAGED "%s could not be installed because the downloaded copy is damaged. LinOS keeps the version you had and downloads the update again."
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

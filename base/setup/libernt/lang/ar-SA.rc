@@ -522,6 +522,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "تعذّر على LinOS إنهاء إعداد %s. سيحاول مرة أخرى في المرة التالية التي يسجّل فيها أحد المسؤولين الدخول."
     IDS_UPDATE_COMPLETE_NOSPACE "تعذّر تثبيت %s لأن محرك أقراص النظام لا يحتوي على مساحة حرة كافية. يحتفظ LinOS بالإصدار الذي كان لديك ويعرض التحديث مرة أخرى."
     IDS_UPDATE_COMPLETE_DAMAGED "تعذّر تثبيت %s لأن النسخة التي تم تنزيلها تالفة. يحتفظ LinOS بالإصدار الذي كان لديك وينزّل التحديث مرة أخرى."
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

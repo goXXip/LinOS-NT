@@ -462,6 +462,62 @@ ExRaiseHardError(
  * process. They are only checked here, so that a caller cannot hand in a
  * string it could not have read itself.
  */
+/* A program that cannot start tells the reason only in a message box, and a service not even there */
+static
+VOID
+ExpReportStartFailure(
+    _In_ NTSTATUS ErrorStatus,
+    _In_ ULONG NumberOfParameters,
+    _In_ ULONG UnicodeStringParameterMask,
+    _In_ PULONG_PTR Parameters)
+{
+    WCHAR Text[128];
+    UNICODE_STRING String;
+    ULONG Index;
+
+    PAGED_CODE();
+
+    ErrorStatus &= ~HARDERROR_OVERRIDE_ERRORMODE;
+    if (ErrorStatus != STATUS_DLL_NOT_FOUND && ErrorStatus != STATUS_ENTRYPOINT_NOT_FOUND &&
+        ErrorStatus != STATUS_ORDINAL_NOT_FOUND && ErrorStatus != STATUS_DLL_INIT_FAILED &&
+        ErrorStatus != STATUS_APP_INIT_FAILURE)
+    {
+        return;
+    }
+
+    DPRINT1("%.16s cannot start: %08lx\n", PsGetCurrentProcess()->ImageFileName, ErrorStatus);
+    /* The second string is the whole search path */
+    if (ErrorStatus == STATUS_DLL_NOT_FOUND)
+        NumberOfParameters = min(NumberOfParameters, 1);
+
+    for (Index = 0; Index < NumberOfParameters; Index++)
+    {
+        if (!(UnicodeStringParameterMask & (1 << Index)))
+        {
+            DPRINT1("  parameter %lu: %Ix\n", Index, Parameters[Index]);
+            continue;
+        }
+
+        /* The caller owns the string and can change it at any time */
+        _SEH2_TRY
+        {
+            String = ProbeForReadUnicodeString((PUNICODE_STRING)Parameters[Index]);
+            String.Length = min(String.Length, sizeof(Text)) & ~(sizeof(WCHAR) - 1);
+            ProbeForRead(String.Buffer, String.Length, sizeof(UCHAR));
+            RtlCopyMemory(Text, String.Buffer, String.Length);
+        }
+        _SEH2_EXCEPT(ExSystemExceptionFilter())
+        {
+            String.Length = 0;
+        }
+        _SEH2_END;
+
+        String.Buffer = Text;
+        String.MaximumLength = sizeof(Text);
+        DPRINT1("  parameter %lu: %wZ\n", Index, &String);
+    }
+}
+
 NTSTATUS
 NTAPI
 NtRaiseHardError(
@@ -539,6 +595,9 @@ NtRaiseHardError(
     {
         return Status;
     }
+
+    if (Parameters != NULL)
+        ExpReportStartFailure(ErrorStatus, NumberOfParameters, UnicodeStringParameterMask, SafeParameters);
 
     Status = ExpRaiseHardError(ErrorStatus,
                                NumberOfParameters,

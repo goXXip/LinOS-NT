@@ -529,6 +529,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "%s のセットアップを完了できませんでした。次に管理者がサインインしたときに、もう一度試します。"
     IDS_UPDATE_COMPLETE_NOSPACE "システム ドライブの空き領域が足りないため、%s をインストールできませんでした。これまでのバージョンをそのまま使い、後で更新プログラムをもう一度提供します。"
     IDS_UPDATE_COMPLETE_DAMAGED "ダウンロードしたファイルが壊れていたため、%s をインストールできませんでした。これまでのバージョンをそのまま使い、更新プログラムをもう一度ダウンロードします。"
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

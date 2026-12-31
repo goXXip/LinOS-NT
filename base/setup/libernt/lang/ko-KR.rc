@@ -529,6 +529,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "%s 설정을 완료하지 못했습니다. 다음에 관리자가 로그인할 때 다시 시도합니다."
     IDS_UPDATE_COMPLETE_NOSPACE "시스템 드라이브의 여유 공간이 부족하여 %s 업데이트를 설치하지 못했습니다. 기존 버전을 유지하며 나중에 다시 업데이트를 제공합니다."
     IDS_UPDATE_COMPLETE_DAMAGED "다운로드한 파일이 손상되어 %s 업데이트를 설치하지 못했습니다. 기존 버전을 유지하며 업데이트를 다시 다운로드합니다."
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

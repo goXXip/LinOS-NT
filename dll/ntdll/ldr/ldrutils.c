@@ -261,7 +261,8 @@ LdrpCallProcessCallbacks(PLDR_DATA_TABLE_ENTRY Entry,
             Result = LdrpCallInitRoutine(Entry->EntryPoint, Entry->DllBase, Reason, Context);
         if (Completed) *Completed = TRUE;
     }
-    _SEH2_EXCEPT(LdrpDebugExceptionFilter(_SEH2_GetExceptionInformation()))
+    _SEH2_EXCEPT((LdrpRecordInitException(_SEH2_GetExceptionInformation()),
+                  LdrpDebugExceptionFilter(_SEH2_GetExceptionInformation())))
     {
         Result = FALSE;
     }
@@ -2298,7 +2299,7 @@ LdrpGetProcedureAddress(
                 {
                     Status = LdrpRunInitializeRoutines(NULL);
                 }
-                _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+                _SEH2_EXCEPT(LdrpRecordInitException(_SEH2_GetExceptionInformation()))
                 {
                     /* Get the exception code */
                     Status = _SEH2_GetExceptionCode();

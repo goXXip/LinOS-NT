@@ -64,6 +64,8 @@
 #define TEXT_FILE_MAX           (8 * 1024 * 1024)
 #define PM_COMPLETE_STEP        (WM_APP + 7)
 #define PM_COMPLETE_DONE        (WM_APP + 8)
+#define COMPLETE_RESTART_TIMER  1
+#define COMPLETE_RESTART_DELAY  10  /* seconds */
 #define UPDATE_NOTES_MAX        (64 * 1024)
 #define UPDATE_RESPONSE_MAX     (256 * 1024)
 #define UPDATE_DESCRIPTION      L"LinOS Setup"
@@ -1997,6 +1999,19 @@ CompleteThread(
     return Error;
 }
 
+/* A restart nobody announced looks like a crash; on a fast computer the page is gone before it can be read */
+static VOID
+ShowRestartCountdown(
+    _In_ HWND hwndDlg,
+    _In_ ULONG Seconds)
+{
+    WCHAR Text[512];
+
+    LoadPrintfW(Text, ARRAYSIZE(Text), IDS_UPDATE_COMPLETE_RESTARTS, Seconds);
+    SetDlgItemTextW(hwndDlg, IDC_ITEM, Text);
+    SendDlgItemMessageW(hwndDlg, IDC_PROCESSPROGRESS, PBM_SETPOS, COMPLETE_RESTART_DELAY - Seconds, 0);
+}
+
 static INT_PTR
 CALLBACK
 CompletePageProc(
@@ -2006,6 +2021,7 @@ CompletePageProc(
     _In_ LPARAM lParam)
 {
     HWND hProgress = GetDlgItem(hwndDlg, IDC_PROCESSPROGRESS);
+    static ULONG Remaining;
     HANDLE hThread;
     WCHAR Text[512];
 
@@ -2033,8 +2049,30 @@ CompletePageProc(
             {
                 LoadPrintfW(Text, ARRAYSIZE(Text), IDS_UPDATE_COMPLETE_RETRYLOGON, Update.TagName);
                 SetupMessage(GetParent(hwndDlg), TD_WARNING_ICON, TDCBF_CLOSE_BUTTON, IDCLOSE, NULL, Text);
+                EndDialog(GetParent(hwndDlg), IDCANCEL);
+                return TRUE;
             }
-            EndDialog(GetParent(hwndDlg), wParam == ERROR_SUCCESS ? IDOK : IDCANCEL);
+
+            SetWindowLongPtrW(hProgress, GWL_STYLE, GetWindowLongPtrW(hProgress, GWL_STYLE) & ~PBS_MARQUEE);
+            SendMessageW(hProgress, PBM_SETRANGE32, 0, COMPLETE_RESTART_DELAY);
+            LoadPrintfW(Text, ARRAYSIZE(Text), IDS_UPDATE_COMPLETE_INSTALLED, Update.TagName);
+            SetDlgItemTextW(hwndDlg, IDC_ACTIVITY, Text);
+            Remaining = COMPLETE_RESTART_DELAY;
+            ShowRestartCountdown(hwndDlg, Remaining);
+            if (!SetTimer(hwndDlg, COMPLETE_RESTART_TIMER, 1000, NULL))
+                EndDialog(GetParent(hwndDlg), IDOK);
+            return TRUE;
+
+        case WM_TIMER:
+            if (wParam != COMPLETE_RESTART_TIMER)
+                break;
+            if (Remaining > 1)
+            {
+                ShowRestartCountdown(hwndDlg, --Remaining);
+                return TRUE;
+            }
+            KillTimer(hwndDlg, COMPLETE_RESTART_TIMER);
+            EndDialog(GetParent(hwndDlg), IDOK);
             return TRUE;
 
         case SPN_QUERYCANCEL:

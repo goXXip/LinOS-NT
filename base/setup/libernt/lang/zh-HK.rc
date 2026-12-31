@@ -530,6 +530,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "LinOS 未設定完 %s，下次管理員登入嗰陣會再試。"
     IDS_UPDATE_COMPLETE_NOSPACE "系統磁碟機唔夠空位，裝唔到 %s。LinOS 已經留返原本嘅版本，遲啲會再提供呢個更新。"
     IDS_UPDATE_COMPLETE_DAMAGED "下載返嚟嘅檔案壞咗，裝唔到 %s。LinOS 已經留返原本嘅版本，並會重新下載呢個更新。"
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

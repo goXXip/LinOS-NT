@@ -530,6 +530,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "%s kurulumu tamamlanamadı. Bir yönetici oturum açtığında bir daha denenir."
     IDS_UPDATE_COMPLETE_NOSPACE "Sistem sürücüsünde yeterli boş yer olmadığı için %s kurulamadı. LinOS önceki sürümünüzle devam ediyor, güncellemeyi yeniden önerecek."
     IDS_UPDATE_COMPLETE_DAMAGED "İndirilen kopya bozuk olduğu için %s kurulamadı. LinOS önceki sürümünüzle devam ediyor, güncellemeyi yeniden indirecek."
+    IDS_UPDATE_COMPLETE_INSTALLED "%s kuruldu"
+    IDS_UPDATE_COMPLETE_RESTARTS "Bilgisayarınız %lu saniye içinde kendiliğinden bir kez daha yeniden başlayacak. Bu, güncellemenin son adımıdır."
 END
 
 STRINGTABLE

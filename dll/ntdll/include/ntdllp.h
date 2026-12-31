@@ -118,6 +118,7 @@ BOOLEAN NTAPI LdrpCallInitRoutine(IN PDLL_INIT_ROUTINE EntryPoint, IN PVOID Base
 BOOLEAN NTAPI
 LdrpCallProcessCallbacks(PLDR_DATA_TABLE_ENTRY Entry, ULONG Reason, PVOID Context, PBOOLEAN Completed);
 LONG NTAPI LdrpDebugExceptionFilter(IN PEXCEPTION_POINTERS ExceptionPointers);
+LONG LdrpRecordInitException(_In_ PEXCEPTION_POINTERS ExceptionInfo);
 NTSTATUS NTAPI LdrpInitializeProcess(IN PCONTEXT Context, IN PVOID SystemArgument1);
 VOID NTAPI LdrpInitFailure(NTSTATUS Status);
 VOID NTAPI LdrpValidateImageForMp(IN PLDR_DATA_TABLE_ENTRY LdrDataTableEntry);

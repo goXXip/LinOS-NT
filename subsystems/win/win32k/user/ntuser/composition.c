@@ -1806,6 +1806,7 @@ IntCompositionDamageHeld(_In_ const WND_REDIRECT *Redirect, _In_ const RECTL *Wi
 }
 
 static VOID IntCompositionCancelAnimation(_Inout_ REDIRECT_ENTRY *Entry);
+static VOID IntCompositionDamageTransition(_In_ const REDIRECT_ENTRY *Entry);
 
 /* A DX publication replaces client content in its own shared allocation.
  * Recompose its bounds without republishing the unchanged GDI BACK surface.
@@ -3938,6 +3939,7 @@ IntCompositionFreeEntry(_Inout_ REDIRECT_ENTRY *e)
 {
     ASSERT(g_RedirectWnds[e - g_Redirects] == e->Wnd);
     IntCompositionCancelAnimation(e);
+    IntCompositionDamageTransition(e);
     if (e->WindowRectValid && IntCompositionDamageHeld(&e->Redirect, &e->WindowRect))
         IntCompositionMarkDamage(FALSE);
     if (e->WindowRectValid &&
@@ -4002,6 +4004,7 @@ IntCompositionKeepOnlyFrame(_Inout_ REDIRECT_ENTRY *Entry)
     ULONG BlurFlags = Entry->BlurFlags;
 
     IntCompositionCancelAnimation(Entry);
+    IntCompositionDamageTransition(Entry);
     if (Entry->WindowRectValid && IntCompositionDamageHeld(&Entry->Redirect, &Entry->WindowRect))
         IntCompositionMarkDamage(FALSE);
     if (Entry->WindowRectValid && IntCompositionAccumulatePositionDamage(&Entry->WindowRect))
@@ -4218,6 +4221,15 @@ IntCompositionCancelAnimation(_Inout_ REDIRECT_ENTRY *Entry)
     Entry->AnimFlags = 0;
     Entry->AnimPending = FALSE;
     if (IntCompositionAccumulatePositionDamage(&Entry->AnimDamage))
+        IntCompositionMarkDamage(FALSE);
+}
+
+/* The same for a window that goes away, or starts to move again, while it slides: its last frame is on the
+ * screen where TransDamage says, not at the bounds of the window. */
+static VOID
+IntCompositionDamageTransition(_In_ const REDIRECT_ENTRY *Entry)
+{
+    if (Entry->TransActive && IntCompositionAccumulatePositionDamage(&Entry->TransDamage))
         IntCompositionMarkDamage(FALSE);
 }
 
@@ -4512,6 +4524,7 @@ IntCompositionApplyTransition(_Inout_ REDIRECT_ENTRY *Entry, _In_ PWND Wnd, _In_
 {
     RECTL From = *FromRect;
 
+    IntCompositionDamageTransition(Entry);
     Entry->TransDx = From.left - Wnd->rcWindow.left;
     Entry->TransDy = From.top - Wnd->rcWindow.top;
     Entry->TransActive = gspv.animationinfo.iMinAnimate && Entry->TransDuration > 0 &&
@@ -4956,6 +4969,7 @@ IntCompositionOnWindowResize(_In_ PWND Wnd)
     if (!IntCompositionIsCompositable(Wnd))
     {
         IntCompositionCancelAnimation(e);
+        IntCompositionDamageTransition(e);
     }
     else if (Minimized && !e->Minimized)
     {

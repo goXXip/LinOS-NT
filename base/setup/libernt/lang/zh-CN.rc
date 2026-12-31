@@ -529,6 +529,8 @@ BEGIN
     IDS_UPDATE_COMPLETE_RETRYLOGON "LinOS 未能完成 %s 的设置，将在管理员下次登录时重试。"
     IDS_UPDATE_COMPLETE_NOSPACE "系统驱动器没有足够的可用空间，无法安装 %s。LinOS 已保留你原有的版本，稍后会再次提供此更新。"
     IDS_UPDATE_COMPLETE_DAMAGED "下载的副本已损坏，无法安装 %s。LinOS 已保留你原有的版本，并将重新下载此更新。"
+    IDS_UPDATE_COMPLETE_INSTALLED "%s is installed"
+    IDS_UPDATE_COMPLETE_RESTARTS "Your computer restarts once more by itself in %lu seconds. This is the last step of the update."
 END
 
 STRINGTABLE

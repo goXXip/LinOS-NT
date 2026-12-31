@@ -242,7 +242,7 @@ IatReady:
 
                 /* Move to the next thunk */
                 FirstThunk++;
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            } _SEH2_EXCEPT(LdrpRecordInitException(_SEH2_GetExceptionInformation()))
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();
@@ -302,7 +302,7 @@ IatReady:
                 /* Next thunks */
                 OriginalThunk++;
                 FirstThunk++;
-            } _SEH2_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
+            } _SEH2_EXCEPT(LdrpRecordInitException(_SEH2_GetExceptionInformation()))
             {
                 /* Fail with the SEH error */
                 Status = _SEH2_GetExceptionCode();

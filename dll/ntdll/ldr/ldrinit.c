@@ -3781,6 +3781,42 @@ LdrpInitFailure(NTSTATUS Status)
     }
 }
 
+/* The last exception the loader caught while the process was starting */
+static EXCEPTION_RECORD LdrpInitException;
+
+LONG
+LdrpRecordInitException(
+    _In_ PEXCEPTION_POINTERS ExceptionInfo)
+{
+    if (LdrpInLdrInit)
+        LdrpInitException = *ExceptionInfo->ExceptionRecord;
+
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+/* Ends the process with the address and the parameters of the first exception, so that the system log and a
+ * debugger name the code that failed instead of this one. */
+static
+VOID
+LdrpRaiseInitFailure(
+    _In_ NTSTATUS Status)
+{
+    CONTEXT Context;
+
+    /* The entry point of a DLL that faults is reported as a DLL that did not initialize */
+    if (LdrpInitException.ExceptionCode == Status ||
+        (Status == STATUS_DLL_INIT_FAILED && LdrpInitException.ExceptionCode != STATUS_SUCCESS))
+    {
+        LdrpInitException.ExceptionCode = Status;
+        LdrpInitException.ExceptionFlags |= EXCEPTION_NONCONTINUABLE;
+        LdrpInitException.ExceptionRecord = NULL;
+        RtlCaptureContext(&Context);
+        Context.ContextFlags = CONTEXT_FULL;
+        ZwRaiseException(&LdrpInitException, &Context, FALSE);
+    }
+    RtlRaiseStatus(Status);
+}
+
 static
 LONG
 LdrpInitExceptionFilter(
@@ -3789,6 +3825,8 @@ LdrpInitExceptionFilter(
     PEXCEPTION_RECORD ExceptionRecord = ExceptionInfo->ExceptionRecord;
     PLDR_DATA_TABLE_ENTRY LdrEntry;
     PVOID ImageBase = NULL;
+
+    LdrpRecordInitException(ExceptionInfo);
 
     if (RtlPcToFileHeader(ExceptionRecord->ExceptionAddress, &ImageBase) &&
         LdrpCheckForLoadedDllHandle(ImageBase, &LdrEntry))
@@ -3988,7 +4026,7 @@ LdrpInit(PCONTEXT Context,
     {
         /* Fail */
         LdrpInitFailure(LoaderStatus);
-        RtlRaiseStatus(LoaderStatus);
+        LdrpRaiseInitFailure(LoaderStatus);
     }
 }
 
