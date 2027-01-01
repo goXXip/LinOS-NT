@@ -408,6 +408,7 @@ class CTaskToolbar :
     public CWindowImplBaseT< CToolbar<TASK_ITEM>, CControlWinTraits >
 {
     BOOL m_bDragArmed;
+    BOOL m_bUpdating;
     BOOL m_bDragging;
     INT m_iPressIndex;
     POINT m_ptPress;
@@ -447,12 +448,14 @@ public:
 
     VOID BeginUpdate()
     {
+        m_bUpdating = TRUE;
         SetRedraw(FALSE);
     }
 
     VOID EndUpdate()
     {
         SendMessageW(WM_SETREDRAW, TRUE);
+        m_bUpdating = FALSE;
         InvalidateRect(NULL, TRUE);
     }
 
@@ -590,6 +593,13 @@ public:
         if (!hdc)
             return 0;
 
+        /* The toolbar draws nothing during an update, and the empty bitmap would show as a black box. All of it is drawn after */
+        if (m_bUpdating)
+        {
+            EndPaint(&ps);
+            return 0;
+        }
+
         cx = ps.rcPaint.right - ps.rcPaint.left;
         cy = ps.rcPaint.bottom - ps.rcPaint.top;
         hdcMem = (cx > 0 && cy > 0) ? CreateCompatibleDC(hdc) : NULL;
@@ -645,6 +655,7 @@ public:
         HWND toolbar = CToolbar::Create(hWndParent, styles);
         m_hWnd = NULL;
         m_bDragArmed = FALSE;
+        m_bUpdating = FALSE;
         m_bDragging = FALSE;
         m_iPressIndex = -1;
         m_ptPress.x = m_ptPress.y = 0;

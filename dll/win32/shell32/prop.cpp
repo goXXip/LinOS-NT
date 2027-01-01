@@ -42,7 +42,11 @@ SHELL_GetPropertyKeyFromLegacyName(_In_ PCWSTR pszString)
 static HRESULT
 SHELL_PropertyKeyFromPropertyKeyString(_In_ PCWSTR pszString, _Out_ PROPERTYKEY *pkey)
 {
-    if (GUIDFromStringW(pszString, &pkey->fmtid))
+    WCHAR szFormat[CHARS_IN_GUID];
+
+    /* The number of the property follows the format, which has to be read on its own */
+    lstrcpynW(szFormat, pszString, _countof(szFormat));
+    if (GUIDFromStringW(szFormat, &pkey->fmtid))
     {
         for (pszString += 38; *pszString == ',' || *pszString == ' ';)
             ++pszString;

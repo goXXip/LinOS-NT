@@ -510,8 +510,11 @@ HRESULT WINAPI CRegFolder::ParseDisplayName(HWND hwndOwner, LPBC pbc, LPOLESTR l
             pchNextOfComma = pch + 1;
     }
 
+    /* The name of a folder below can follow the class, which has to be read on its own */
+    WCHAR szClass[CHARS_IN_GUID];
     CLSID clsid;
-    if (!GUIDFromStringW(&lpszDisplayName[2], &clsid))
+    lstrcpynW(szClass, &lpszDisplayName[2], _countof(szClass));
+    if (!GUIDFromStringW(szClass, &clsid))
         return CO_E_CLASSSTRING;
 
     if (pchNextOfComma)

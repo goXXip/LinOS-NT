@@ -180,6 +180,7 @@ struct _A2DP_CONTEXT
     ULONG BufferSize;
     ULONG PeriodBytes;
     volatile BOOLEAN Running;
+    ULONG RunCount;
     LARGE_INTEGER QpcFrequency;
     LONGLONG StartQpc;
     ULONGLONG BaseBytes;
@@ -1450,15 +1451,21 @@ ULONG
 A2dpPump(
     _In_ PA2DP_CONTEXT Context)
 {
-    LARGE_INTEGER Now;
-    ULONGLONG Due, Previous, Current;
+    ULONG FrameBytes = Context->FrameSamples * BTHA2DP_BLOCK_ALIGN;
+    ULONGLONG Due, Offset;
+    ULONG Run, WaitMs = 100;
     BOOLEAN PeriodEnded = FALSE;
     KIRQL OldIrql;
 
+    KeAcquireSpinLock(&Context->Lock, &OldIrql);
     if (!Context->Running || !Context->Buffer || !Context->FrameSamples)
-        return 100;
-    Now = KeQueryPerformanceCounter(NULL);
-    Due = (ULONGLONG)(Now.QuadPart - Context->StartQpc) * BTHA2DP_SAMPLE_RATE / (ULONGLONG)Context->QpcFrequency.QuadPart;
+    {
+        KeReleaseSpinLock(&Context->Lock, OldIrql);
+        return WaitMs;
+    }
+    Run = Context->RunCount;
+    Due = (ULONGLONG)(KeQueryPerformanceCounter(NULL).QuadPart - Context->StartQpc) * BTHA2DP_SAMPLE_RATE /
+          (ULONGLONG)Context->QpcFrequency.QuadPart;
     if (Due > Context->EncodedSamples + A2DP_MAX_LATE_SAMPLES)
     {
         /* The time that was missed is over; the sound goes on from here */
@@ -1468,24 +1475,28 @@ A2dpPump(
     }
     /* The buffer has two periods. After the end of one the audio engine first has to fill it again, so one that wakes up
      * late does not read into the next. */
-    while (!PeriodEnded && Context->EncodedSamples + Context->FrameSamples <= Due)
+    while (!PeriodEnded && Context->Running && Context->RunCount == Run &&
+           Context->EncodedSamples + Context->FrameSamples <= Due)
     {
-        ULONGLONG Offset = Context->BaseBytes + Context->EncodedSamples * BTHA2DP_BLOCK_ALIGN;
-
-        A2dpEncodeFrame(Context, Offset);
+        Offset = Context->BaseBytes + Context->EncodedSamples * BTHA2DP_BLOCK_ALIGN;
         Context->EncodedSamples += Context->FrameSamples;
-        Previous = Offset / Context->PeriodBytes;
-        Current = (Offset + Context->FrameSamples * BTHA2DP_BLOCK_ALIGN) / Context->PeriodBytes;
-        KeAcquireSpinLock(&Context->Lock, &OldIrql);
-        Context->PositionBytes = Offset + Context->FrameSamples * BTHA2DP_BLOCK_ALIGN;
-        PeriodEnded = Current != Previous;
-        if (PeriodEnded && Context->NotificationEvent)
-            KeSetEvent(Context->NotificationEvent, IO_NO_INCREMENT, FALSE);
         KeReleaseSpinLock(&Context->Lock, OldIrql);
+        A2dpEncodeFrame(Context, Offset);
+        KeAcquireSpinLock(&Context->Lock, &OldIrql);
+        if (Context->RunCount == Run)
+        {
+            Context->PositionBytes = Offset + FrameBytes;
+            PeriodEnded = Context->PositionBytes / Context->PeriodBytes != Offset / Context->PeriodBytes;
+            if (PeriodEnded && Context->NotificationEvent)
+                KeSetEvent(Context->NotificationEvent, IO_NO_INCREMENT, FALSE);
+        }
     }
-    if (Context->EncodedSamples + Context->FrameSamples <= Due)
-        return 1;
-    return (ULONG)max(1, (Context->EncodedSamples + Context->FrameSamples - Due) * 1000 / BTHA2DP_SAMPLE_RATE);
+    if (Context->RunCount != Run || (Context->Running && Context->EncodedSamples + Context->FrameSamples <= Due))
+        WaitMs = 1;
+    else if (Context->Running)
+        WaitMs = (ULONG)max(1, (Context->EncodedSamples + Context->FrameSamples - Due) * 1000 / BTHA2DP_SAMPLE_RATE);
+    KeReleaseSpinLock(&Context->Lock, OldIrql);
+    return WaitMs;
 }
 
 static
@@ -1836,6 +1847,7 @@ A2dpAttachBuffer(
     Context->PositionBytes = 0;
     Context->BaseBytes = 0;
     Context->EncodedSamples = 0;
+    Context->RunCount++;
     KeReleaseSpinLock(&Context->Lock, OldIrql);
     return STATUS_SUCCESS;
 }
@@ -1868,9 +1880,13 @@ A2dpSetRunning(
         Context->BaseBytes = Context->PositionBytes;
         Context->EncodedSamples = 0;
         Context->StartQpc = KeQueryPerformanceCounter(NULL).QuadPart;
+        Context->RunCount++;
     }
     if (!Running && Reset)
+    {
         Context->PositionBytes = 0;
+        Context->RunCount++;
+    }
     Context->Running = Running;
     KeReleaseSpinLock(&Context->Lock, OldIrql);
     KeSetEvent(&Context->Wake, IO_NO_INCREMENT, FALSE);
