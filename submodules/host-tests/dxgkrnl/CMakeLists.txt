@@ -35,6 +35,8 @@ host_c_test(NAME dxgkrnl.redirection_placement SOURCE t_redirection_placement.c 
 host_c_test(NAME dxgkrnl.surface_size SOURCE t_surface_size.c COMPONENT dxgkrnl)
 host_c_test(NAME dxgkrnl.rpi5vc4_panel_turn SOURCE t_rpi5vc4_panel_turn.c COMPONENT softgpu
             INCLUDES ${LIBERNT_HOST_SOURCE_ROOT}/drivers/directx/rpi5vc4)
+host_c_test(NAME dxgkrnl.rpi5vc4_board SOURCE t_rpi5vc4_board.c COMPONENT softgpu
+            INCLUDES ${LIBERNT_HOST_SOURCE_ROOT}/drivers/directx/rpi5vc4 ${LIBERNT_HOST_SOURCE_ROOT}/hal/arch/common/include)
 host_c_test(NAME dxgkrnl.rpi5vc4_surface_size SOURCE t_rpi5vc4_surface_size.c COMPONENT softgpu
             INCLUDES ${LIBERNT_HOST_SOURCE_ROOT}/drivers/directx/rpi5vc4)
 host_c_test(NAME dxgkrnl.window_blt_open SOURCE t_window_blt_open.c COMPONENT dxgkrnl)
@@ -151,6 +153,11 @@ host_c_test(NAME dxgkrnl.hung_device_work SOURCE t_hung_device_work.c COMPONENT 
 host_c_test(NAME dxgkrnl.closed_device_reset SOURCE t_closed_device_reset.c COMPONENT dxgkrnl)
 host_c_test(NAME dxgkrnl.cancel_device_packets SOURCE t_cancel_device_packets.c COMPONENT dxgkrnl)
 host_c_test(NAME dxgkrnl.failed_aperture_map SOURCE t_failed_aperture_map.c COMPONENT dxgkrnl)
+host_c_test(NAME dxgkrnl.paging_buffer_full SOURCE t_paging_buffer_full.c COMPONENT dxgkrnl
+            INCLUDES ${LIBERNT_HOST_SOURCE_ROOT}/sdk/lib/rtl
+            SOURCES rtl_tree.c
+                    ${LIBERNT_HOST_SOURCE_ROOT}/drivers/directx/dxgkrnl/gpuva_core.c
+                    ${LIBERNT_HOST_SOURCE_ROOT}/drivers/directx/dxgkrnl/object_core.c)
 host_c_test(NAME dxgkrnl.failed_device_paging SOURCE t_failed_device_paging.c COMPONENT dxgkrnl)
 host_c_test(NAME dxgkrnl.exiting_process_gate SOURCE t_exiting_process_gate.c COMPONENT dxgkrnl)
 host_c_test(NAME dxgkrnl.gpuva_update_queue SOURCE t_gpuva_update_queue.c COMPONENT dxgkrnl)

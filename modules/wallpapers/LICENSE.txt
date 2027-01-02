@@ -113,3 +113,15 @@ Clearance note: shipping this file as one of several desktop backgrounds in an
          wallpapers, so a public release should confirm it.
 Processing: Lanczos resampling to 1920 x 1280; progressive JPEG quality 82
             with Huffman optimization and metadata stripped
+
+LiberNT asset record
+--------------------
+
+File: Galaxy Stream.jpg
+Copyright: Copyright 2026 LiberNT
+Source: drawn on an HTML canvas by the script libernt-galaxy-stream.html,
+        which loads no other file. The script is not in this repository.
+Created: 2026-11-29
+License: GPL-3.0-only (https://spdx.org/licenses/GPL-3.0-only)
+Processing: 2560 x 1440 PNG encoded as progressive JPEG at quality 92, without
+            chroma subsampling, with Huffman optimization and no metadata

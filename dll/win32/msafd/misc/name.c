@@ -71,6 +71,9 @@ ReturnName(
         return Error;
     if (Peer && !MsafdDriverConnected(&Call, Socket))
         Error = WSAENOTCONN;
+    /* A socket that AcceptEx has connected has a name before its context is updated */
+    else if (!Peer && Socket->SharedData->State == SocketOpen && !MsafdDriverConnected(&Call, Socket))
+        Error = WSAEINVAL;
     else if (MsafdCopy(&Room, NameLength, sizeof(Room)) != NO_ERROR || !Name)
         Error = WSAEFAULT;
     else
@@ -100,8 +103,6 @@ WSPGetSockName(
         return MsafdReturn(WSAENOTSOCK, lpErrno);
     if (!Name || MsafdCopy(&Room, NameLength, sizeof(Room)) != NO_ERROR)
         return MsafdReturn(WSAEFAULT, lpErrno);
-    if (Socket->SharedData->State == SocketOpen)
-        return MsafdReturn(WSAEINVAL, lpErrno);
     return MsafdReturn(ReturnName(Socket, FALSE, Name, NameLength), lpErrno);
 }
 

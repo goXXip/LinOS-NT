@@ -363,10 +363,12 @@ static VOID AcceptContext(VOID)
 {
     SOCKET Listener = ListeningSocket(), Socket = NewSocket(), Bad = 0x7770;
     SOCKADDR_IN Name;
-    INT Length = sizeof(Name);
+    INT Length = sizeof(Name), Error = NO_ERROR;
 
     HOST_CHECK(SetValue(Listener, SO_SNDTIMEO, 300) == NO_ERROR && SetValue(Listener, SO_LINGER, 0x00090001) == NO_ERROR);
     Sim.Connected = TRUE;
+    HOST_CHECK_MSG(WSPGetSockName(Socket, (SOCKADDR *)&Name, &Length, &Error) == 0, "no name before the update, error %d", Error);
+    Length = sizeof(Name);
     HOST_CHECK_MSG(Set(Socket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, &Listener, 4) == WSAEFAULT, "a short handle");
     HOST_CHECK_MSG(Set(Socket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, &Bad, sizeof(Bad)) == WSAENOTSOCK, "no listener");
     HOST_CHECK(Set(Socket, SOL_SOCKET, SO_UPDATE_ACCEPT_CONTEXT, &Listener, sizeof(Listener)) == NO_ERROR);

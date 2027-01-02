@@ -224,6 +224,7 @@ DxgkpProgramSharedPrimaryScanout(
     PDXGKRNL_DEVICE Device,
     ULONG_PTR Window,
     ULONG64 CompositorGeneration,
+    HANDLE MiniportContext,
     BOOLEAN RetiredFlip)
 {
     ULONG Index;

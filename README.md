@@ -30,7 +30,7 @@ The changes and the build steps are in [LINOS.md](LINOS.md).
 
 ## Kaynak ve lisans / Origin and licence
 
-LinOS NT is based on the [LiberNT](https://github.com/LiberNT/LiberNT) sources (commit `46cf250fc68e123432039aded3e1a34436010bc2`),
+LinOS NT is based on the [LiberNT](https://github.com/LiberNT/LiberNT) sources (commit `46cf250fc68e123432039aded3e1a34436010bc2`, with most later changes up to `7cdfb3c56`),
 which began as a fork of [ReactOS](https://reactos.org). It is not LiberNT and is not endorsed by the LiberNT or ReactOS
 projects or by Microsoft. This repository is a snapshot; the earlier history and its authors are in those repositories.
 

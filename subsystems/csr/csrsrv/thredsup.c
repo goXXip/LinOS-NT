@@ -746,6 +746,12 @@ CsrCreateThread(IN PCSR_PROCESS CsrProcess,
         CsrAcquireProcessLock();
     }
 
+    if (CsrLocateThreadByClientId(NULL, ClientId))
+    {
+        CsrReleaseProcessLock();
+        return STATUS_OBJECT_NAME_COLLISION;
+    }
+
     /* Get the Thread Create Time */
     Status = NtQueryInformationThread(hThread,
                                       ThreadTimes,

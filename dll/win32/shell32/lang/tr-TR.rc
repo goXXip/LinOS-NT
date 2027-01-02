@@ -780,6 +780,12 @@ BEGIN
     IDS_RENAME "Yeniden adlandır"
     IDS_PASTE "Yapıştır"
     IDS_EJECT "Çıkar"
+    IDS_DISCIMAGEFILE "Disk Kalıbı Dosyası"
+    IDS_MOUNT_VERB "Bağla"
+    IDS_MOUNT_ERROR_TITLE "Dosya Bağlanamadı"
+    IDS_MOUNT_ERROR_TEXT "Dosya bağlanırken bir sorun oluştu."
+    IDS_VHDFILE "Sanal Disk Dosyası"
+    IDS_MOUNT_NO_VOLUME_TEXT "Sanal disk bağlandı ama sürücü harfi olan bir birimi yok. Diski başlatmak veya birimlerine sürücü harfi vermek için Disk Yönetimi'ni kullanın."
     IDS_DISCONNECT "Bağlantıyı kes"
     IDS_OPENFILELOCATION "&Dosya konumunu aç"
     IDS_SENDTO_MENU "&Gönder"
@@ -950,7 +956,7 @@ BEGIN
     IDS_ANY_FILE "%s Dosyası"
 
     IDS_OPEN_VERB "&Aç"
-    IDS_OPEN_NEW_WINDOW_VERB "Open in n&ew window"
+    IDS_OPEN_NEW_WINDOW_VERB "Yeni &pencerede aç"
     IDS_FOLDER_EMPTY "Bu klasör boş."
     IDS_EXPLORE_VERB "A&raştır"
     IDS_RUNAS_VERB "Birlikte Aç..."
@@ -969,7 +975,7 @@ BEGIN
 
     IDS_DEFAULT_CLUSTER_SIZE "Varsayılan ayırma boyutu"
     IDS_COPY_OF "Kopyası: "
-    IDS_COPY_NAME "%s - Copy"
+    IDS_COPY_NAME "%s - Kopya"
 
     IDS_SHLEXEC_NOASSOC "Bu dosya türünü açmak için yapılandırılmış LinOS programı yok."
 
@@ -1070,13 +1076,15 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_DESKMENU_LARGEICONS "La&rge icons"
-    IDS_DESKMENU_MEDIUMICONS "&Medium icons"
-    IDS_DESKMENU_SMALLICONS "Small ico&ns"
-    IDS_DESKMENU_AUTOARRANGE "&Auto arrange icons"
-    IDS_DESKMENU_ALIGNTOGRID "Al&ign icons to grid"
-    IDS_DESKMENU_SHOWICONS "Show &desktop icons"
-    IDS_DESKMENU_SORTBY "S&ort by"
-    IDS_DESKMENU_DISPLAY "&Display settings"
-    IDS_DESKMENU_PERSONALIZE "Pe&rsonalize"
+    IDS_DESKMENU_LARGEICONS "Bü&yük simgeler"
+    IDS_DESKMENU_MEDIUMICONS "&Orta simgeler"
+    IDS_DESKMENU_SMALLICONS "&Küçük simgeler"
+    IDS_DESKMENU_AUTOARRANGE "Simgeleri otomatik &düzenle"
+    IDS_DESKMENU_ALIGNTOGRID "Simgeleri kılavuza &hizala"
+    IDS_DESKMENU_SHOWICONS "&Masaüstü simgelerini göster"
+    IDS_DESKMENU_SORTBY "&Sırala"
+    IDS_DESKMENU_DISPLAY "&Ekran ayarları"
+    IDS_DESKMENU_PERSONALIZE "&Kişiselleştir"
+    IDS_TASKBAR_PIN "Görev çubuğuna sabitle"
+    IDS_TASKBAR_UNPIN "Görev çubuğundan kaldır"
 END

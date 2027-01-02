@@ -60,9 +60,11 @@ RtlInitializeContext(
 /* REGISTERS THAT A CALLER LEFT ON THE STACK **********************************/
 
 /*
- * Unwinds up to and including the first frame at or above TargetFrame: the first
- * frame of a thread is higher than the one of a system call. Pointers receives
- * where each register was saved last.
+ * Unwinds until the thread is back in user mode. TargetFrame alone does not tell
+ * where that is: an interrupt has no room for parameters below its trap frame, so
+ * the functions that it called can already lie above the target, and the registers
+ * that they saved would be taken for those of the program. Pointers receives where
+ * each register was saved last.
  */
 static
 VOID
@@ -99,7 +101,7 @@ RtlpUnwindToFrame(
                              Pointers);
         }
         ASSERT(EstablisherFrame >= TargetFrame || Context->Rsp > Previous);
-    } while (EstablisherFrame < TargetFrame);
+    } while (EstablisherFrame < TargetFrame || (LONG64)Context->Rip < 0);
 }
 
 VOID

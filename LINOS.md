@@ -45,7 +45,7 @@ the LiberNT, ReactOS or Microsoft.
 
 ## Base and display
 
-- Based on LiberNT commit 46cf250fc. The kernel's driver signature check (7bc86e3b0) is off: it cannot check the
+- Based on LiberNT commit 46cf250fc, with the later changes up to 7cdfb3c56 except 47ae620e4 (new window manager) and 0f6330578 (bus handling in the kernel). The kernel's driver signature check (7bc86e3b0) is off: it cannot check the
   catalog signatures most drivers carry (`ntos/mm/nt/ntcidriver.c`).
 - A display driver nobody has seen working yet gets three ways to show its first frame, one per start that did
   not finish (`DisplayStartWay`, see `DXGKP_START_WAY_*` in dxgkrnl and `ntos/io/iomgr/ioinit.c`); then it is turned off.

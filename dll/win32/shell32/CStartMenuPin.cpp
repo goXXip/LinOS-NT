@@ -438,6 +438,14 @@ CStartMenuPin::Initialize(PCIDLIST_ABSOLUTE pidlFolder, IDataObject *pDataObject
     return S_OK;
 }
 
+static CStringW GetPinText(BOOL bUnpin)
+{
+    CStringW Text;
+    if (!Text.LoadString(bUnpin ? IDS_TASKBAR_UNPIN : IDS_TASKBAR_PIN))
+        Text = bUnpin ? L"Unpin from Taskbar" : L"Pin to Taskbar";
+    return Text;
+}
+
 STDMETHODIMP
 CStartMenuPin::QueryContextMenu(HMENU hMenu, UINT indexMenu, UINT idCmdFirst, UINT idCmdLast, UINT uFlags)
 {
@@ -460,8 +468,8 @@ CStartMenuPin::QueryContextMenu(HMENU hMenu, UINT indexMenu, UINT idCmdFirst, UI
     BOOL bPinned = hr == S_OK;
     if (!bPinned && !IsTaskbarPinnable(m_Path, NULL))
         return MAKE_HRESULT(SEVERITY_SUCCESS, 0, 0);
-    PCWSTR pszText = bPinned ? L"Unpin from Taskbar" : L"Pin to Taskbar";
-    if (!InsertMenuW(hMenu, indexMenu, MF_BYPOSITION | MF_STRING, idCmdFirst + IDC_TASKBAR_PIN, pszText))
+    CStringW Text = GetPinText(bPinned);
+    if (!InsertMenuW(hMenu, indexMenu, MF_BYPOSITION | MF_STRING, idCmdFirst + IDC_TASKBAR_PIN, Text))
     {
         return HRESULT_FROM_WIN32(GetLastError());
     }
@@ -525,7 +533,8 @@ CStartMenuPin::GetCommandString(UINT_PTR idCommand, UINT uFlags, UINT *pReserved
 
     PCSTR pszVerbA = m_Unpin ? "taskbarunpin" : "taskbarpin";
     PCWSTR pszVerbW = m_Unpin ? L"taskbarunpin" : L"taskbarpin";
-    PCWSTR pszHelpW = m_Unpin ? L"Unpin from Taskbar" : L"Pin to Taskbar";
+    CStringW HelpText = GetPinText(m_Unpin);
+    PCWSTR pszHelpW = HelpText;
 
     switch (uFlags)
     {

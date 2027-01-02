@@ -20,6 +20,7 @@ endif()
 
 if(MEDIATEK_BT_FIRMWARE_DIR)
     file(GLOB _mediatek_bt_firmware ${MEDIATEK_BT_FIRMWARE_DIR}/BT_RAM_CODE_MT*_hdr.bin ${MEDIATEK_BT_FIRMWARE_DIR}/LICENCE*)
+    list(FILTER _mediatek_bt_firmware EXCLUDE REGEX "/BT_RAM_CODE_MT7925_1_1_hdr\\.bin$")
     foreach(_mediatek_bt_file ${_mediatek_bt_firmware})
         add_cd_file(FILE ${_mediatek_bt_file} DESTINATION libernt/system32/drivers/mediatek NO_CAB FOR all)
     endforeach()
